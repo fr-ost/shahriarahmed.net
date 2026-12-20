@@ -22,7 +22,12 @@ export type IconKey =
   | "puzzle"
   | "handshake"
   | "megaphone"
-  | "workflow";
+  | "workflow"
+  | "sparkles"
+  | "rocket"
+  | "compass"
+  | "globe"
+  | "users";
 
 export interface Link {
   label: string;
@@ -174,12 +179,20 @@ export interface ProjectItem {
 export interface ProductDetail {
   pricing: "FREE" | "FREEMIUM" | "PAID" | "UNSPECIFIED";
   stage: "AVAILABLE" | "BETA" | "COMING_SOON" | "PRIVATE" | "DISCONTINUED";
+  /** A one-paragraph answer to "What is <product>?", shown first. */
+  whatIs?: string;
+  /** Who the product is for. */
+  audience?: string;
   /** Markdown: paragraphs, ### headings, lists and **bold**. */
   description: string;
   features: { title: string; description: string }[];
   privacyPolicy?: string;
   support?: string;
   cover?: ImageAsset;
+  screenshots?: (ImageAsset & { caption?: string })[];
+  faqs?: FaqItem[];
+  /** When the company website last updated the product, YYYY-MM-DD. */
+  updated?: string;
 }
 
 export interface Project {
@@ -281,6 +294,38 @@ export interface UniqueLabsService {
   title: string;
   description: string;
   icon: IconKey;
+  /** The service's page on the company website. */
+  href?: string;
+  /** One of the company's four core services (shown on the home page). */
+  core?: boolean;
+}
+
+/** A person on the company's leadership team. */
+export interface TeamMember {
+  name: string;
+  position: string;
+  /** Their profile page on the company website. */
+  profile: string;
+}
+
+/** An event on the company's timeline (www.uniquelabs.org/journey). */
+export interface Milestone {
+  /** "2019", "2025-05" or "2025-05-14". */
+  date: string;
+  title: string;
+  description: string;
+}
+
+/** A partner, by the role the company took in its campaigns. */
+export interface Partner {
+  name: string;
+  role: string;
+}
+
+/** A question and its answer, shown as text and marked up as FAQPage. */
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export interface UniqueLabsInfo {
@@ -304,6 +349,10 @@ export interface UniqueLabsInfo {
   github: string | null;
   /** Falls back to the personal email when `null`. */
   contactEmail: string | null;
+  /** The company's LinkedIn page. */
+  linkedin?: string | null;
+  /** Other names the company is known by, e.g. "UniqueLabs". */
+  alternateNames?: string[];
 }
 
 /* ── Browser extensions ────────────────────────────────────────────────── */

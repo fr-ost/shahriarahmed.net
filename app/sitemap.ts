@@ -37,8 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...contentPages.map((page) => entry(page.href)),
     entry(pages.researchPaper.href),
     ...products.map((item) => {
-      const cover = item.slug ? productDetails[item.slug]?.cover : undefined;
-      return entry(`/projects/${item.slug}`, cover ? { images: [absolute(cover.src)] } : {});
+      const detail = item.slug ? productDetails[item.slug] : undefined;
+      const images = [detail?.cover, ...(detail?.screenshots ?? [])]
+        .filter((image) => image !== undefined)
+        .map((image) => absolute(image.src));
+      return entry(`/projects/${item.slug}`, images.length ? { images } : {});
     }),
     entry(pages.bcsBot.href),
     ...sortedPosts.map((post) =>

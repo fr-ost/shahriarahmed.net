@@ -8,10 +8,12 @@ import {
   socials,
   uniqueLabs,
 } from "@/data/portfolio";
+import { companyFacts, founder, leadership, services } from "@/data/unique-labs";
 import { pageLastModified } from "@/lib/lastmod";
 import { breadcrumbTrail, pageTitle } from "@/lib/pages";
 import type {
   BrowserExtension,
+  FaqItem,
   ImageAsset,
   PageMeta,
   ProductDetail,
@@ -131,7 +133,7 @@ export function personNode() {
       {
         "@type": "Occupation",
         name: person.jobTitle,
-        description: `${person.jobTitle} of ${uniqueLabs.name}: KOC and consultancy, digital marketing, blockchain development and Chrome extensions.`,
+        description: `${person.jobTitle} of ${uniqueLabs.name}, a Web3 growth and software company: ${services.map((service) => service.title).join(", ")}.`,
       },
       {
         "@type": "Occupation",
@@ -184,26 +186,81 @@ function personReference() {
   };
 }
 
-export function organizationNode() {
+/** A team member who is not the site owner, as a short Person. */
+function teamMemberNode(member: (typeof leadership)[number]) {
+  return member.name === person.name
+    ? { "@id": ids.person }
+    : { "@type": "Person", name: member.name, jobTitle: member.position, url: member.profile };
+}
+
+/**
+ * Unique Labs. `full` adds the services catalogue and the leadership team,
+ * for the company page; other pages get the identifying facts only.
+ */
+export function organizationNode({ full = false }: { full?: boolean } = {}) {
+  const { headquarters } = companyFacts;
+  const alternateName = [
+    ...(uniqueLabs.alternateNames ?? []),
+    ...(uniqueLabs.formerName ? [uniqueLabs.formerName] : []),
+  ];
+  const sameAs = [uniqueLabs.website, uniqueLabs.linkedin, uniqueLabs.github].filter(
+    (url): url is string => Boolean(url),
+  );
   return {
     "@type": "Organization",
     "@id": ids.organization,
     name: uniqueLabs.name,
     url: uniqueLabs.website ?? absolute(pages.uniqueLabs.href),
-    ...(uniqueLabs.formerName ? { alternateName: uniqueLabs.formerName } : {}),
+    ...(alternateName.length ? { alternateName } : {}),
     ...(uniqueLabs.founded ? { foundingDate: uniqueLabs.founded } : {}),
     description: pages.uniqueLabs.description,
     slogan: uniqueLabs.tagline,
-    founder: { "@id": ids.person },
-    knowsAbout: [
-      ...new Set([
-        ...uniqueLabs.whatWeBuild.map((service) => service.title),
-        ...uniqueLabs.focusAreas,
-      ]),
-    ],
-    ...(uniqueLabs.website || uniqueLabs.github
-      ? { sameAs: [uniqueLabs.website, uniqueLabs.github].filter(Boolean) }
+    founder: [teamMemberNode(founder), { "@id": ids.person }],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: headquarters.street,
+      addressLocality: headquarters.city,
+      postalCode: headquarters.postalCode,
+      addressCountry: headquarters.countryCode,
+    },
+    email: companyFacts.email,
+    // The services, plus the two focus areas they do not already name.
+    knowsAbout: [...services.map((service) => service.title), "Web3", "AI & experimentation"],
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(full
+      ? {
+          employee: leadership.map(teamMemberNode),
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `${uniqueLabs.name} services`,
+            itemListElement: services.map((service) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: service.title,
+                description: service.description,
+                ...(service.href ? { url: service.href } : {}),
+                provider: { "@id": ids.organization },
+              },
+            })),
+          },
+        }
       : {}),
+  };
+}
+
+/** Questions and answers shown on a page, as FAQPage (pair with <FaqList>). */
+export function faqNode(items: FaqItem[], href: string) {
+  const url = absolute(href);
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    isPartOf: { "@id": `${url}#webpage` },
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }
 
@@ -322,6 +379,12 @@ export function productNode(item: ProjectItem, detail: ProductDetail | undefined
       : {}),
     ...(detail?.features.length
       ? { featureList: detail.features.map((feature) => feature.title) }
+      : {}),
+    ...(detail?.screenshots?.length
+      ? { screenshot: detail.screenshots.map((shot) => absolute(shot.src)) }
+      : {}),
+    ...(detail?.audience
+      ? { audience: { "@type": "Audience", audienceType: detail.audience } }
       : {}),
     author: { "@id": ids.person },
     creator: { "@id": ids.person },

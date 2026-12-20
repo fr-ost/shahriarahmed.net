@@ -5,9 +5,11 @@ import {
   BotMessageSquare,
   BriefcaseBusiness,
   Building2,
+  Compass,
   ChartCandlestick,
   CodeXml,
   FlaskConical,
+  Globe,
   Handshake,
   Mail,
   MapPin,
@@ -15,6 +17,9 @@ import {
   Microscope,
   MousePointerClick,
   Puzzle,
+  Rocket,
+  Sparkles,
+  UsersRound,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
@@ -50,6 +55,11 @@ export const contentIcons: Record<IconKey, LucideIcon> = {
   handshake: Handshake,
   megaphone: Megaphone,
   workflow: Workflow,
+  sparkles: Sparkles,
+  rocket: Rocket,
+  compass: Compass,
+  globe: Globe,
+  users: UsersRound,
 };
 
 type IconComponent = ComponentType<{ size?: number; className?: string }>;

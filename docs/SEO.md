@@ -226,7 +226,7 @@ the title and description. The table was generated from the built site.
 | ------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------- |
 | `/`                                   | Shahriar Ahmed — Researcher & Co-Founder of Unique Labs (55) | Shahriar Ahmed (Shahriar Ahmed Tushar): Biochemistry & Molecular Biology researcher at the University of Rajshahi, Bangladesh, and co-founder of Unique Labs. (157)   | Shahriar Ahmed                     | Shahriar Ahmed — Co-Founder, Unique Labs                       |
 | `/about`                              | About Shahriar Ahmed Tushar — Researcher & Founder (50)      | Shahriar Ahmed (Shahriar Ahmed Tushar) is a biochemistry researcher from Rajshahi, Bangladesh, and Co-Founder & COO of Unique Labs. Background, skills, FAQ. (156)    | About Shahriar Ahmed               | Shahriar Ahmed — Co-Founder, Unique Labs                       |
-| `/unique-labs`                        | Unique Labs by Shahriar Ahmed — KOC, Marketing & Web3 (53)   | Unique Labs, co-founded in 2019 by Shahriar Ahmed: KOC and consultancy, digital marketing, blockchain development, and Chrome extensions such as Unique PDF. (156)    | Unique Labs                        | Shahriar Ahmed — Co-Founder, Unique Labs                       |
+| `/unique-labs`                        | Unique Labs by Shahriar Ahmed — Web3 Growth & Software (54)  | Unique Labs, the Dhaka Web3 growth and software company Shahriar Ahmed co-founded in 2019: KOC and KOL marketing, 9 Chrome extensions, 243 partners. (148)            | Unique Labs                        | Shahriar Ahmed — Co-Founder, Unique Labs                       |
 | `/research`                           | Research & Publications — Shahriar Ahmed (40)                | Research by Shahriar Ahmed Tushar in Biochemistry & Molecular Biology at the University of Rajshahi: cancer biology and a Journal of Molecular Structure paper. (159) | Research                           | Shahriar Ahmed — Co-Founder, Unique Labs                       |
 | `/research/mcl-1-azo-hydrazone-paper` | Mcl-1 Azo–Hydrazone Paper Explained — Shahriar Ahmed (52)    | A plain-language guide by co-author Shahriar Ahmed Tushar to a 2026 Journal of Molecular Structure paper: an azo–hydrazone compound, its optics and Mcl-1. (154)      | Our Mcl-1 paper, in plain language | Shahriar Ahmed — Co-Founder, Unique Labs                       |
 | `/projects`                           | Projects by Shahriar Ahmed — Chrome Extensions & Bots (53)   | Projects by Shahriar Ahmed: Unique Labs’ Chrome extensions (UnfollowX Pro, GrowX, Unique PDF, FrameShot and more), a daily BCS Telegram bot, and archived work. (159) | Selected Projects                  | Shahriar Ahmed — Co-Founder, Unique Labs                       |
@@ -241,7 +241,7 @@ the title and description. The table was generated from the built site.
 | `/projects/rowlio`                    | Rowlio — Chrome Extension by Shahriar Ahmed (43)             | Rowlio, a free Chrome web scraper by Shahriar Ahmed at Unique Labs: extract tables, listings, links and contacts into rows; export to CSV, Excel or JSON. (153)       | Rowlio                             | Rowlio: turn any webpage into structured data                  |
 | `/projects/bcs-newspaper-brief`       | BCS Current Affairs Telegram Bot — Shahriar Ahmed (49)       | Newspaper Brief Daily for BCS (@BCSNWZ_bot), a Telegram bot by Shahriar Ahmed: daily BCS current affairs notes in Bangla and three MCQs, every day at 8 AM. (155)     | Newspaper Brief Daily for BCS      | Shahriar Ahmed — Co-Founder, Unique Labs                       |
 | `/experience`                         | Experience — Shahriar Ahmed, Unique Labs & BMB Research (55) | Experience of Shahriar Ahmed: Co-Founder & COO of Unique Labs since 2019; Master’s student in Biochemistry & Molecular Biology at the University of Rajshahi. (157)   | Experience                         | Shahriar Ahmed — Co-Founder, Unique Labs                       |
-| `/experience/web3`                    | Web3 Experience — Shahriar Ahmed (32)                        | Web3 experience of Shahriar Ahmed, Co-Founder of Unique Labs: KOC and consultancy, digital marketing, and blockchain development for Web3 brands and projects. (158)  | Web3 Experience                    | Shahriar Ahmed — Co-Founder, Unique Labs                       |
+| `/experience/web3`                    | Web3 Experience — Shahriar Ahmed (32)                        | Web3 experience of Shahriar Ahmed, Co-Founder & COO of Unique Labs: KOC and KOL marketing, token launches and community work with 243 Web3 partners. (148)            | Web3 Experience                    | Shahriar Ahmed — Co-Founder, Unique Labs                       |
 | `/contact`                            | Contact Shahriar Ahmed — Email & Profiles (41)               | Contact Shahriar Ahmed (Shahriar Ahmed Tushar) in Rajshahi, Bangladesh, by email or through Google Scholar, ORCID, LinkedIn, GitHub, X and Telegram. (148)            | Contact Shahriar Ahmed             | Shahriar Ahmed — Co-Founder, Unique Labs                       |
 | `/cv`                                 | CV — Shahriar Ahmed Tushar, Biochemistry & Unique Labs (54)  | CV of Shahriar Ahmed Tushar, Rajshahi, Bangladesh: B.Sc. (Hons) and Master’s in Biochemistry & Molecular Biology, publication, Unique Labs. PDF download. (153)       | Shahriar Ahmed Tushar              | Shahriar Ahmed — Co-Founder, Unique Labs                       |
 | `/now`                                | Now — What Shahriar Ahmed Is Working On (39)                 | What Shahriar Ahmed is doing now: a Master’s in Biochemistry & Molecular Biology at the University of Rajshahi, Unique Labs, and Chrome extensions. (147)             | What I’m doing now                 | Shahriar Ahmed — Co-Founder, Unique Labs                       |
@@ -1074,13 +1074,17 @@ npm run build                       # picks up the new PDF
 ## H. Sitemap, robots and llms.txt (Done)
 
 **`app/robots.ts`:** allow all, plus the `Sitemap:` line. The `Host:` line
-is gone.
+is gone. Since December 2026 the AI crawlers are also named explicitly
+(see section P).
 
 ```ts
-// app/robots.ts
+// app/robots.ts (shortened)
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: [
+      { userAgent: "*", allow: "/" },
+      { userAgent: aiCrawlers, allow: "/" }, // GPTBot, ClaudeBot, PerplexityBot, …
+    ],
     sitemap: `${site.url}/sitemap.xml`,
   };
 }
@@ -1092,7 +1096,7 @@ export default function robots(): MetadataRoute.Robots {
   exist.
 - There is no `changefreq` or `priority`.
 - Images are listed only where they matter: the portrait on `/` and
-  `/about`, and each product page's cover.
+  `/about`, and each product page's cover and screenshots.
 - Legal pages stay indexable, with the date written on the page as their
   `lastmod`.
 
@@ -1119,7 +1123,9 @@ evens out as pages get their own data files.
 - lists the new pages (explainer, bot, CV, Now);
 - gives each product's own page on this site next to its product website;
 - links the paper to its explainer;
-- adds a Blog section once there are posts.
+- adds a Blog section once there are posts;
+- since December 2026: key facts, the Unique Labs services, partners and
+  leadership, and a link to `/llms-full.txt` (section P).
 
 ---
 
@@ -1545,3 +1551,81 @@ which Claude can make on request.
 | 11   | 1–7 Feb        | Cross-post build logs with canonical URLs (L3); Product Hunt / AlternativeTo listings. Post 10                                                                                       | You               | M      | Posts 4, 6 | Referring domains up in GSC                          |
 | 12   | 8–14 Feb       | Grow /experience and /experience/web3 with your details (F). Post 11                                                                                                                 | You → Code        | M      | Your facts | 500+ words each                                      |
 | 13   | 15–21 Feb      | Post 12. Review KPIs against the week-1 baselines; plan the next quarter                                                                                                             | You               | S      | All        | Branded positions and indexed pages up from baseline |
+
+---
+
+## P. Unique Labs work and GEO (Done, December 2026)
+
+**What changed.** Everything about Unique Labs on this site now comes from
+the company website (repository `fr-ost/www.uniquelabs.org`): the facts,
+and the service, journey and product text as published there, in
+`data/unique-labs.ts` and `data/product-details.ts`. The summaries and FAQ
+answers written for this site only restate those facts.
+
+| From the company site                                       | Where it appears here                                                                                                           |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 8 services (`service-pages.ts`), 4 of them core             | /unique-labs panel (each links to its page on uniquelabs.org), home card (core 4), ticker, /experience/web3 aside, CV, llms.txt |
+| Journey 2019–2026 (`milestones.ts`)                         | /unique-labs "From airdrop hunters to a company"; llms-full.txt                                                                 |
+| 243 partners, 38 Tier 1, as of Nov 2026 (`partnerships.ts`) | /unique-labs (Tier 1 names and roles, link to the full list), /experience/web3, About, CV, FAQ, llms files                      |
+| Leadership (`team.ts`)                                      | /unique-labs "The team" (links to each profile); Organization `founder` and `employee`                                          |
+| HQ, email, LinkedIn, mission (`company.ts`, /press)         | /unique-labs panel and FAQ; Organization `address`, `email`, `sameAs`                                                           |
+| Per product: "What is…", audience, FAQs, screenshots        | Each /projects/{slug} page; SoftwareApplication `screenshot` and `audience`; FAQPage; sitemap images                            |
+
+Not imported, on purpose:
+
+- **Partner logos.** Names only, with a link to the full list on
+  uniquelabs.org. The personal site stays light, and the logos stay with
+  their owners.
+- **The insight article** "How to see who doesn't follow you back on X"
+  (author: Shahriar Ahmed). It is a draft on the company site
+  (`draft: true`) and still has a `[TEAM INPUT]` placeholder. **[CONFIRM]**
+  once it is published there, it can become a blog post here with a
+  canonical link to whichever copy is the original.
+- **Case studies.** The company site has none published yet (only a
+  template).
+
+**GEO (generative engine optimisation).** The goal is that ChatGPT,
+Perplexity, Google AI Overviews, Copilot, Gemini and Claude answer "Who is
+Shahriar Ahmed?" and "What is Unique Labs?" correctly, and cite this site.
+
+1. **Answer first.** /about, /unique-labs and every product page open with
+   a short summary that can be quoted on its own ("In brief", "What is
+   Rowlio?").
+2. **FAQ blocks with FAQPage markup** on /about (5), /unique-labs (8) and
+   each product page (2–5), from the shared `FaqList` and `faqNode()`. The
+   visible text and the JSON-LD come from the same data. Google shows FAQ
+   rich results only for a few authoritative sites, but the markup still
+   helps other engines and assistants read the answers.
+3. **Entity facts that agree everywhere.** Founded 2019, Dhaka HQ (the
+   company) and Rajshahi (the person), Abrar Hamim as Founder & CEO and
+   Shahriar Ahmed as Co-Founder & COO, 243 partners. The same facts are in
+   the page text, the JSON-LD, llms.txt and llms-full.txt, and match the
+   company's press page.
+4. **Organization JSON-LD** now lists both founders, the address, the
+   email, LinkedIn in `sameAs`, `alternateName` (UniqueLabs, Unique Tech),
+   and on /unique-labs the leadership (`employee`) and the services
+   (`hasOfferCatalog` with 8 `Service` offers, each linking to its page).
+5. **`/llms-full.txt`** (new): about 47 KB of plain text covering the about
+   page and FAQ, experience, education, research and the paper (with
+   abstract), Unique Labs (in brief, story, services, journey, partners,
+   leadership, FAQ), Web3, and every product with its features and FAQs.
+   `/llms.txt` gains key facts and the Unique Labs section and links to it.
+   Both are built from `lib/llms.ts`, so they never drift from the pages.
+6. **robots.txt names the AI crawlers** (GPTBot, OAI-SearchBot,
+   ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot,
+   Perplexity-User, Google-Extended, Applebot-Extended, Amazonbot,
+   DuckAssistBot, meta-externalagent, CCBot) with `Allow: /`. `*` already
+   allowed them; naming them makes the intent explicit.
+
+**What only you can do (biggest GEO wins left):**
+
+- On www.uniquelabs.org/team/shahriar-ahmed, add a short bio and a link to
+  https://shahriarahmed.net (and `sameAs` in that page's Person JSON-LD).
+  Assistants trust a company page that points at the person's own site.
+- Add the same one-line bio on LinkedIn, X (@0x_nation), ORCID and Google
+  Scholar, naming Unique Labs and the University of Rajshahi.
+- Ask these questions each quarter (logged-out) and note what is cited:
+  "Who is Shahriar Ahmed Tushar?", "Who founded Unique Labs?", "What does
+  Unique Labs in Bangladesh do?", "Who built UnfollowX Pro?", "Which
+  Chrome extension shows who doesn't follow you back on X?". If an answer
+  is wrong, fix the source it cites first.

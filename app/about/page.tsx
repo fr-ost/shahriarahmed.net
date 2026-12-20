@@ -5,10 +5,11 @@ import { SkillsGrid } from "@/components/sections/skills";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BlockHeading } from "@/components/ui/block-heading";
 import { ButtonLink } from "@/components/ui/button";
+import { FaqList } from "@/components/ui/faq";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { about, pages, person } from "@/data/portfolio";
-import { buildPageJsonLd, ids, organizationNode, personNode } from "@/lib/json-ld";
+import { buildPageJsonLd, faqNode, ids, organizationNode, personNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 const page = pages.about;
@@ -23,7 +24,7 @@ export default function AboutPage() {
           page,
           type: "AboutPage",
           mainEntity: { "@id": ids.person },
-          nodes: [personNode(), organizationNode()],
+          nodes: [personNode(), organizationNode(), faqNode(about.faq, page.href)],
         })}
       />
       <PageHeader page={page} />
@@ -62,19 +63,7 @@ export default function AboutPage() {
 
         <section aria-labelledby="faq-title" className="mt-24 sm:mt-32">
           <BlockHeading id="faq-title" eyebrow="FAQ" title="Questions people ask" />
-          <div className="divide-y divide-line border-y border-line">
-            {about.faq.map((item) => (
-              <div
-                key={item.question}
-                className="grid grid-cols-1 gap-3 py-7 lg:grid-cols-12 lg:gap-12"
-              >
-                <h3 className="text-lg font-semibold tracking-tight text-fg lg:col-span-5">
-                  {item.question}
-                </h3>
-                <p className="leading-relaxed text-muted lg:col-span-7">{item.answer}</p>
-              </div>
-            ))}
-          </div>
+          <FaqList items={about.faq} />
         </section>
 
         <Reveal className="mt-16 flex flex-col gap-6 rounded-[2rem] border border-line p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">

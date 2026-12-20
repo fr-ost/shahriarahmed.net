@@ -5,12 +5,13 @@ import { notFound } from "next/navigation";
 import { KeepExploring } from "@/components/sections/explore";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
+import { FaqList } from "@/components/ui/faq";
 import { Markdown } from "@/components/ui/markdown";
 import { PageHeader } from "@/components/ui/page-header";
 import { pages, person, uniqueLabs } from "@/data/portfolio";
 import { productDetails } from "@/data/product-details";
 import { extensions } from "@/data/products";
-import { buildPageJsonLd, productNode } from "@/lib/json-ld";
+import { buildPageJsonLd, faqNode, productNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import type { PageMeta, ProductDetail, ProjectItem } from "@/lib/types";
 import { prettyUrl } from "@/lib/utils";
@@ -95,7 +96,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           type: "ItemPage",
           about: { "@id": software["@id"] },
           mainEntity: { "@id": software["@id"] },
-          nodes: [software],
+          nodes: [software, ...(detail?.faqs?.length ? [faqNode(detail.faqs, page.href)] : [])],
         })}
       />
       <PageHeader page={page} parents={[pages.projects]}>
@@ -139,6 +140,23 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <article className="lg:col-span-8">
+            {detail?.whatIs ? (
+              // Answer first: a summary that reads well on its own, e.g. when quoted.
+              <section
+                aria-labelledby="what-is-title"
+                className="mb-14 rounded-3xl border border-line bg-elevated p-6 shadow-card sm:p-8"
+              >
+                <h2 id="what-is-title" className="eyebrow text-accent">
+                  What is {item.name}?
+                </h2>
+                <p className="mt-3 text-lg leading-relaxed text-fg">{detail.whatIs}</p>
+                {detail.audience ? (
+                  <p className="mt-4 text-sm leading-relaxed text-muted">
+                    <span className="font-medium text-fg">Who it’s for:</span> {detail.audience}
+                  </p>
+                ) : null}
+              </section>
+            ) : null}
             <h2 className="text-3xl font-semibold tracking-tight text-fg">About {item.name}</h2>
             <div className="mt-6">
               {detail ? <Markdown text={detail.description} /> : <p>{item.description}</p>}
@@ -162,6 +180,53 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                     </li>
                   ))}
                 </ul>
+              </section>
+            ) : null}
+
+            {detail?.screenshots?.length ? (
+              <section aria-labelledby="screenshots-title" className="mt-14">
+                <h2
+                  id="screenshots-title"
+                  className="text-3xl font-semibold tracking-tight text-fg"
+                >
+                  Screenshots
+                </h2>
+                {/* The first screenshot full width, the rest two by two. */}
+                <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  {detail.screenshots.map((shot, index) => (
+                    <li key={shot.src} className={index === 0 ? "sm:col-span-2" : undefined}>
+                      <figure>
+                        <Image
+                          src={shot.src}
+                          alt={shot.alt}
+                          width={shot.width}
+                          height={shot.height}
+                          loading="lazy"
+                          sizes={
+                            index === 0
+                              ? "(min-width: 1024px) 760px, 100vw"
+                              : "(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
+                          }
+                          className="h-auto w-full rounded-2xl border border-line bg-elevated shadow-card"
+                        />
+                        {shot.caption ? (
+                          <figcaption className="mt-3 text-sm text-muted">
+                            {shot.caption}
+                          </figcaption>
+                        ) : null}
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            {detail?.faqs?.length ? (
+              <section aria-labelledby="faq-title" className="mt-14">
+                <h2 id="faq-title" className="text-3xl font-semibold tracking-tight text-fg">
+                  Questions about {item.name}
+                </h2>
+                <FaqList items={detail.faqs} layout="stacked" className="mt-6" />
               </section>
             ) : null}
           </article>

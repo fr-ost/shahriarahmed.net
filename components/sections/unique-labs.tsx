@@ -2,7 +2,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { contentIcons } from "@/components/icons";
-import { GitHubIcon } from "@/components/icons/brand-icons";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons/brand-icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Placeholder } from "@/components/ui/placeholder";
 import { Reveal } from "@/components/ui/reveal";
@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/ui/section";
 import { SmartLink } from "@/components/ui/smart-link";
 import { VennVisual } from "@/components/visuals/venn-visual";
 import { pages, person, sections, uniqueLabs } from "@/data/portfolio";
+import { companyFacts } from "@/data/unique-labs";
 import portrait from "@/public/images/shahriar-ahmed.webp";
 import { cn, pad2, prettyUrl } from "@/lib/utils";
 
@@ -43,6 +44,44 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
   const contactEmail = labs.contactEmail ?? person.email;
   const mailSubject = encodeURIComponent(`Hello ${labs.name}`);
 
+  const intro = (
+    <>
+      <div className="flex items-center gap-4 border-y border-panel-line py-5">
+        <span className="flex size-11 items-center justify-center rounded-full border border-panel-line text-sm font-semibold tracking-[-0.01em] text-panel-fg">
+          {person.givenName.charAt(0)}
+          {person.familyName.charAt(0)}
+        </span>
+        <div>
+          <p className="font-medium text-panel-fg">
+            {labs.founderRole} — {labs.founderName}
+          </p>
+          <p className="eyebrow mt-1 text-panel-muted">{labs.name}</p>
+        </div>
+      </div>
+      <p className="mt-6 text-lg leading-relaxed text-panel-muted">{labs.description}</p>
+
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <ButtonLink
+          href={`mailto:${contactEmail}?subject=${mailSubject}`}
+          variant="panel"
+          icon="mail"
+        >
+          Contact {labs.name}
+        </ButtonLink>
+        {labs.website ? (
+          <ButtonLink href={labs.website} variant="panel-outline">
+            Visit website
+          </ButtonLink>
+        ) : null}
+        {onPage ? null : (
+          <ButtonLink href={pages.uniqueLabs.href} variant="panel-outline" icon="arrow-right">
+            Company page
+          </ButtonLink>
+        )}
+      </div>
+    </>
+  );
+
   return (
     <section
       id={sections.uniqueLabs.id}
@@ -67,45 +106,15 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
                 spacing="none"
               />
 
-              <Reveal delay={0.1} className="mt-10">
-                <div className="flex items-center gap-4 border-y border-panel-line py-5">
-                  <span className="flex size-11 items-center justify-center rounded-full border border-panel-line text-sm font-semibold tracking-[-0.01em] text-panel-fg">
-                    {person.givenName.charAt(0)}
-                    {person.familyName.charAt(0)}
-                  </span>
-                  <div>
-                    <p className="font-medium text-panel-fg">
-                      {labs.founderRole} — {labs.founderName}
-                    </p>
-                    <p className="eyebrow mt-1 text-panel-muted">{labs.name}</p>
-                  </div>
-                </div>
-                <p className="mt-6 text-lg leading-relaxed text-panel-muted">{labs.description}</p>
-
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <ButtonLink
-                    href={`mailto:${contactEmail}?subject=${mailSubject}`}
-                    variant="panel"
-                    icon="mail"
-                  >
-                    Contact {labs.name}
-                  </ButtonLink>
-                  {labs.website ? (
-                    <ButtonLink href={labs.website} variant="panel-outline">
-                      Visit website
-                    </ButtonLink>
-                  ) : null}
-                  {onPage ? null : (
-                    <ButtonLink
-                      href={pages.uniqueLabs.href}
-                      variant="panel-outline"
-                      icon="arrow-right"
-                    >
-                      Company page
-                    </ButtonLink>
-                  )}
-                </div>
-              </Reveal>
+              {/* On the company page this is above the fold and the largest text, so it
+                  shows at once instead of waiting for the reveal (faster LCP). */}
+              {onPage ? (
+                <div className="mt-10">{intro}</div>
+              ) : (
+                <Reveal delay={0.1} className="mt-10">
+                  {intro}
+                </Reveal>
+              )}
             </div>
 
             <Reveal delay={0.15} className="lg:col-span-6">
@@ -142,7 +151,7 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
                   <Placeholder tone="panel" />
                 )}
               </ProfileField>
-              <ProfileField label="What we build" className="sm:col-span-2 lg:col-span-4">
+              <ProfileField label="Services" className="sm:col-span-2 lg:col-span-4">
                 {labs.whatWeBuild.length > 0 ? (
                   <ul className="mt-3 grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
                     {labs.whatWeBuild.map((service, index) => {
@@ -158,7 +167,20 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
                             </span>
                           </div>
                           <ItemHeading className="mt-5 text-lg font-semibold tracking-[-0.015em] text-panel-fg">
-                            {service.title}
+                            {service.href ? (
+                              <SmartLink
+                                href={service.href}
+                                className="group/svc inline-flex items-start gap-1.5 hover:text-panel-accent"
+                              >
+                                {service.title}
+                                <ArrowUpRight
+                                  aria-hidden
+                                  className="mt-1 size-3.5 shrink-0 text-panel-muted transition-colors group-hover/svc:text-panel-accent"
+                                />
+                              </SmartLink>
+                            ) : (
+                              service.title
+                            )}
                           </ItemHeading>
                           <p className="mt-2 text-[0.9375rem] leading-relaxed text-panel-muted">
                             {service.description}
@@ -171,9 +193,9 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
                   <Placeholder tone="panel" />
                 )}
               </ProfileField>
-              <ProfileField label="Current products" className="sm:col-span-2">
+              <ProfileField label="Current products" className="sm:col-span-2 lg:col-span-4">
                 {labs.products.length > 0 ? (
-                  <ul className="space-y-3">
+                  <ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                     {labs.products.map((product) => (
                       <li key={product.name}>
                         {product.href ? (
@@ -194,10 +216,22 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
                   <Placeholder tone="panel" />
                 )}
               </ProfileField>
-              <ProfileField label="Co-Founder">
-                <span className="font-medium">{labs.founderName}</span>
+              <ProfileField label="Founded">
+                <span className="font-medium">
+                  {labs.founded}
+                  {labs.formerName ? (
+                    <span className="block text-sm font-normal text-panel-muted">
+                      as {labs.formerName}
+                    </span>
+                  ) : null}
+                </span>
               </ProfileField>
-              <ProfileField label="Contact">
+              <ProfileField label="Headquarters">
+                <span className="font-medium">
+                  {companyFacts.headquarters.city}, {companyFacts.headquarters.country}
+                </span>
+              </ProfileField>
+              <ProfileField label="Contact" className="sm:col-span-2">
                 <a
                   href={`mailto:${contactEmail}`}
                   className="inline-flex max-w-full items-center gap-2 break-all hover:text-panel-accent"
@@ -206,6 +240,17 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
                   {contactEmail}
                 </a>
               </ProfileField>
+              {labs.linkedin ? (
+                <ProfileField label="LinkedIn" className="sm:col-span-2">
+                  <SmartLink
+                    href={labs.linkedin}
+                    className="inline-flex items-center gap-2 hover:text-panel-accent"
+                  >
+                    <LinkedInIcon size={15} />
+                    {labs.name}
+                  </SmartLink>
+                </ProfileField>
+              ) : null}
               {/* Shown once the company has them. */}
               {labs.website ? (
                 <ProfileField label="Website" className="sm:col-span-2">

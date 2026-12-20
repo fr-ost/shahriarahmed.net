@@ -8,9 +8,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProseBlock } from "@/components/ui/prose-block";
 import { pages, uniqueLabs, web3Experience, web3Intro } from "@/data/portfolio";
+import { companyFacts, partnerStats, tier1Partners } from "@/data/unique-labs";
 import { buildPageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-import { prettyUrl } from "@/lib/utils";
 
 const page = pages.web3;
 
@@ -38,30 +38,36 @@ export default function Web3Page() {
           <ProseBlock id="koc-title" copy={web3Intro} />
         </div>
 
-        {/* Partnerships live on the Unique Labs website. */}
-        {uniqueLabs.website ? (
-          <section
-            aria-labelledby="partnerships-title"
-            className="mt-24 flex flex-col gap-6 rounded-3xl border border-line bg-elevated p-6 shadow-card sm:mt-32 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+        {/* The full partner list lives on the Unique Labs website. */}
+        <section
+          aria-labelledby="partnerships-title"
+          className="mt-24 rounded-3xl border border-line bg-elevated p-6 shadow-card sm:mt-32 sm:p-8"
+        >
+          <p className="eyebrow text-faint">Partnerships</p>
+          <h2
+            id="partnerships-title"
+            className="mt-2 text-2xl font-semibold tracking-tight text-fg"
           >
-            <div>
-              <p className="eyebrow text-faint">Partnerships</p>
-              <h2
-                id="partnerships-title"
-                className="mt-2 text-2xl font-semibold tracking-tight text-fg"
-              >
-                Partnerships are on the {uniqueLabs.name} website
-              </h2>
-              <p className="mt-2 leading-relaxed text-muted">
-                The exchanges, launchpads, and Web3 projects {uniqueLabs.name} works with are listed
-                there.
-              </p>
-            </div>
-            <ButtonLink href={uniqueLabs.website} variant="secondary" className="shrink-0">
-              {prettyUrl(uniqueLabs.website)}
+            {partnerStats.total} partners through {uniqueLabs.name}
+          </h2>
+          <p className="mt-2 max-w-3xl leading-relaxed text-muted">
+            {partnerStats.tier1} of them Tier 1, as of{" "}
+            <time dateTime={partnerStats.updated.dateTime}>{partnerStats.updated.label}</time>:{" "}
+            {tier1Partners
+              .slice(0, 12)
+              .map((partner) => partner.name)
+              .join(", ")}{" "}
+            and more — as an ambassador, a KOC or KOL partner, or a campaign partner.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <ButtonLink href={`${pages.uniqueLabs.href}#partners-title`} icon="arrow-right">
+              Tier 1 partners and journey
             </ButtonLink>
-          </section>
-        ) : null}
+            <ButtonLink href={companyFacts.pages.partnerships} variant="secondary">
+              All partners on uniquelabs.org
+            </ButtonLink>
+          </div>
+        </section>
       </div>
       <KeepExploring current={page.href} />
     </>

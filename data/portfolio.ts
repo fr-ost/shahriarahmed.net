@@ -18,6 +18,7 @@ import type {
   CurrentResearch,
   EducationEntry,
   ExperienceEntry,
+  FaqItem,
   LabeledValue,
   NavItem,
   PageMeta,
@@ -32,6 +33,7 @@ import type {
   UniqueLabsInfo,
 } from "@/lib/types";
 import { extensions, productivityExtensions, productsUrl, xExtensions } from "./products";
+import { companyFacts, services } from "./unique-labs";
 
 /* ── Site & SEO ─────────────────────────────────────────────────────────── */
 
@@ -91,6 +93,9 @@ export const person = {
     "Web3",
     "Blockchain Development",
     "KOC Marketing",
+    "KOL Marketing",
+    "Token Launch Marketing",
+    "Community Management",
     "Digital Marketing",
     "Chrome Extension Development",
   ],
@@ -281,11 +286,11 @@ export const pages = {
     eyebrow: "Company",
     title: "Unique",
     titleAccent: "Labs",
-    seoTitle: "Unique Labs by Shahriar Ahmed — KOC, Marketing & Web3",
+    seoTitle: "Unique Labs by Shahriar Ahmed — Web3 Growth & Software",
     seoDescription:
-      "Unique Labs, co-founded in 2019 by Shahriar Ahmed: KOC and consultancy, digital marketing, blockchain development, and Chrome extensions such as Unique PDF.",
+      "Unique Labs, the Dhaka Web3 growth and software company Shahriar Ahmed co-founded in 2019: KOC and KOL marketing, 9 Chrome extensions, 243 partners.",
     description:
-      "Unique Labs, co-founded by Shahriar Ahmed, offers KOC and consultancy services, digital marketing, and blockchain development for brands and Web3 projects.",
+      "Unique Labs, co-founded by Shahriar Ahmed, offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development for brands and Web3 projects.",
     icon: "building",
   },
   research: {
@@ -331,9 +336,9 @@ export const pages = {
     eyebrow: "Experience",
     title: "Web3",
     titleAccent: "Experience",
-    description: "Web3 work through Unique Labs: KOC and consultancy, marketing, and development.",
+    description: "Web3 work through Unique Labs: KOC and KOL campaigns, launches, and development.",
     seoDescription:
-      "Web3 experience of Shahriar Ahmed, Co-Founder of Unique Labs: KOC and consultancy, digital marketing, and blockchain development for Web3 brands and projects.",
+      "Web3 experience of Shahriar Ahmed, Co-Founder & COO of Unique Labs: KOC and KOL marketing, token launches and community work with 243 Web3 partners.",
     summary: "Web3 work through Unique Labs.",
     icon: "blocks",
   },
@@ -515,7 +520,7 @@ export const about: {
   focusAreas: string[];
   profile: LabeledValue[];
   /** Questions people ask, answered on /about. */
-  faq: { question: string; answer: string }[];
+  faq: FaqItem[];
 } = {
   inBrief:
     "Shahriar Ahmed (full name Shahriar Ahmed Tushar) is a Bangladeshi biochemistry researcher and Web3 founder based in Rajshahi. Shahriar completed a B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), is now doing a Master’s there in cancer biology, and co-authored a 2026 paper in the Journal of Molecular Structure. In 2019 Shahriar co-founded Unique Labs — Co-Founder & COO today — and builds Chrome extensions such as UnfollowX Pro, GrowX and Unique PDF.",
@@ -523,7 +528,7 @@ export const about: {
     "I am a Biochemistry & Molecular Biology researcher interested in understanding molecular mechanisms underlying disease and exploring how modern computational technologies can accelerate scientific discovery.",
     "I completed my B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), and I am now doing my Master’s there, with research rooted in cancer biology. In the lab I work with cell culture, SDS-PAGE, affinity chromatography, hemagglutination and MTT assays, qPCR and apoptosis analysis; on the computer, with density functional theory (DFT) and molecular docking — the methods behind our 2026 paper on an azo–hydrazone compound and the cancer protein Mcl-1.",
     "From July 2025 to September 2026 I was a research member of the Computational Biosciences and Chemistry Research Organization (CBCRO). Earlier, I served as Joint IT Secretary of the ASM Student Chapter at the University of Rajshahi.",
-    "Alongside research, I co-founded Unique Labs in 2019 — it began as Unique Tech — and I am its Co-Founder & COO. We offer KOC (Key Opinion Consumer) and consultancy services, digital marketing, and blockchain development, and we build our own Chrome extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio, ScoreX, XAICG and UniqueFarm. I also run a Telegram bot that sends daily current affairs to BCS exam candidates.",
+    "Alongside research, I co-founded Unique Labs in 2019 — it began as Unique Tech — and I am its Co-Founder & COO. It is a Web3 growth and software company based in Dhaka: we run KOC (Key Opinion Consumer) and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, and we have worked with 243 partners, such as LBank, Gate, Bitget and Bybit. We also build our own Chrome extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio, ScoreX, XAICG and UniqueFarm. I also run a Telegram bot that sends daily current affairs to BCS exam candidates.",
     "I live and work in Rajshahi, Bangladesh, in English and Bangla.",
   ],
   focusAreas: [
@@ -553,7 +558,7 @@ export const about: {
     {
       question: "What is Unique Labs?",
       answer:
-        "Unique Labs is a Web3 growth and software company I co-founded in 2019, first under the name Unique Tech. It offers KOC and consultancy services, digital marketing and blockchain development, and it builds Chrome extensions such as UnfollowX Pro, GrowX and Unique PDF. Its website is www.uniquelabs.org.",
+        "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first under the name Unique Tech. It offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development, has worked with 243 partners, and builds Chrome extensions such as UnfollowX Pro, GrowX and Unique PDF. Its website is www.uniquelabs.org.",
     },
     {
       question: "What does Shahriar Ahmed research?",
@@ -577,7 +582,7 @@ export const about: {
 
 export const uniqueLabs: UniqueLabsInfo = {
   name: "Unique Labs",
-  tagline: "Building at the intersection of technology, AI, and experimentation.",
+  tagline: "Helping brands and Web3 projects build, launch and grow.",
   founderRole: "Co-Founder & COO",
   founded: "2019",
   formerName: "Unique Tech",
@@ -585,35 +590,12 @@ export const uniqueLabs: UniqueLabsInfo = {
   founderProfile: "https://www.uniquelabs.org/team/shahriar-ahmed",
   founderName: person.name,
   description:
-    "Unique Labs is the company I co-founded in 2019, first as Unique Tech. We offer KOC and consultancy services, digital marketing, and blockchain development — helping brands and Web3 projects build, launch, and grow — and we build our own Chrome extensions.",
+    "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first as Unique Tech. We run KOC and KOL campaigns, consultancy, digital marketing and blockchain development for brands and Web3 projects, and we build our own Chrome extensions.",
+  // As on the company website (www.uniquelabs.org/about).
   mission:
-    "To help brands and Web3 projects grow with trust — combining authentic, community-driven marketing and clear strategy with secure, reliable blockchain technology.",
-  whatWeBuild: [
-    {
-      title: "KOC & Consultancy",
-      description:
-        "Key Opinion Consumer (KOC) campaigns that turn real users into credible voices for a product, alongside consulting on launch, growth, and community strategy.",
-      icon: "handshake",
-    },
-    {
-      title: "Digital Marketing",
-      description:
-        "Social media, content, and community campaigns — planned around clear goals and measured by results.",
-      icon: "megaphone",
-    },
-    {
-      title: "Blockchain Development",
-      description:
-        "Smart contracts, tokens, dApps, and Web3 integrations — designed, tested, and built with security in mind.",
-      icon: "blocks",
-    },
-    {
-      title: "AI & Automation",
-      description:
-        "Bots, workflow automation, and AI-assisted tools that take repetitive work off a team’s plate.",
-      icon: "workflow",
-    },
-  ],
+    "To help brands and Web3 projects build, launch and grow, and to make useful technology accessible to everyone.",
+  // The company's services (data/unique-labs.ts), each linking to its page there.
+  whatWeBuild: services,
   // The company's Chrome extensions (data/products.ts).
   products: extensions.map((item) => ({
     name: item.status ? `${item.name} (${item.status})` : item.name,
@@ -622,15 +604,18 @@ export const uniqueLabs: UniqueLabsInfo = {
   })),
   focusAreas: [
     "Web3",
+    "KOC & KOL marketing",
+    "Token launches",
+    "Community management",
     "Blockchain",
-    "KOC marketing",
-    "Digital marketing",
-    "Consultancy",
-    "AI & automation",
+    "Chrome extensions",
+    "AI & experimentation",
   ],
   website: "https://www.uniquelabs.org/",
   github: null,
-  contactEmail: null,
+  contactEmail: companyFacts.email,
+  linkedin: companyFacts.linkedin,
+  alternateNames: ["UniqueLabs"],
 };
 
 /* ── Research ───────────────────────────────────────────────────────────── */
@@ -693,9 +678,10 @@ export const uniqueLabsStory: ProseCopy = {
   eyebrow: "Story",
   title: "How Unique Labs started",
   paragraphs: [
-    "I co-founded Unique Labs in 2019. It started as Unique Tech, and today I run it as Co-Founder & COO.",
-    "The company works in two directions. For brands and Web3 projects, we offer KOC (Key Opinion Consumer) and consultancy services, digital marketing, and blockchain development — smart contracts, tokens and dApps. And we build our own Chrome extensions: tools for growing an X (Twitter) account, such as [UnfollowX Pro](/projects/unfollowx-pro) and [GrowX](/projects/growx), and free tools for everyday work in the browser, such as [Unique PDF](/projects/unique-pdf), [FrameShot](/projects/frameshot), [Twofold](/projects/twofold) and [Rowlio](/projects/rowlio).",
-    "Each product has its own page on this site, with what it does and links to its website and Chrome Web Store listing. The company’s partnerships and full catalogue are on [uniquelabs.org](https://www.uniquelabs.org/).",
+    "Unique Labs started in 2019 as Unique Tech: a group of friends rather than a company. We hunted crypto airdrops and took on pay-to-work jobs together, and learned how Web3 projects find their first users by being those users. Over the next years we moved from airdrops to launchpads, then from joining communities to helping run them.",
+    "2024 was the turning point: exploring turned into a business, and we began working as KOL and KOC partners for exchanges, launchpads and ecosystems. Today Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, led by Abrar Hamim as Founder & CEO and by me as Co-Founder & COO.",
+    "The company works in two directions. For brands and Web3 projects, we run KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development. And we build our own Chrome extensions: tools for growing an X (Twitter) account, such as [UnfollowX Pro](/projects/unfollowx-pro) and [GrowX](/projects/growx), and free tools for everyday work in the browser, such as [Unique PDF](/projects/unique-pdf), [FrameShot](/projects/frameshot), [Twofold](/projects/twofold) and [Rowlio](/projects/rowlio).",
+    "Each product has its own page on this site. The services, partners and full company story are on [uniquelabs.org](https://www.uniquelabs.org/).",
   ],
 };
 
@@ -705,7 +691,7 @@ export const web3Intro: ProseCopy = {
   title: "KOC marketing, and what I do in Web3",
   paragraphs: [
     "A Key Opinion Consumer (KOC) is an everyday user who shares a genuine experience of a product with their own community. A Key Opinion Leader (KOL) is an influencer or expert with a large following. KOC campaigns trade reach for trust: smaller voices, closer to the people they talk to.",
-    "At [Unique Labs](/unique-labs) I work on KOC and consultancy, digital marketing and blockchain development for Web3 brands and projects: planning launches and growth, running community campaigns, and building smart contracts, tokens and dApps.",
+    "At [Unique Labs](/unique-labs) I work on KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development for Web3 brands and projects: planning launches and growth, running community campaigns, and building smart contracts, tokens and dApps.",
   ],
 };
 
@@ -840,7 +826,7 @@ export const experience: ExperienceEntry[] = [
     current: true,
     featured: true,
     description:
-      "Co-founded Unique Labs (first called Unique Tech) in 2019 and run it as Co-Founder & COO: KOC and consultancy services, digital marketing and blockchain development, and our own Chrome extensions.",
+      "Co-founded Unique Labs (first called Unique Tech) in 2019 and run it as Co-Founder & COO: a Web3 growth and software company in Dhaka offering KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, with 243 partners and nine Chrome extensions of our own.",
     link: { label: "About Unique Labs", href: "/unique-labs" },
   },
   {
@@ -917,7 +903,7 @@ export const web3Experience: ExperienceEntry[] = [
     current: true,
     featured: true,
     description:
-      "KOC and consultancy services, digital marketing, and blockchain development — helping brands and Web3 projects build, launch, and grow.",
+      "KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development — helping brands and Web3 projects build, launch and grow. 243 partners as of November 2026, including LBank, Gate, Bitget and Bybit.",
     link: { label: "About Unique Labs", href: "/unique-labs" },
   },
   {

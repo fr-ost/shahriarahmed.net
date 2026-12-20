@@ -25,6 +25,7 @@ import {
   uniqueLabs,
 } from "@/data/portfolio";
 import { extensions, productsUrl } from "@/data/products";
+import { companyFacts, partnerStats } from "@/data/unique-labs";
 import type { ProjectItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -258,27 +259,34 @@ export function Work() {
             </Link>
           </h3>
           <p className="mt-4 max-w-sm leading-relaxed text-panel-muted">{uniqueLabs.tagline}</p>
+          <p className="eyebrow mt-4 text-panel-muted">
+            {companyFacts.headquarters.city} · Since {companyFacts.founded} · {partnerStats.total}{" "}
+            partners
+          </p>
 
+          {/* The four core services; all of them are on /unique-labs. */}
           <ul className="mt-8 divide-y divide-panel-line border-y border-panel-line">
-            {uniqueLabs.whatWeBuild.map((service) => {
-              const Icon = contentIcons[service.icon];
-              return (
-                <li key={service.title} className="flex items-start gap-4 py-3.5 lg:py-4">
-                  <Icon
-                    aria-hidden
-                    className="mt-0.5 size-[1.125rem] shrink-0 text-panel-accent"
-                    strokeWidth={1.6}
-                  />
-                  <span className="min-w-0">
-                    <span className="block text-[0.9375rem] text-panel-fg">{service.title}</span>
-                    {/* Only where the tall card has room for it; the full text is on /unique-labs. */}
-                    <span className="mt-1 hidden text-sm leading-relaxed text-panel-muted lg:block">
-                      {service.description}
+            {uniqueLabs.whatWeBuild
+              .filter((service) => service.core)
+              .map((service) => {
+                const Icon = contentIcons[service.icon];
+                return (
+                  <li key={service.title} className="flex items-start gap-4 py-3.5 lg:py-4">
+                    <Icon
+                      aria-hidden
+                      className="mt-0.5 size-[1.125rem] shrink-0 text-panel-accent"
+                      strokeWidth={1.6}
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-[0.9375rem] text-panel-fg">{service.title}</span>
+                      {/* Only where the tall card has room for it; the full text is on /unique-labs. */}
+                      <span className="mt-1 hidden text-sm leading-relaxed text-panel-muted lg:block">
+                        {service.description}
+                      </span>
                     </span>
-                  </span>
-                </li>
-              );
-            })}
+                  </li>
+                );
+              })}
           </ul>
 
           <div className="mt-auto flex items-center justify-between gap-4 pt-8">

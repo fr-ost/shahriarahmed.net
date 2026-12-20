@@ -122,7 +122,8 @@ Other content files:
 
 | File | What it holds |
 | --- | --- |
-| [`data/product-details.ts`](data/product-details.ts) | Product page copy: descriptions, features, covers |
+| [`data/unique-labs.ts`](data/unique-labs.ts) | Unique Labs services, journey, partners, leadership and FAQ, from www.uniquelabs.org |
+| [`data/product-details.ts`](data/product-details.ts) | Product page copy: summaries, descriptions, features, FAQs, covers, screenshots |
 | [`data/products.ts`](data/products.ts) | Unique Labs Chrome extensions (names, taglines, store links, websites) |
 | [`data/now.ts`](data/now.ts) | The `/now` page. Update `nowUpdated` when you edit it. |
 | [`data/posts.ts`](data/posts.ts) | Blog posts. The file explains the format. |
@@ -176,7 +177,7 @@ Links appear in the Contact section, grouped by their `group` (`research`, `prof
 
 ### Projects
 
-The Chrome extensions come from the Unique Labs website. **[`data/products.ts`](data/products.ts)** copies the names, taglines, summaries, store links, and product websites from `src/content/products.ts` in the `fr-ost/www.uniquelabs.org` repository, and the logos from its `public/images/products/` (saved here in `public/images/products/` as 96 px WebP, with the covers in `covers/`). Each extension also has its own page, `/projects/{slug}`, with the description and features from the company website, in `data/product-details.ts`. When a product is added or changed there, update these files to match.
+The Chrome extensions come from the Unique Labs website. **[`data/products.ts`](data/products.ts)** copies the names, taglines, summaries, store links, and product websites from `src/content/products.ts` in the `fr-ost/www.uniquelabs.org` repository, and the logos from its `public/images/products/` (saved here in `public/images/products/` as 96 px WebP, with the covers in `covers/`). Each extension also has its own page, `/projects/{slug}`, with the short answer, audience, description, features, FAQs and screenshots from the company website, in `data/product-details.ts` (screenshots in `public/images/products/screenshots/`). The company's services (`service-pages.ts`), journey (`milestones.ts`), partner count and Tier 1 partners (`partnerships.ts`), leadership (`team.ts`) and facts (`company.ts`, the /press page) are in **[`data/unique-labs.ts`](data/unique-labs.ts)**. When something is added or changed there, update these files to match.
 
 - An item can carry a `tagline` (used on the homepage) and a `status` such as "Beta" or "Private" (shown as a small label).
 - A project can link to its live site (`links.website`), list key facts (`details`), and group several apps under one card (`items`, each with its own link). The Chrome extensions and Telegram bots work this way.
@@ -197,7 +198,7 @@ Each entry in `publications` shows its title, authors, journal, abstract, DOI, a
 
 These are intentionally left empty rather than invented:
 
-- **Unique Labs.** GitHub and company contact email (falls back to the personal email). Its products are the Chrome extensions in `data/products.ts`. Its partnerships are on its own website (`uniqueLabs.website`, [www.uniquelabs.org](https://www.uniquelabs.org/)), which the Web3 page links to.
+- **Unique Labs.** GitHub. Its products are the Chrome extensions in `data/products.ts`; its services, journey, partner numbers and leadership are in `data/unique-labs.ts`. The full partner list stays on its own website ([www.uniquelabs.org/partnerships](https://www.uniquelabs.org/partnerships)), which /unique-labs and the Web3 page link to.
 - **Achievements.** None listed yet, so the page is hidden. It returns 404 and is not linked.
 - **Projects.** GitHub links (`links.github`).
 - **Research.** The current research is confidential until published, so the Research page shows a placeholder (`currentResearch`). Add the project details there after publication.
@@ -214,8 +215,9 @@ These are intentionally left empty rather than invented:
 - **Titles and descriptions.** Every page has its own title, description, and canonical URL (`seoTitle` and `seoDescription` in `pages`; the homepage uses `site.title` and `site.description`). Keep titles under about 60 characters and descriptions under about 160.
 - **Structured data.** Every page describes itself and points to the same person, website, and company (`lib/json-ld.ts`), including the alternative name `person.fullName`, the profile links, the ORCID iD, the University of Rajshahi and Unique Labs, plus a breadcrumb.
 - **UnfollowX Pro.** Its privacy page describes the extension as a `SoftwareApplication` whose canonical page is its own website, www.unfollowx.com.
-- **Sitemap and robots.** `/sitemap.xml` lists every page, with the date its content last changed (from git history, `lib/lastmod.ts`; left out when unknown) and the portrait and product covers for image search. `/robots.txt` allows all crawlers and points to the sitemap. Sitemaps list pages, not keywords. Keywords belong in titles, headings, text, and structured data, which is where they are.
-- **`/llms.txt`.** A plain-text summary of the site for AI assistants.
+- **FAQs.** /about, /unique-labs and each product page show their questions and answers as text and as FAQPage markup, from the same data (`FaqList` and `faqNode()`).
+- **Sitemap and robots.** `/sitemap.xml` lists every page, with the date its content last changed (from git history, `lib/lastmod.ts`; left out when unknown) and the portrait, product covers and screenshots for image search. `/robots.txt` allows all crawlers, names the AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others) explicitly, and points to the sitemap. Sitemaps list pages, not keywords. Keywords belong in titles, headings, text, and structured data, which is where they are.
+- **`/llms.txt` and `/llms-full.txt`.** A plain-text summary of the site for AI assistants, and the full text of its main pages, both built from the same data as the pages (`lib/llms.ts`). See [`docs/SEO.md`](docs/SEO.md), section P, for the GEO notes.
 
 </details>
 

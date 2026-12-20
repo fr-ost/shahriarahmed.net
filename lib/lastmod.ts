@@ -47,7 +47,7 @@ export function lastModified(paths: string[]): string | undefined {
 }
 
 /** Content shared by many pages: the profile data and the page shell. */
-const shared = ["data/portfolio.ts", "components/sections", "components/ui"];
+const shared = ["data/portfolio.ts", "data/unique-labs.ts", "components/sections", "components/ui"];
 
 /** The files each page's content comes from. */
 const sources: Record<string, string[]> = {
@@ -63,6 +63,8 @@ const sources: Record<string, string[]> = {
   "/experience": ["app/experience", ...shared],
   "/experience/web3": ["app/experience/web3", ...shared],
   "/unique-labs": ["app/unique-labs", "data/products.ts", ...shared],
+  "/llms.txt": ["app/llms.txt", "data", "lib/llms.ts"],
+  "/llms-full.txt": ["app/llms-full.txt", "data", "lib/llms.ts"],
   "/achievements": ["app/achievements", ...shared],
   "/contact": ["app/contact", ...shared],
   "/cv": ["app/cv", ...shared],
