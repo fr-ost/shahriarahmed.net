@@ -1,6 +1,7 @@
 import {
   about,
   archivedProjects,
+  developerFaq,
   education,
   experience,
   pages,
@@ -16,7 +17,7 @@ import {
 } from "@/data/portfolio";
 import { sortedPosts } from "@/data/posts";
 import { productDetails } from "@/data/product-details";
-import { extensions } from "@/data/products";
+import { extensions, listNames } from "@/data/products";
 import { unfollowX } from "@/data/unfollowx";
 import {
   companyFacts,
@@ -63,6 +64,7 @@ const keyFacts = () => {
     `- Name: ${person.name} (full name ${person.fullName})`,
     `- Based in: ${person.location.city}, ${person.location.country}`,
     `- Role: ${person.jobTitle} of ${uniqueLabs.name} (co-founded ${uniqueLabs.founded}${uniqueLabs.formerName ? `, first as ${uniqueLabs.formerName}` : ""}): ${absolute(pages.uniqueLabs.href)}`,
+    `- Developer of: all ${extensions.length} ${uniqueLabs.name} Chrome extensions (${listNames(extensions)}): ${absolute(pages.projects.href)}`,
     `- Field: ${person.field}, ${person.institution}`,
     ...completed.map(
       (entry) =>
@@ -125,7 +127,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Chrome extensions",
     "",
-    `Built by ${uniqueLabs.name}. Each has a page on this site, its own website and a Chrome Web Store listing.`,
+    `All ${extensions.length} were developed by ${person.name} and are published by ${uniqueLabs.name}. Each has a page on this site, its own website and a Chrome Web Store listing.`,
     "",
     ...extensions.map((item) => {
       const links = [
@@ -288,10 +290,15 @@ export function buildLlmsFullTxt(): string {
     ...web3Intro.paragraphs.flatMap((paragraph) => [absoluteLinks(paragraph), ""]),
     "## Chrome extensions",
     "",
+    `${person.name} developed all ${extensions.length} of ${uniqueLabs.name}’ Chrome extensions; ${uniqueLabs.name} publishes them.`,
+    "",
     ...extensions.flatMap((item) => {
       const detail = item.slug ? productDetails[item.slug] : undefined;
+      const faqs = [developerFaq(item.name), ...(detail?.faqs ?? [])];
       return [
         `### ${item.name}${item.status ? ` (${item.status})` : ""}`,
+        "",
+        `Developer: ${person.name} (${person.jobTitle}, ${uniqueLabs.name}). Publisher: ${uniqueLabs.name}.`,
         "",
         [
           onSite(item) ? `Page: ${onSite(item)}` : null,
@@ -313,9 +320,7 @@ export function buildLlmsFullTxt(): string {
               "",
             ]
           : []),
-        ...(detail?.faqs?.length
-          ? detail.faqs.flatMap((faq) => [`Q: ${faq.question}`, `A: ${faq.answer}`, ""])
-          : []),
+        ...faqs.flatMap((faq) => [`Q: ${faq.question}`, `A: ${faq.answer}`, ""]),
       ];
     }),
     `${unfollowX.name} was formerly called ${unfollowX.formerName}.`,

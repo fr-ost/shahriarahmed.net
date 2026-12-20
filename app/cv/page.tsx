@@ -18,7 +18,7 @@ import {
   socials,
   uniqueLabs,
 } from "@/data/portfolio";
-import { extensions } from "@/data/products";
+import { extensions, listNames } from "@/data/products";
 import { partnerStats, services, tier1Partners } from "@/data/unique-labs";
 import { getCvLink } from "@/lib/cv";
 import { buildPageJsonLd, ids } from "@/lib/json-ld";
@@ -163,8 +163,9 @@ export default function CvPage() {
               biology and computational methods such as density functional theory (DFT) and
               molecular docking. Co-founder of {uniqueLabs.name} ({uniqueLabs.founded}, formerly{" "}
               {uniqueLabs.formerName}), a Web3 growth and software company in Dhaka that offers KOC
-              and KOL campaigns, consultancy, digital marketing and blockchain development, has
-              worked with {partnerStats.total} partners, and builds its own Chrome extensions.
+              and KOL campaigns, consultancy, digital marketing and blockchain development and has
+              worked with {partnerStats.total} partners; developer of all {extensions.length} of its
+              Chrome extensions.
             </p>
           </CvSection>
 
@@ -229,9 +230,7 @@ export default function CvPage() {
                 <p className="mt-1.5">
                   Services: {services.map((service) => service.title).join(", ")}.
                 </p>
-                <p className="mt-1.5">
-                  Chrome extensions: {extensions.map((item) => item.name).join(", ")}.
-                </p>
+                <p className="mt-1.5">Chrome extensions developed: {listNames(extensions)}.</p>
                 <p className="mt-1.5">
                   Partners: {partnerStats.total} ({partnerStats.tier1} Tier 1, as of{" "}
                   {partnerStats.updated.label}), including{" "}

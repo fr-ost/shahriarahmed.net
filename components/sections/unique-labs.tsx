@@ -195,6 +195,18 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
               </ProfileField>
               <ProfileField label="Current products" className="sm:col-span-2 lg:col-span-4">
                 {labs.products.length > 0 ? (
+                  <p className="-mt-1 mb-5 text-sm text-panel-muted">
+                    All {labs.products.length} developed by{" "}
+                    <SmartLink
+                      href={pages.about.href}
+                      className="font-medium text-panel-fg underline decoration-panel-muted/50 underline-offset-4 hover:text-panel-accent"
+                    >
+                      {person.name}
+                    </SmartLink>
+                    .
+                  </p>
+                ) : null}
+                {labs.products.length > 0 ? (
                   <ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                     {labs.products.map((product) => (
                       <li key={product.name}>
@@ -300,7 +312,9 @@ export function FounderCard() {
             {uniqueLabs.founderName}
           </h3>
           <p className="mt-2 leading-relaxed text-muted">
-            {person.field} researcher at the {person.institution}, and {person.title}.
+            {person.field} researcher at the {person.institution}, {person.jobTitle} of{" "}
+            {uniqueLabs.name}, and the developer of all {uniqueLabs.products.length} of its Chrome
+            extensions.
           </p>
         </div>
         <div className="flex flex-wrap gap-2 sm:flex-col">

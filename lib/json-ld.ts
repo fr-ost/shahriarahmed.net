@@ -8,6 +8,7 @@ import {
   socials,
   uniqueLabs,
 } from "@/data/portfolio";
+import { extensions, listNames } from "@/data/products";
 import { companyFacts, founder, leadership, services } from "@/data/unique-labs";
 import { pageLastModified } from "@/lib/lastmod";
 import { breadcrumbTrail, pageTitle } from "@/lib/pages";
@@ -134,6 +135,11 @@ export function personNode() {
         "@type": "Occupation",
         name: person.jobTitle,
         description: `${person.jobTitle} of ${uniqueLabs.name}, a Web3 growth and software company: ${services.map((service) => service.title).join(", ")}.`,
+      },
+      {
+        "@type": "Occupation",
+        name: "Chrome Extension Developer",
+        description: `Developed all ${extensions.length} of ${uniqueLabs.name}’ Chrome extensions: ${listNames(extensions)}.`,
       },
       {
         "@type": "Occupation",

@@ -105,7 +105,7 @@ function ProductsCard({ items, delay }: { items: ProjectItem[]; delay: number })
       </div>
       <h3 className="mt-8 text-xl font-semibold leading-snug tracking-[-0.02em] text-fg">
         <Link href={pages.projects.href} className={stretched}>
-          Products by {uniqueLabs.name}
+          Products I developed at {uniqueLabs.name}
         </Link>
       </h3>
       <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">

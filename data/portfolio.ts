@@ -32,7 +32,13 @@ import type {
   SocialLink,
   UniqueLabsInfo,
 } from "@/lib/types";
-import { extensions, productivityExtensions, productsUrl, xExtensions } from "./products";
+import {
+  extensions,
+  listNames,
+  productivityExtensions,
+  productsUrl,
+  xExtensions,
+} from "./products";
 import { companyFacts, services } from "./unique-labs";
 
 /* ── Site & SEO ─────────────────────────────────────────────────────────── */
@@ -288,9 +294,9 @@ export const pages = {
     titleAccent: "Labs",
     seoTitle: "Unique Labs by Shahriar Ahmed — Web3 Growth & Software",
     seoDescription:
-      "Unique Labs, the Dhaka Web3 growth and software company Shahriar Ahmed co-founded in 2019: KOC and KOL marketing, 9 Chrome extensions, 243 partners.",
+      "Unique Labs, the Dhaka Web3 growth and software company co-founded by Shahriar Ahmed, who developed its 9 Chrome extensions. KOC & KOL marketing, 243 partners.",
     description:
-      "Unique Labs, co-founded by Shahriar Ahmed, offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development for brands and Web3 projects.",
+      "Unique Labs, co-founded by Shahriar Ahmed, runs KOC and KOL campaigns, consultancy, digital marketing and blockchain development, and makes nine Chrome extensions — all developed by Shahriar.",
     icon: "building",
   },
   research: {
@@ -313,9 +319,10 @@ export const pages = {
     titleAccent: "Projects",
     seoTitle: "Projects by Shahriar Ahmed — Chrome Extensions & Bots",
     seoDescription:
-      "Projects by Shahriar Ahmed: Unique Labs’ Chrome extensions (UnfollowX Pro, GrowX, Unique PDF, FrameShot and more), a daily BCS Telegram bot, and archived work.",
-    description: "Technology work across AI, automation, and the web — alongside research.",
-    summary: "Chrome extensions for X, a Telegram bot, and archived projects.",
+      "Shahriar Ahmed developed all nine Unique Labs Chrome extensions — UnfollowX Pro, GrowX, Unique PDF, FrameShot and more — and a daily BCS Telegram bot.",
+    description:
+      "All nine Unique Labs Chrome extensions, developed by Shahriar Ahmed — plus a Telegram bot and archived work.",
+    summary: "Nine Chrome extensions I developed at Unique Labs, a Telegram bot, and archives.",
     icon: "code",
   },
   experience: {
@@ -523,12 +530,12 @@ export const about: {
   faq: FaqItem[];
 } = {
   inBrief:
-    "Shahriar Ahmed (full name Shahriar Ahmed Tushar) is a Bangladeshi biochemistry researcher and Web3 founder based in Rajshahi. Shahriar completed a B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), is now doing a Master’s there in cancer biology, and co-authored a 2026 paper in the Journal of Molecular Structure. In 2019 Shahriar co-founded Unique Labs — Co-Founder & COO today — and builds Chrome extensions such as UnfollowX Pro, GrowX and Unique PDF.",
+    "Shahriar Ahmed (full name Shahriar Ahmed Tushar) is a Bangladeshi biochemistry researcher and Web3 founder based in Rajshahi. Shahriar completed a B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), is now doing a Master’s there in cancer biology, and co-authored a 2026 paper in the Journal of Molecular Structure. In 2019 Shahriar co-founded Unique Labs — Co-Founder & COO today — and developed all nine of its Chrome extensions, including UnfollowX Pro, GrowX and Unique PDF.",
   paragraphs: [
     "I am a Biochemistry & Molecular Biology researcher interested in understanding molecular mechanisms underlying disease and exploring how modern computational technologies can accelerate scientific discovery.",
     "I completed my B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), and I am now doing my Master’s there, with research rooted in cancer biology. In the lab I work with cell culture, SDS-PAGE, affinity chromatography, hemagglutination and MTT assays, qPCR and apoptosis analysis; on the computer, with density functional theory (DFT) and molecular docking — the methods behind our 2026 paper on an azo–hydrazone compound and the cancer protein Mcl-1.",
     "From July 2025 to September 2026 I was a research member of the Computational Biosciences and Chemistry Research Organization (CBCRO). Earlier, I served as Joint IT Secretary of the ASM Student Chapter at the University of Rajshahi.",
-    "Alongside research, I co-founded Unique Labs in 2019 — it began as Unique Tech — and I am its Co-Founder & COO. It is a Web3 growth and software company based in Dhaka: we run KOC (Key Opinion Consumer) and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, and we have worked with 243 partners, such as LBank, Gate, Bitget and Bybit. We also build our own Chrome extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio, ScoreX, XAICG and UniqueFarm. I also run a Telegram bot that sends daily current affairs to BCS exam candidates.",
+    "Alongside research, I co-founded Unique Labs in 2019 — it began as Unique Tech — and I am its Co-Founder & COO. It is a Web3 growth and software company based in Dhaka: we run KOC (Key Opinion Consumer) and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, and we have worked with 243 partners, such as LBank, Gate, Bitget and Bybit. I also developed all nine of our own Chrome extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio, ScoreX, XAICG and UniqueFarm. And I run a Telegram bot that sends daily current affairs to BCS exam candidates.",
     "I live and work in Rajshahi, Bangladesh, in English and Bangla.",
   ],
   focusAreas: [
@@ -541,6 +548,7 @@ export const about: {
   profile: [
     { label: "Full name", value: "Shahriar Ahmed Tushar" },
     { label: "Role", value: "Co-Founder & COO, Unique Labs" },
+    { label: "Developer of", value: "All 9 Unique Labs Chrome extensions" },
     { label: "Field", value: "Biochemistry & Molecular Biology" },
     { label: "Education", value: "B.Sc. (Hons) 2021–2026 • Master’s, ongoing" },
     { label: "Research Focus", value: "Cancer Biology • Molecular Research" },
@@ -558,7 +566,11 @@ export const about: {
     {
       question: "What is Unique Labs?",
       answer:
-        "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first under the name Unique Tech. It offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development, has worked with 243 partners, and builds Chrome extensions such as UnfollowX Pro, GrowX and Unique PDF. Its website is www.uniquelabs.org.",
+        "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first under the name Unique Tech. It offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development, has worked with 243 partners, and makes nine Chrome extensions, such as UnfollowX Pro, GrowX and Unique PDF, all of which I developed. Its website is www.uniquelabs.org.",
+    },
+    {
+      question: "Which products has Shahriar Ahmed developed?",
+      answer: `All nine of Unique Labs’ Chrome extensions: ${listNames(xExtensions)} for X (Twitter), and ${listNames(productivityExtensions)} for everyday work in the browser. Unique Labs publishes them, and each has a page on this site. I also run a Telegram bot that sends daily current affairs to BCS exam candidates.`,
     },
     {
       question: "What does Shahriar Ahmed research?",
@@ -590,7 +602,7 @@ export const uniqueLabs: UniqueLabsInfo = {
   founderProfile: "https://www.uniquelabs.org/team/shahriar-ahmed",
   founderName: person.name,
   description:
-    "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first as Unique Tech. We run KOC and KOL campaigns, consultancy, digital marketing and blockchain development for brands and Web3 projects, and we build our own Chrome extensions.",
+    "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first as Unique Tech. We run KOC and KOL campaigns, consultancy, digital marketing and blockchain development for brands and Web3 projects, and we make nine Chrome extensions of our own, all of which I developed.",
   // As on the company website (www.uniquelabs.org/about).
   mission:
     "To help brands and Web3 projects build, launch and grow, and to make useful technology accessible to everyone.",
@@ -617,6 +629,14 @@ export const uniqueLabs: UniqueLabsInfo = {
   linkedin: companyFacts.linkedin,
   alternateNames: ["UniqueLabs"],
 };
+
+/** "Who developed …?", answered on each product page and in llms-full.txt. */
+export function developerFaq(product: string): FaqItem {
+  return {
+    question: `Who developed ${product}?`,
+    answer: `${product} was developed by ${person.name}, ${uniqueLabs.founderRole} of ${uniqueLabs.name}, and is published by ${uniqueLabs.name}. ${person.givenName} developed all ${extensions.length} of its Chrome extensions.`,
+  };
+}
 
 /* ── Research ───────────────────────────────────────────────────────────── */
 /*  Current research stays confidential until it is published; the site     */
@@ -680,7 +700,7 @@ export const uniqueLabsStory: ProseCopy = {
   paragraphs: [
     "Unique Labs started in 2019 as Unique Tech: a group of friends rather than a company. We hunted crypto airdrops and took on pay-to-work jobs together, and learned how Web3 projects find their first users by being those users. Over the next years we moved from airdrops to launchpads, then from joining communities to helping run them.",
     "2024 was the turning point: exploring turned into a business, and we began working as KOL and KOC partners for exchanges, launchpads and ecosystems. Today Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, led by Abrar Hamim as Founder & CEO and by me as Co-Founder & COO.",
-    "The company works in two directions. For brands and Web3 projects, we run KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development. And we build our own Chrome extensions: tools for growing an X (Twitter) account, such as [UnfollowX Pro](/projects/unfollowx-pro) and [GrowX](/projects/growx), and free tools for everyday work in the browser, such as [Unique PDF](/projects/unique-pdf), [FrameShot](/projects/frameshot), [Twofold](/projects/twofold) and [Rowlio](/projects/rowlio).",
+    "The company works in two directions. For brands and Web3 projects, we run KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development. And we make our own Chrome extensions, all of which I developed: tools for growing an X (Twitter) account, such as [UnfollowX Pro](/projects/unfollowx-pro) and [GrowX](/projects/growx), and free tools for everyday work in the browser, such as [Unique PDF](/projects/unique-pdf), [FrameShot](/projects/frameshot), [Twofold](/projects/twofold) and [Rowlio](/projects/rowlio).",
     "Each product has its own page on this site. The services, partners and full company story are on [uniquelabs.org](https://www.uniquelabs.org/).",
   ],
 };
@@ -733,7 +753,7 @@ export const projects: Project[] = [
     id: "x-chrome-extensions",
     name: "Chrome Extensions for X",
     description:
-      "Unique Labs’ Chrome extensions for growing and managing an X (Twitter) account: unfollowing, growth, and replies and posts written in your own voice.",
+      "Chrome extensions I developed at Unique Labs for growing and managing an X (Twitter) account: unfollowing, growth, and replies and posts written in your own voice.",
     categories: ["AI", "Automation", "Tools"],
     technologies: ["Chrome extensions", "Browser automation", "On-device AI"],
     status: null,
@@ -746,7 +766,7 @@ export const projects: Project[] = [
     id: "productivity-extensions",
     name: "Productivity Extensions",
     description:
-      "Free Chrome extensions by Unique Labs for everyday work in the browser — PDFs, screen capture, two-factor codes and web data — that keep your files on your device.",
+      "Free Chrome extensions I developed at Unique Labs for everyday work in the browser — PDFs, screen capture, two-factor codes and web data — that keep your files on your device.",
     categories: ["AI", "Web", "Tools"],
     technologies: ["Chrome extensions", "In-browser processing"],
     status: null,
@@ -826,7 +846,7 @@ export const experience: ExperienceEntry[] = [
     current: true,
     featured: true,
     description:
-      "Co-founded Unique Labs (first called Unique Tech) in 2019 and run it as Co-Founder & COO: a Web3 growth and software company in Dhaka offering KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, with 243 partners and nine Chrome extensions of our own.",
+      "Co-founded Unique Labs (first called Unique Tech) in 2019 and run it as Co-Founder & COO: a Web3 growth and software company in Dhaka offering KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, with 243 partners. Developed all nine of its own Chrome extensions.",
     link: { label: "About Unique Labs", href: "/unique-labs" },
   },
   {
@@ -882,11 +902,11 @@ export const experience: ExperienceEntry[] = [
   {
     id: "technology-projects",
     role: "Developer",
-    organization: "Independent technology projects",
+    organization: "Unique Labs & independent projects",
     categories: ["Technology", "Projects"],
     period: null,
     description:
-      "Building Unique Labs’ Chrome extensions — UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio and more — and a daily BCS Telegram bot. Earlier built Signova, an AI-assisted crypto market analysis platform, now discontinued.",
+      "Developed all nine of Unique Labs’ Chrome extensions — UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio — and a daily BCS Telegram bot. Earlier built Signova, an AI-assisted crypto market analysis platform, now discontinued.",
     link: { label: "View projects", href: "/projects" },
   },
 ];

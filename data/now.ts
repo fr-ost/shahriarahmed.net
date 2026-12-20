@@ -30,8 +30,8 @@ export const now: NowItem[] = [
     link: { label: "Unique Labs", href: "/unique-labs" },
   },
   {
-    title: "Building Chrome extensions",
-    text: "Shipping and maintaining Unique Labs’ extensions — UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold and Rowlio — with ScoreX and XAICG in beta.",
+    title: "Developing Chrome extensions",
+    text: "Developing and maintaining all of Unique Labs’ extensions — UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio and UniqueFarm — with ScoreX and XAICG in beta.",
     link: { label: "Projects", href: "/projects" },
   },
   {

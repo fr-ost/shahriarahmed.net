@@ -8,12 +8,12 @@ import { ButtonLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq";
 import { Markdown } from "@/components/ui/markdown";
 import { PageHeader } from "@/components/ui/page-header";
-import { pages, person, uniqueLabs } from "@/data/portfolio";
+import { developerFaq, pages, person, uniqueLabs } from "@/data/portfolio";
 import { productDetails } from "@/data/product-details";
 import { extensions } from "@/data/products";
 import { buildPageJsonLd, faqNode, productNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-import type { PageMeta, ProductDetail, ProjectItem } from "@/lib/types";
+import type { FaqItem, PageMeta, ProductDetail, ProjectItem } from "@/lib/types";
 import { prettyUrl } from "@/lib/utils";
 
 interface Params {
@@ -72,10 +72,12 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const software = productNode(item, detail, page.href);
   const others = extensions.filter((other) => other.slug !== item.slug);
   const price = detail ? pricing[detail.pricing] : null;
+  // Who made it is asked on its own by search engines and assistants.
+  const faqs: FaqItem[] = [developerFaq(item.name), ...(detail?.faqs ?? [])];
 
   const facts = [
-    { label: "Made by", value: <Link href={pages.uniqueLabs.href}>{uniqueLabs.name}</Link> },
-    { label: "Built by", value: <Link href={pages.about.href}>{person.name}</Link> },
+    { label: "Developer", value: <Link href={pages.about.href}>{person.name}</Link> },
+    { label: "Publisher", value: <Link href={pages.uniqueLabs.href}>{uniqueLabs.name}</Link> },
     { label: "Platform", value: "Chrome extension" },
     ...(price ? [{ label: "Price", value: price }] : []),
     ...(detail ? [{ label: "Status", value: stage[detail.stage] }] : []),
@@ -96,10 +98,14 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           type: "ItemPage",
           about: { "@id": software["@id"] },
           mainEntity: { "@id": software["@id"] },
-          nodes: [software, ...(detail?.faqs?.length ? [faqNode(detail.faqs, page.href)] : [])],
+          nodes: [software, faqNode(faqs, page.href)],
         })}
       />
       <PageHeader page={page} parents={[pages.projects]}>
+        <p className="mt-5 text-base text-muted [&_a]:font-medium [&_a]:text-fg [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-4 [&_a:hover]:decoration-accent">
+          Developed by <Link href={pages.about.href}>{person.name}</Link> at{" "}
+          <Link href={pages.uniqueLabs.href}>{uniqueLabs.name}</Link>
+        </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           {item.icon ? (
             <Image
@@ -221,14 +227,12 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               </section>
             ) : null}
 
-            {detail?.faqs?.length ? (
-              <section aria-labelledby="faq-title" className="mt-14">
-                <h2 id="faq-title" className="text-3xl font-semibold tracking-tight text-fg">
-                  Questions about {item.name}
-                </h2>
-                <FaqList items={detail.faqs} layout="stacked" className="mt-6" />
-              </section>
-            ) : null}
+            <section aria-labelledby="faq-title" className="mt-14">
+              <h2 id="faq-title" className="text-3xl font-semibold tracking-tight text-fg">
+                Questions about {item.name}
+              </h2>
+              <FaqList items={faqs} layout="stacked" className="mt-6" />
+            </section>
           </article>
 
           <aside aria-label={`${item.name} at a glance`} className="lg:col-span-4">
