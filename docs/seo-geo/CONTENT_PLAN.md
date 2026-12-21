@@ -22,10 +22,10 @@ notes section.
 
 ## Drafts ready for your input
 
-| Draft                                                                | File                                                | What it needs from you                                                    |
-| -------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- |
-| How I built nine Chrome extensions for X growth and everyday work    | `drafts/how-i-built-nine-chrome-extensions.md`      | Why you started, which came first and when, your tools, one lesson        |
-| What is the Mcl-1 protein, and why do cancer researchers target it?  | `drafts/what-is-mcl-1.md`                           | Citations for each science claim, the state of Mcl-1 drugs today, a closing line |
+| Draft                                                               | File                                           | What it needs from you                                                           |
+| ------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| How I built nine Chrome extensions for X growth and everyday work   | `drafts/how-i-built-nine-chrome-extensions.md` | Why you started, which came first and when, your tools, one lesson               |
+| What is the Mcl-1 protein, and why do cancer researchers target it? | `drafts/what-is-mcl-1.md`                      | Citations for each science claim, the state of Mcl-1 drugs today, a closing line |
 
 The first title differs from the plan's ("for X growth"): only five of the
 nine extensions are for X, so the title says "and everyday work".

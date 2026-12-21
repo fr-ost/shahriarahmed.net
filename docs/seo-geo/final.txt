@@ -1,0 +1,181 @@
+SEO check of http://localhost:3100 (canonical origin https://shahriarahmed.net)
+
+sitemap: 24 pages, 24 lastmod values
+  most common lastmod: 2026-12-21 (11 pages)
+
+/ [200]
+  title (58): Shahriar Ahmed Tushar | Researcher, Unique Labs Co-Founder
+  description: 157 characters
+  canonical: https://shahriarahmed.net   robots: index, follow
+  H1: 1   main words: 979
+  JSON-LD: 1 block(s), parse ok; types: WebSite, ProfilePage, Person, ImageObject, Organization, Occupation, CollegeOrUniversity, OrganizationRole, PostalAddress, Place, PropertyValue, ScholarlyArticle, PublicationVolume, Periodical
+  @ids: https://shahriarahmed.net/#website, https://shahriarahmed.net/#profile, https://shahriarahmed.net/#person, https://shahriarahmed.net/#portrait, https://www.uniquelabs.org/#organization, https://doi.org/10.1016/j.molstruc.2026.146299
+/about [200]
+  title (52): About Shahriar Ahmed Tushar | Researcher and Founder
+  description: 156 characters
+  canonical: https://shahriarahmed.net/about   robots: index, follow
+  H1: 1   main words: 973
+  JSON-LD: 1 block(s), parse ok; types: AboutPage, BreadcrumbList, ListItem, WebSite, Person, ImageObject, Organization, Occupation, CollegeOrUniversity, OrganizationRole, PostalAddress, Place, PropertyValue, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/about#webpage, https://shahriarahmed.net/about#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/#portrait, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/about#faq
+/unique-labs [200]
+  title (54): Unique Labs by Shahriar Ahmed | Web3 Growth & Software
+  description: 159 characters
+  canonical: https://shahriarahmed.net/unique-labs   robots: index, follow
+  H1: 1   main words: 1803
+  JSON-LD: 1 block(s), parse ok; types: AboutPage, BreadcrumbList, ListItem, WebSite, Person, Organization, PostalAddress, OfferCatalog, Offer, Service, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/unique-labs#webpage, https://shahriarahmed.net/unique-labs#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/unique-labs#faq
+/research [200]
+  title (40): Research & Publications | Shahriar Ahmed
+  description: 159 characters
+  canonical: https://shahriarahmed.net/research   robots: index, follow
+  H1: 1   main words: 714
+  JSON-LD: 1 block(s), parse ok; types: CollectionPage, BreadcrumbList, ListItem, WebSite, Person, ScholarlyArticle, PropertyValue, PublicationVolume, Periodical
+  @ids: https://shahriarahmed.net/research#webpage, https://shahriarahmed.net/research#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://doi.org/10.1016/j.molstruc.2026.146299
+/projects [200]
+  title (53): Projects by Shahriar Ahmed | Chrome Extensions & Bots
+  description: 150 characters
+  canonical: https://shahriarahmed.net/projects   robots: index, follow
+  H1: 1   main words: 759
+  JSON-LD: 1 block(s), parse ok; types: CollectionPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/projects#webpage, https://shahriarahmed.net/projects#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+/experience [200]
+  title (55): Experience | Shahriar Ahmed, Unique Labs & BMB Research
+  description: 157 characters
+  canonical: https://shahriarahmed.net/experience   robots: index, follow
+  H1: 1   main words: 485
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/experience#webpage, https://shahriarahmed.net/experience#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+/experience/web3 [200]
+  title (32): Web3 Experience | Shahriar Ahmed
+  description: 148 characters
+  canonical: https://shahriarahmed.net/experience/web3   robots: index, follow
+  H1: 1   main words: 403
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/experience/web3#webpage, https://shahriarahmed.net/experience/web3#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+/research/mcl-1-azo-hydrazone-paper [200]
+  title (52): Mcl-1 Azo-Hydrazone Paper Explained | Shahriar Ahmed
+  description: 154 characters
+  canonical: https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper   robots: index, follow
+  H1: 1   main words: 938
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person, TechArticle, Thing, ScholarlyArticle, PropertyValue, PublicationVolume, Periodical
+  @ids: https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#webpage, https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#article, https://doi.org/10.1016/j.molstruc.2026.146299
+/projects/unfollowx-pro [200]
+  title (50): UnfollowX Pro | Chrome Extension by Shahriar Ahmed
+  description: 160 characters
+  canonical: https://shahriarahmed.net/projects/unfollowx-pro   robots: index, follow
+  H1: 1   main words: 765
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Audience, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/unfollowx-pro#webpage, https://shahriarahmed.net/projects/unfollowx-pro#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/unfollowx-pro#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/unfollowx-pro#faq
+/projects/growx [200]
+  title (42): GrowX | Chrome Extension by Shahriar Ahmed
+  description: 155 characters
+  canonical: https://shahriarahmed.net/projects/growx   robots: index, follow
+  H1: 1   main words: 491
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Audience, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/growx#webpage, https://shahriarahmed.net/projects/growx#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/growx#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/growx#faq
+/projects/scorex [200]
+  title (43): ScoreX | Chrome Extension by Shahriar Ahmed
+  description: 150 characters
+  canonical: https://shahriarahmed.net/projects/scorex   robots: index, follow
+  H1: 1   main words: 751
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Audience, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/scorex#webpage, https://shahriarahmed.net/projects/scorex#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/scorex#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/scorex#faq
+/projects/xaicg [200]
+  title (42): XAICG | Chrome Extension by Shahriar Ahmed
+  description: 151 characters
+  canonical: https://shahriarahmed.net/projects/xaicg   robots: index, follow
+  H1: 1   main words: 1069
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/xaicg#webpage, https://shahriarahmed.net/projects/xaicg#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/xaicg#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/xaicg#faq
+/projects/uniquefarm [200]
+  title (47): UniqueFarm | Chrome Extension by Shahriar Ahmed
+  description: 148 characters
+  canonical: https://shahriarahmed.net/projects/uniquefarm   robots: index, follow
+  H1: 1   main words: 877
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/uniquefarm#webpage, https://shahriarahmed.net/projects/uniquefarm#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/uniquefarm#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/uniquefarm#faq
+/projects/unique-pdf [200]
+  title (47): Unique PDF | Chrome Extension by Shahriar Ahmed
+  description: 151 characters
+  canonical: https://shahriarahmed.net/projects/unique-pdf   robots: index, follow
+  H1: 1   main words: 486
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/unique-pdf#webpage, https://shahriarahmed.net/projects/unique-pdf#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/unique-pdf#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/unique-pdf#faq
+/projects/frameshot [200]
+  title (46): FrameShot | Chrome Extension by Shahriar Ahmed
+  description: 145 characters
+  canonical: https://shahriarahmed.net/projects/frameshot   robots: index, follow
+  H1: 1   main words: 458
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/frameshot#webpage, https://shahriarahmed.net/projects/frameshot#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/frameshot#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/frameshot#faq
+/projects/twofold [200]
+  title (44): Twofold | Chrome Extension by Shahriar Ahmed
+  description: 147 characters
+  canonical: https://shahriarahmed.net/projects/twofold   robots: index, follow
+  H1: 1   main words: 480
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/twofold#webpage, https://shahriarahmed.net/projects/twofold#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/twofold#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/twofold#faq
+/projects/rowlio [200]
+  title (43): Rowlio | Chrome Extension by Shahriar Ahmed
+  description: 155 characters
+  canonical: https://shahriarahmed.net/projects/rowlio   robots: index, follow
+  H1: 1   main words: 651
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Audience, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/rowlio#webpage, https://shahriarahmed.net/projects/rowlio#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/rowlio#software, https://www.uniquelabs.org/#organization, https://shahriarahmed.net/projects/rowlio#faq
+/projects/bcs-newspaper-brief [200]
+  title (49): BCS Current Affairs Telegram Bot | Shahriar Ahmed
+  description: 155 characters
+  canonical: https://shahriarahmed.net/projects/bcs-newspaper-brief   robots: index, follow
+  H1: 1   main words: 427
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Audience, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/bcs-newspaper-brief#webpage, https://shahriarahmed.net/projects/bcs-newspaper-brief#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/bcs-newspaper-brief#software, https://shahriarahmed.net/projects/bcs-newspaper-brief#faq
+/cv [200]
+  title (54): CV | Shahriar Ahmed Tushar, Biochemistry & Unique Labs
+  description: 153 characters
+  canonical: https://shahriarahmed.net/cv   robots: index, follow
+  H1: 1   main words: 575
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/cv#webpage, https://shahriarahmed.net/cv#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+/now [200]
+  title (39): Now | What Shahriar Ahmed Is Working On
+  description: 147 characters
+  canonical: https://shahriarahmed.net/now   robots: index, follow
+  H1: 1   main words: 237
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/now#webpage, https://shahriarahmed.net/now#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+/contact [200]
+  title (41): Contact Shahriar Ahmed | Email & Profiles
+  description: 148 characters
+  canonical: https://shahriarahmed.net/contact   robots: index, follow
+  H1: 1   main words: 175
+  JSON-LD: 1 block(s), parse ok; types: ContactPage, BreadcrumbList, ListItem, WebSite, Person, ImageObject, Organization, Occupation, CollegeOrUniversity, OrganizationRole, PostalAddress, Place, PropertyValue
+  @ids: https://shahriarahmed.net/contact#webpage, https://shahriarahmed.net/contact#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/#portrait, https://www.uniquelabs.org/#organization
+/privacy [200]
+  title (31): Privacy Policy | Shahriar Ahmed
+  description: 155 characters
+  canonical: https://shahriarahmed.net/privacy   robots: index, follow
+  H1: 1   main words: 462
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/privacy#webpage, https://shahriarahmed.net/privacy#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+/dmca [200]
+  title (28): DMCA Policy | Shahriar Ahmed
+  description: 159 characters
+  canonical: https://shahriarahmed.net/dmca   robots: index, follow
+  H1: 1   main words: 433
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/dmca#webpage, https://shahriarahmed.net/dmca#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+/projects/x-mass-unfollow/privacy [200]
+  title (53): UnfollowX Pro Privacy Policy | Chrome Extension for X
+  description: 159 characters
+  canonical: https://shahriarahmed.net/projects/x-mass-unfollow/privacy   robots: index, follow
+  H1: 1   main words: 505
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Organization
+  @ids: https://shahriarahmed.net/projects/x-mass-unfollow/privacy#webpage, https://shahriarahmed.net/projects/x-mass-unfollow/privacy#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://www.unfollowx.com/#software, https://www.uniquelabs.org/#organization
+
+/robots.txt [200] 435 bytes
+/llms.txt [200] 10944 bytes
+/llms-full.txt [200] 51610 bytes
+404 test [404] robots: noindex title: Page not found | Shahriar Ahmed
+
+Hard failures (0):
+none
