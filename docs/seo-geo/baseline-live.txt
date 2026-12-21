@@ -1,0 +1,354 @@
+SEO check of https://shahriarahmed.net (canonical origin https://shahriarahmed.net)
+
+sitemap: 24 pages, 24 lastmod values
+  most common lastmod: 2026-12-20T10:49:51Z (21 pages)
+
+/ [308] → https://www.shahriarahmed.net/ [200]
+  title (55): Shahriar Ahmed — Researcher & Co-Founder of Unique Labs
+  description: 157 characters
+  canonical: https://shahriarahmed.net   robots: index, follow
+  H1: 1   main words: 978
+  JSON-LD: 1 block(s), parse ok; types: WebSite, ProfilePage, Person, ImageObject, Organization, Occupation, CollegeOrUniversity, OrganizationRole, PostalAddress, Place, PropertyValue, ScholarlyArticle, PublicationVolume, Periodical
+  @ids: https://shahriarahmed.net/#website, https://shahriarahmed.net/#profile, https://shahriarahmed.net/#person, https://shahriarahmed.net/unique-labs#organization, https://doi.org/10.1016/j.molstruc.2026.146299
+  DASH in title: …Shahriar Ahmed — Researcher & Co-Founder of U…
+  DASH in JSON-LD: …iarahmed.net | Shahriar Ahmed — Researcher & Co-Founder of U…  … makes nine Chrome extensions — all developed by Shahriar. |…
+  DASH in main text: …products What I am working on — each links to more. All proj…  …hip, research, and technology — one timeline. Co-Founder · U…  …t/Reply Generator for Twitter — free, unlimited replies in y…
+/about [308] → https://www.shahriarahmed.net/about [200]
+  title (50): About Shahriar Ahmed Tushar — Researcher & Founder
+  description: 156 characters
+  canonical: https://shahriarahmed.net/about   robots: index, follow
+  H1: 1   main words: 963
+  JSON-LD: 1 block(s), parse ok; types: AboutPage, BreadcrumbList, ListItem, WebSite, Person, ImageObject, Organization, Occupation, CollegeOrUniversity, OrganizationRole, PostalAddress, Place, PropertyValue, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/about#webpage, https://shahriarahmed.net/about#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/about#faq
+  DASH in title: …About Shahriar Ahmed Tushar — Researcher & Founder…
+  DASH in JSON-LD: …| About Shahriar Ahmed Tushar — Researcher & Founder | Shahr…  … makes nine Chrome extensions — all developed by Shahriar. |…  …ed? | Answer | Shahriar Ahmed — full name Shahriar Ahmed Tus…
+  DASH in main text: …e University of Rajshahi (2021–2026), is now doing a Master’…  …ahriar co-founded Unique Labs — Co-Founder & COO today — and…  …Labs — Co-Founder & COO today — and developed all nine of it…
+/unique-labs [308] → https://www.shahriarahmed.net/unique-labs [200]
+  title (54): Unique Labs by Shahriar Ahmed — Web3 Growth & Software
+  description: 159 characters
+  canonical: https://shahriarahmed.net/unique-labs   robots: index, follow
+  H1: 1   main words: 1802
+  JSON-LD: 1 block(s), parse ok; types: AboutPage, BreadcrumbList, ListItem, WebSite, Person, Organization, PostalAddress, OfferCatalog, Offer, Service, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/unique-labs#webpage, https://shahriarahmed.net/unique-labs#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/unique-labs#faq
+  DASH in title: …Unique Labs by Shahriar Ahmed — Web3 Growth & Software…
+  DASH in JSON-LD: …Unique Labs by Shahriar Ahmed — Web3 Growth & Software | Uni…  … makes nine Chrome extensions — all developed by Shahriar. |…
+  DASH in main text: …ntation. S A Co-Founder & COO — Shahriar Ahmed Unique Labs U…  …m of three overlapping fields — technology, AI and experimen…  …ology, AI and experimentation — with Unique Labs at their in…
+/research [308] → https://www.shahriarahmed.net/research [200]
+  title (40): Research & Publications — Shahriar Ahmed
+  description: 159 characters
+  canonical: https://shahriarahmed.net/research   robots: index, follow
+  H1: 1   main words: 704
+  JSON-LD: 1 block(s), parse ok; types: CollectionPage, BreadcrumbList, ListItem, WebSite, Person, ScholarlyArticle, PropertyValue, PublicationVolume, Periodical
+  @ids: https://shahriarahmed.net/research#webpage, https://shahriarahmed.net/research#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://doi.org/10.1016/j.molstruc.2026.146299
+  DASH in title: …Research & Publications — Shahriar Ahmed…
+  DASH in JSON-LD: …rch | Research & Publications — Shahriar Ahmed | Research by…
+  DASH in main text: …use computational biosciences — density functional theory (D…  …y (DFT) and molecular docking — to understand how molecules …  …e University of Rajshahi (2021–2026), and I am now doing my …
+/projects [308] → https://www.shahriarahmed.net/projects [200]
+  title (53): Projects by Shahriar Ahmed — Chrome Extensions & Bots
+  description: 150 characters
+  canonical: https://shahriarahmed.net/projects   robots: index, follow
+  H1: 1   main words: 766
+  JSON-LD: 1 block(s), parse ok; types: CollectionPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/projects#webpage, https://shahriarahmed.net/projects#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+  DASH in title: …Projects by Shahriar Ahmed — Chrome Extensions & Bots…
+  DASH in description: …Unique Labs Chrome extensions — UnfollowX Pro, GrowX, Unique…  …nique PDF, FrameShot and more — and a daily BCS Telegram bot…
+  DASH in JSON-LD: … | Projects by Shahriar Ahmed — Chrome Extensions & Bots | S…  …Unique Labs Chrome extensions — UnfollowX Pro, GrowX, Unique…  …nique PDF, FrameShot and more — and a daily BCS Telegram bot…
+  DASH in main text: …, developed by Shahriar Ahmed — plus a Telegram bot and arch…  …hich accounts have gone quiet — then unfollow the ones you c…  … and no sign-up. Product page — UnfollowX Pro (opens in a ne…
+/experience [308] → https://www.shahriarahmed.net/experience [200]
+  title (55): Experience — Shahriar Ahmed, Unique Labs & BMB Research
+  description: 157 characters
+  canonical: https://shahriarahmed.net/experience   robots: index, follow
+  H1: 1   main words: 333
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/experience#webpage, https://shahriarahmed.net/experience#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+  DASH in title: …Experience — Shahriar Ahmed, Unique Labs …
+  DASH in JSON-LD: …d.net/experience | Experience — Shahriar Ahmed, Unique Labs …
+  DASH in main text: …hip, research, and technology — one timeline. Professional &…  …Entrepreneurship Current 2019 — Present Co-Founder — Unique …  …ent 2019 — Present Co-Founder — Unique Labs Co-founded Uniqu…
+/experience/web3 [308] → https://www.shahriarahmed.net/experience/web3 [200]
+  title (32): Web3 Experience — Shahriar Ahmed
+  description: 148 characters
+  canonical: https://shahriarahmed.net/experience/web3   robots: index, follow
+  H1: 1   main words: 327
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/experience/web3#webpage, https://shahriarahmed.net/experience/web3#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+  DASH in title: …Web3 Experience — Shahriar Ahmed…
+  DASH in JSON-LD: …rience/web3 | Web3 Experience — Shahriar Ahmed | Web3 experi…
+  DASH in main text: …reneurship Current Co-Founder — Unique Labs KOC and KOL camp…  …nt and blockchain development — helping brands and Web3 proj…  …oin, Base, Seedworld and more — as an ambassador, a KOC or K…
+/research/mcl-1-azo-hydrazone-paper [308] → https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper [200]
+  title (52): Mcl-1 Azo–Hydrazone Paper Explained — Shahriar Ahmed
+  description: 154 characters
+  canonical: https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper   robots: index, follow
+  H1: 1   main words: 933
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person, TechArticle, Thing, ScholarlyArticle, PropertyValue, PublicationVolume, Periodical
+  @ids: https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#webpage, https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#article, https://doi.org/10.1016/j.molstruc.2026.146299
+  DASH in title: …Mcl-1 Azo–Hydrazone Paper Explained — S…  …Azo–Hydrazone Paper Explained — Shahriar Ahmed…
+  DASH in description: …ecular Structure paper: an azo–hydrazone compound, its optic…
+  DASH in JSON-LD: …zo-hydrazone-paper | Mcl-1 Azo–Hydrazone Paper Explained — S…  …Azo–Hydrazone Paper Explained — Shahriar Ahmed | A plain-lan…  …ecular Structure paper: an azo–hydrazone compound, its optic…
+  DASH in main text: …re paper did and found: an azo–hydrazone compound with a str…  …We made a new molecule, an azo–hydrazone compound called PDP…  …Its response to intense light — its nonlinear optical (NLO) …
+/projects/unfollowx-pro [308] → https://www.shahriarahmed.net/projects/unfollowx-pro [200]
+  title (50): UnfollowX Pro — Chrome Extension by Shahriar Ahmed
+  description: 160 characters
+  canonical: https://shahriarahmed.net/projects/unfollowx-pro   robots: index, follow
+  H1: 1   main words: 750
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Audience, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/unfollowx-pro#webpage, https://shahriarahmed.net/projects/unfollowx-pro#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/unfollowx-pro#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/unfollowx-pro#faq
+  DASH in title: …UnfollowX Pro — Chrome Extension by Shahriar…
+  DASH in JSON-LD: …unfollowx-pro | UnfollowX Pro — Chrome Extension by Shahriar…  …hich accounts have gone quiet — then unfollow the ones you c…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/growx [308] → https://www.shahriarahmed.net/projects/growx [200]
+  title (42): GrowX — Chrome Extension by Shahriar Ahmed
+  description: 155 characters
+  canonical: https://shahriarahmed.net/projects/growx   robots: index, follow
+  H1: 1   main words: 476
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Audience, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/growx#webpage, https://shahriarahmed.net/projects/growx#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/growx#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/growx#faq
+  DASH in title: …GrowX — Chrome Extension by Shahriar…
+  DASH in JSON-LD: …ed.net/projects/growx | GrowX — Chrome Extension by Shahriar…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/scorex [308] → https://www.shahriarahmed.net/projects/scorex [200]
+  title (43): ScoreX — Chrome Extension by Shahriar Ahmed
+  description: 150 characters
+  canonical: https://shahriarahmed.net/projects/scorex   robots: index, follow
+  H1: 1   main words: 736
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Audience, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/scorex#webpage, https://shahriarahmed.net/projects/scorex#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/scorex#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/scorex#faq
+  DASH in title: …ScoreX — Chrome Extension by Shahriar…
+  DASH in JSON-LD: ….net/projects/scorex | ScoreX — Chrome Extension by Shahriar…  …in strict limits. Invite only — early access. | https://scor…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/xaicg [308] → https://www.shahriarahmed.net/projects/xaicg [200]
+  title (42): XAICG — Chrome Extension by Shahriar Ahmed
+  description: 151 characters
+  canonical: https://shahriarahmed.net/projects/xaicg   robots: index, follow
+  H1: 1   main words: 1054
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/xaicg#webpage, https://shahriarahmed.net/projects/xaicg#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/xaicg#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/xaicg#faq
+  DASH in title: …XAICG — Chrome Extension by Shahriar…
+  DASH in JSON-LD: …ed.net/projects/xaicg | XAICG — Chrome Extension by Shahriar…  …it, no sign-up and no API key — drafts are written privately…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/uniquefarm [308] → https://www.shahriarahmed.net/projects/uniquefarm [200]
+  title (47): UniqueFarm — Chrome Extension by Shahriar Ahmed
+  description: 148 characters
+  canonical: https://shahriarahmed.net/projects/uniquefarm   robots: index, follow
+  H1: 1   main words: 862
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/uniquefarm#webpage, https://shahriarahmed.net/projects/uniquefarm#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/uniquefarm#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/uniquefarm#faq
+  DASH in title: …UniqueFarm — Chrome Extension by Shahriar…
+  DASH in JSON-LD: …jects/uniquefarm | UniqueFarm — Chrome Extension by Shahriar…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/unique-pdf [308] → https://www.shahriarahmed.net/projects/unique-pdf [200]
+  title (47): Unique PDF — Chrome Extension by Shahriar Ahmed
+  description: 151 characters
+  canonical: https://shahriarahmed.net/projects/unique-pdf   robots: index, follow
+  H1: 1   main words: 471
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/unique-pdf#webpage, https://shahriarahmed.net/projects/unique-pdf#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/unique-pdf#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/unique-pdf#faq
+  DASH in title: …Unique PDF — Chrome Extension by Shahriar…
+  DASH in JSON-LD: …jects/unique-pdf | Unique PDF — Chrome Extension by Shahriar…  …tools in one Chrome extension — merge, split, compress, edit…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/frameshot [308] → https://www.shahriarahmed.net/projects/frameshot [200]
+  title (46): FrameShot — Chrome Extension by Shahriar Ahmed
+  description: 145 characters
+  canonical: https://shahriarahmed.net/projects/frameshot   robots: index, follow
+  H1: 1   main words: 443
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/frameshot#webpage, https://shahriarahmed.net/projects/frameshot#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/frameshot#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/frameshot#faq
+  DASH in title: …FrameShot — Chrome Extension by Shahriar…
+  DASH in JSON-LD: …rojects/frameshot | FrameShot — Chrome Extension by Shahriar…  …a whole web page in one click — then annotate, blur and shar…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/twofold [308] → https://www.shahriarahmed.net/projects/twofold [200]
+  title (44): Twofold — Chrome Extension by Shahriar Ahmed
+  description: 147 characters
+  canonical: https://shahriarahmed.net/projects/twofold   robots: index, follow
+  H1: 1   main words: 465
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/twofold#webpage, https://shahriarahmed.net/projects/twofold#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/twofold#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/twofold#faq
+  DASH in title: …Twofold — Chrome Extension by Shahriar…
+  DASH in JSON-LD: …et/projects/twofold | Twofold — Chrome Extension by Shahriar…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/rowlio [308] → https://www.shahriarahmed.net/projects/rowlio [200]
+  title (43): Rowlio — Chrome Extension by Shahriar Ahmed
+  description: 155 characters
+  canonical: https://shahriarahmed.net/projects/rowlio   robots: index, follow
+  H1: 1   main words: 636
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Offer, Audience, Organization, FAQPage, Question, Answer
+  @ids: https://shahriarahmed.net/projects/rowlio#webpage, https://shahriarahmed.net/projects/rowlio#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/rowlio#software, https://shahriarahmed.net/unique-labs#organization, https://shahriarahmed.net/projects/rowlio#faq
+  DASH in title: …Rowlio — Chrome Extension by Shahriar…
+  DASH in JSON-LD: ….net/projects/rowlio | Rowlio — Chrome Extension by Shahriar…
+  DASH in main text: …t/Reply Generator for Twitter — free, unlimited replies in y…
+/projects/bcs-newspaper-brief [308] → https://www.shahriarahmed.net/projects/bcs-newspaper-brief [200]
+  title (49): BCS Current Affairs Telegram Bot — Shahriar Ahmed
+  description: 155 characters
+  canonical: https://shahriarahmed.net/projects/bcs-newspaper-brief   robots: index, follow
+  H1: 1   main words: 212
+  JSON-LD: 1 block(s), parse ok; types: ItemPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Audience
+  @ids: https://shahriarahmed.net/projects/bcs-newspaper-brief#webpage, https://shahriarahmed.net/projects/bcs-newspaper-brief#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/projects/bcs-newspaper-brief#software
+  DASH in title: … Current Affairs Telegram Bot — Shahriar Ahmed…
+  DASH in JSON-LD: … Current Affairs Telegram Bot — Shahriar Ahmed | Newspaper B…
+/cv [308] → https://www.shahriarahmed.net/cv [200]
+  title (54): CV — Shahriar Ahmed Tushar, Biochemistry & Unique Labs
+  description: 153 characters
+  canonical: https://shahriarahmed.net/cv   robots: index, follow
+  H1: 1   main words: 566
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/cv#webpage, https://shahriarahmed.net/cv#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+  DASH in title: …CV — Shahriar Ahmed Tushar, Bioch…
+  DASH in JSON-LD: …s://shahriarahmed.net/cv | CV — Shahriar Ahmed Tushar, Bioch…
+  DASH in main text: …ills of Shahriar Ahmed Tushar — on one page, and as a PDF. D…  …istry & Molecular Biology 2021–2026 University of Rajshahi, …  …g the B.Sc. (Hons) there (2021–2026). Research in cancer bio…
+/now [308] → https://www.shahriarahmed.net/now [200]
+  title (39): Now — What Shahriar Ahmed Is Working On
+  description: 147 characters
+  canonical: https://shahriarahmed.net/now   robots: index, follow
+  H1: 1   main words: 234
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/now#webpage, https://shahriarahmed.net/now#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+  DASH in title: …Now — What Shahriar Ahmed Is Worki…
+  DASH in JSON-LD: …//shahriarahmed.net/now | Now — What Shahriar Ahmed Is Worki…
+  DASH in main text: …I am working on at the moment — research, Unique Labs and si…  …ll of Unique Labs’ extensions — UnfollowX Pro, GrowX, Unique…  …wofold, Rowlio and UniqueFarm — with ScoreX and XAICG in bet…
+/contact [308] → https://www.shahriarahmed.net/contact [200]
+  title (41): Contact Shahriar Ahmed — Email & Profiles
+  description: 148 characters
+  canonical: https://shahriarahmed.net/contact   robots: index, follow
+  H1: 1   main words: 172
+  JSON-LD: 1 block(s), parse ok; types: ContactPage, BreadcrumbList, ListItem, WebSite, Person, ImageObject, Organization, Occupation, CollegeOrUniversity, OrganizationRole, PostalAddress, Place, PropertyValue
+  @ids: https://shahriarahmed.net/contact#webpage, https://shahriarahmed.net/contact#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://shahriarahmed.net/unique-labs#organization
+  DASH in title: …Contact Shahriar Ahmed — Email & Profiles…
+  DASH in JSON-LD: …tact | Contact Shahriar Ahmed — Email & Profiles | Contact S…
+/privacy [308] → https://www.shahriarahmed.net/privacy [200]
+  title (31): Privacy Policy — Shahriar Ahmed
+  description: 155 characters
+  canonical: https://shahriarahmed.net/privacy   robots: index, follow
+  H1: 1   main words: 462
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/privacy#webpage, https://shahriarahmed.net/privacy#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+  DASH in title: …Privacy Policy — Shahriar Ahmed…
+  DASH in JSON-LD: ….net/privacy | Privacy Policy — Shahriar Ahmed | Privacy pol…
+/dmca [308] → https://www.shahriarahmed.net/dmca [200]
+  title (28): DMCA Policy — Shahriar Ahmed
+  description: 159 characters
+  canonical: https://shahriarahmed.net/dmca   robots: index, follow
+  H1: 1   main words: 433
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person
+  @ids: https://shahriarahmed.net/dmca#webpage, https://shahriarahmed.net/dmca#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person
+  DASH in title: …DMCA Policy — Shahriar Ahmed…
+  DASH in JSON-LD: …rahmed.net/dmca | DMCA Policy — Shahriar Ahmed | Copyright a…
+/projects/x-mass-unfollow/privacy [308] → https://www.shahriarahmed.net/projects/x-mass-unfollow/privacy [200]
+  title (53): UnfollowX Pro Privacy Policy — Chrome Extension for X
+  description: 159 characters
+  canonical: https://shahriarahmed.net/projects/x-mass-unfollow/privacy   robots: index, follow
+  H1: 1   main words: 513
+  JSON-LD: 1 block(s), parse ok; types: WebPage, BreadcrumbList, ListItem, WebSite, Person, SoftwareApplication, Organization
+  @ids: https://shahriarahmed.net/projects/x-mass-unfollow/privacy#webpage, https://shahriarahmed.net/projects/x-mass-unfollow/privacy#breadcrumb, https://shahriarahmed.net/#website, https://shahriarahmed.net/#person, https://www.unfollowx.com/#software, https://shahriarahmed.net/unique-labs#organization
+  DASH in title: …UnfollowX Pro Privacy Policy — Chrome Extension for X…
+  DASH in JSON-LD: … UnfollowX Pro Privacy Policy — Chrome Extension for X | Pri…  …hich accounts have gone quiet — then unfollow the ones you c…
+  DASH in main text: …mg.com for X’s own app files) — the same requests X’s websit…  …oving the extension. Settings — speed, daily limit, Keep rul…  … limit, Keep rules. Whitelist — handles you never want unfol…
+
+/robots.txt [308] → https://www.shahriarahmed.net/robots.txt [200] 435 bytes
+/llms.txt [308] → https://www.shahriarahmed.net/llms.txt [200] 10137 bytes
+  DASH: …e University of Rajshahi (2021–2026), is now doing a Master’…  …ahriar co-founded Unique Labs — Co-Founder & COO today — and…  …Labs — Co-Founder & COO today — and developed all nine of it…
+/llms-full.txt [308] → https://www.shahriarahmed.net/llms-full.txt [200] 50249 bytes
+  DASH: …# Shahriar Ahmed — full text
+
+> Shahriar Ahmed …  … University of Rajshahi (2021 — 2026)
+- Studying: Master’s i…  …te: https://shahriarahmed.net — other people share the name;…
+404 test [404] robots: noindex title: Shahriar Ahmed — Researcher & Co-Founder of Unique Labs
+
+Hard failures (99):
+- /: answers 308, not 200
+- /: dash in title
+- /: dash in JSON-LD
+- /: dash in main text
+- /about: answers 308, not 200
+- /about: dash in title
+- /about: dash in JSON-LD
+- /about: dash in main text
+- /unique-labs: answers 308, not 200
+- /unique-labs: dash in title
+- /unique-labs: dash in JSON-LD
+- /unique-labs: dash in main text
+- /research: answers 308, not 200
+- /research: dash in title
+- /research: dash in JSON-LD
+- /research: dash in main text
+- /projects: answers 308, not 200
+- /projects: dash in title
+- /projects: dash in description
+- /projects: dash in JSON-LD
+- /projects: dash in main text
+- /experience: answers 308, not 200
+- /experience: dash in title
+- /experience: dash in JSON-LD
+- /experience: dash in main text
+- /experience/web3: answers 308, not 200
+- /experience/web3: dash in title
+- /experience/web3: dash in JSON-LD
+- /experience/web3: dash in main text
+- /research/mcl-1-azo-hydrazone-paper: answers 308, not 200
+- /research/mcl-1-azo-hydrazone-paper: dash in title
+- /research/mcl-1-azo-hydrazone-paper: dash in description
+- /research/mcl-1-azo-hydrazone-paper: dash in JSON-LD
+- /research/mcl-1-azo-hydrazone-paper: dash in main text
+- /projects/unfollowx-pro: answers 308, not 200
+- /projects/unfollowx-pro: dash in title
+- /projects/unfollowx-pro: dash in JSON-LD
+- /projects/unfollowx-pro: dash in main text
+- /projects/growx: answers 308, not 200
+- /projects/growx: dash in title
+- /projects/growx: dash in JSON-LD
+- /projects/growx: dash in main text
+- /projects/scorex: answers 308, not 200
+- /projects/scorex: dash in title
+- /projects/scorex: dash in JSON-LD
+- /projects/scorex: dash in main text
+- /projects/xaicg: answers 308, not 200
+- /projects/xaicg: dash in title
+- /projects/xaicg: dash in JSON-LD
+- /projects/xaicg: dash in main text
+- /projects/uniquefarm: answers 308, not 200
+- /projects/uniquefarm: dash in title
+- /projects/uniquefarm: dash in JSON-LD
+- /projects/uniquefarm: dash in main text
+- /projects/unique-pdf: answers 308, not 200
+- /projects/unique-pdf: dash in title
+- /projects/unique-pdf: dash in JSON-LD
+- /projects/unique-pdf: dash in main text
+- /projects/frameshot: answers 308, not 200
+- /projects/frameshot: dash in title
+- /projects/frameshot: dash in JSON-LD
+- /projects/frameshot: dash in main text
+- /projects/twofold: answers 308, not 200
+- /projects/twofold: dash in title
+- /projects/twofold: dash in JSON-LD
+- /projects/twofold: dash in main text
+- /projects/rowlio: answers 308, not 200
+- /projects/rowlio: dash in title
+- /projects/rowlio: dash in JSON-LD
+- /projects/rowlio: dash in main text
+- /projects/bcs-newspaper-brief: answers 308, not 200
+- /projects/bcs-newspaper-brief: dash in title
+- /projects/bcs-newspaper-brief: dash in JSON-LD
+- /cv: answers 308, not 200
+- /cv: dash in title
+- /cv: dash in JSON-LD
+- /cv: dash in main text
+- /now: answers 308, not 200
+- /now: dash in title
+- /now: dash in JSON-LD
+- /now: dash in main text
+- /contact: answers 308, not 200
+- /contact: dash in title
+- /contact: dash in JSON-LD
+- /privacy: answers 308, not 200
+- /privacy: dash in title
+- /privacy: dash in JSON-LD
+- /dmca: answers 308, not 200
+- /dmca: dash in title
+- /dmca: dash in JSON-LD
+- /projects/x-mass-unfollow/privacy: answers 308, not 200
+- /projects/x-mass-unfollow/privacy: dash in title
+- /projects/x-mass-unfollow/privacy: dash in JSON-LD
+- /projects/x-mass-unfollow/privacy: dash in main text
+- /robots.txt: answers 308, not 200
+- /llms.txt: answers 308, not 200
+- /llms.txt: em or en dash in the text
+- /llms-full.txt: answers 308, not 200
+- /llms-full.txt: em or en dash in the text
