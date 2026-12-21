@@ -8,7 +8,7 @@
   <img width="820" alt="Personal website of Shahriar Ahmed. Biochemistry and Molecular Biology at the University of Rajshahi. Co-Founder and COO of Unique Labs. Built with Next.js, TypeScript, and Tailwind CSS." src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;duration=3600&amp;pause=700&amp;color=6C2BD9&amp;center=true&amp;vCenter=true&amp;width=820&amp;height=48&amp;lines=Personal+website+of+Shahriar+Ahmed;Biochemistry+%26+Molecular+Biology;University+of+Rajshahi;Co-Founder+%26+COO%2C+Unique+Labs;Next.js+%C2%B7+TypeScript+%C2%B7+Tailwind+CSS" />
 </picture>
 
-*A fully static personal site for research, Unique Labs, projects, and a printable CV.*
+_A fully static personal site for research, Unique Labs, projects, and a printable CV._
 
 <br/>
 
@@ -48,15 +48,15 @@ The SEO plan — host set-up, structured data, content calendar, backlinks, meas
 
 ## 🧰 Tech stack
 
-| Piece | In this repo |
-| --- | --- |
-| Framework | Next.js 16, App Router, React 19 |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4, design tokens in `styles/globals.css` |
-| Icons | `lucide-react`, plus brand icons from [Simple Icons](https://simpleicons.org) |
-| Runtime | Node.js 20.9 or newer |
-| Host | Vercel (`vercel.json` pins the framework, build, and output) |
-| Fonts | Inter via `next/font` (SF Pro on Apple devices, which cannot be embedded) |
+| Piece     | In this repo                                                                  |
+| --------- | ----------------------------------------------------------------------------- |
+| Framework | Next.js 16, App Router, React 19                                              |
+| Language  | TypeScript                                                                    |
+| Styling   | Tailwind CSS v4, design tokens in `styles/globals.css`                        |
+| Icons     | `lucide-react`, plus brand icons from [Simple Icons](https://simpleicons.org) |
+| Runtime   | Node.js 20.9 or newer                                                         |
+| Host      | Vercel (`vercel.json` pins the framework, build, and output)                  |
+| Fonts     | Inter via `next/font` (SF Pro on Apple devices, which cannot be embedded)     |
 
 There is no animation library. Images are pre-sized WebP served as-is (`images.unoptimized` in `next.config.ts`), so an image-optimisation quota cannot take the pictures down.
 
@@ -69,15 +69,15 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Next.js dev server at `http://localhost:3000` |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript (`next typegen` and `tsc --noEmit`) |
-| `npm run build` | Production build. This also type-checks. |
-| `npm run start` | Serve the production build |
-| `npm run icons` | Regenerate the favicon and app icons from `scripts/generate-icons.mjs` |
-| `npm run cv:pdf` | Print `/cv` to `public/Shahriar-Ahmed-CV.pdf` (see [The CV](#the-cv)) |
+| Script              | What it does                                                           |
+| ------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`       | Next.js dev server at `http://localhost:3000`                          |
+| `npm run lint`      | ESLint                                                                 |
+| `npm run typecheck` | TypeScript (`next typegen` and `tsc --noEmit`)                         |
+| `npm run build`     | Production build. This also type-checks.                               |
+| `npm run start`     | Serve the production build                                             |
+| `npm run icons`     | Regenerate the favicon and app icons from `scripts/generate-icons.mjs` |
+| `npm run cv:pdf`    | Print `/cv` to `public/Shahriar-Ahmed-CV.pdf` (see [The CV](#the-cv))  |
 
 No environment variables are required to build or run the site.
 
@@ -87,73 +87,73 @@ No environment variables are required to build or run the site.
 
 Set these in the host (Vercel → Project → Settings → Environment Variables), then redeploy. Names only — never commit values. `.env*` is gitignored.
 
-| Variable | Required | What it does |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | No | Overrides the canonical site URL. Default is `https://shahriarahmed.net`. Set `https://www.shahriarahmed.net` only if `www` is the host Vercel serves without redirecting. Every canonical link, the sitemap, `robots.txt`, structured data, and `llms.txt` use this value. |
-| `GOOGLE_SITE_VERIFICATION` | No | The code from Google Search Console's "HTML tag" method. Adds that `<meta>` verification tag to every page. |
-| `BING_SITE_VERIFICATION` | No | The code from Bing Webmaster Tools. Adds that `<meta>` verification tag to every page. |
-| `CV_URL` | No | Base URL for `npm run cv:pdf` only. Default is `http://localhost:3000`. The first argument overrides it. |
+| Variable                   | Required | What it does                                                                                                                                                                                                                                                                |
+| -------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`     | No       | Overrides the canonical site URL. Default is `https://shahriarahmed.net`. Set `https://www.shahriarahmed.net` only if `www` is the host Vercel serves without redirecting. Every canonical link, the sitemap, `robots.txt`, structured data, and `llms.txt` use this value. |
+| `GOOGLE_SITE_VERIFICATION` | No       | The code from Google Search Console's "HTML tag" method. Adds that `<meta>` verification tag to every page.                                                                                                                                                                 |
+| `BING_SITE_VERIFICATION`   | No       | The code from Bing Webmaster Tools. Adds that `<meta>` verification tag to every page.                                                                                                                                                                                      |
+| `CV_URL`                   | No       | Base URL for `npm run cv:pdf` only. Default is `http://localhost:3000`. The first argument overrides it.                                                                                                                                                                    |
 
 ## ✏️ Editing content
 
 All text, links, and facts live in **[`data/portfolio.ts`](data/portfolio.ts)**, apart from the Privacy Policy and DMCA text, which is in **[`data/legal.ts`](data/legal.ts)**, and UnfollowX Pro and its privacy policy, which are in **[`data/unfollowx.ts`](data/unfollowx.ts)**. Components only render what is there, so you rarely need to touch anything else.
 
-| What | Where in `data/portfolio.ts` |
-| --- | --- |
-| Name, title, email | `person` (`fullName` is used for search engines) |
-| Social links | `socials`, `socialGroups` |
-| Hero text, rotating roles | `hero` |
-| About text, profile card | `about` |
-| Unique Labs | `uniqueLabs` (mission, services, products, website, …) |
-| Research placeholder | `currentResearch` (shown until the research is published) |
-| Publications | `publications` (add new papers to the top of the list) |
-| Achievements | `achievements` (the page appears once the list has items) |
-| Projects and filters | `projects` (apps, links, key facts), `projectCategories` |
-| Experience, education | `experience`, `education` |
-| Web3 experience | `web3Experience` |
-| Skills | `skillGroups` |
-| Navigation | `navigation`, `navigationCta` (the Contact button) |
-| Homepage section headings | `sections` |
-| Page headings, summaries | `pages` (plus `seoTitle`, `seoDescription` for search) |
-| SEO title, description | `site` |
-| Extra copy on `/research`, `/unique-labs`, `/experience/web3` | `researchIntro`, `uniqueLabsStory`, `web3Intro` |
+| What                                                          | Where in `data/portfolio.ts`                              |
+| ------------------------------------------------------------- | --------------------------------------------------------- |
+| Name, title, email                                            | `person` (`fullName` is used for search engines)          |
+| Social links                                                  | `socials`, `socialGroups`                                 |
+| Hero text, rotating roles                                     | `hero`                                                    |
+| About text, profile card                                      | `about`                                                   |
+| Unique Labs                                                   | `uniqueLabs` (mission, services, products, website, …)    |
+| Research placeholder                                          | `currentResearch` (shown until the research is published) |
+| Publications                                                  | `publications` (add new papers to the top of the list)    |
+| Achievements                                                  | `achievements` (the page appears once the list has items) |
+| Projects and filters                                          | `projects` (apps, links, key facts), `projectCategories`  |
+| Experience, education                                         | `experience`, `education`                                 |
+| Web3 experience                                               | `web3Experience`                                          |
+| Skills                                                        | `skillGroups`                                             |
+| Navigation                                                    | `navigation`, `navigationCta` (the Contact button)        |
+| Homepage section headings                                     | `sections`                                                |
+| Page headings, summaries                                      | `pages` (plus `seoTitle`, `seoDescription` for search)    |
+| SEO title, description                                        | `site`                                                    |
+| Extra copy on `/research`, `/unique-labs`, `/experience/web3` | `researchIntro`, `uniqueLabsStory`, `web3Intro`           |
 
 Other content files:
 
-| File | What it holds |
-| --- | --- |
-| [`data/unique-labs.ts`](data/unique-labs.ts) | Unique Labs services, journey, partners, leadership and FAQ, from www.uniquelabs.org |
-| [`data/product-details.ts`](data/product-details.ts) | Product page copy: summaries, descriptions, features, FAQs, covers, screenshots |
-| [`data/products.ts`](data/products.ts) | Unique Labs Chrome extensions (names, taglines, store links, websites) |
-| [`data/now.ts`](data/now.ts) | The `/now` page. Update `nowUpdated` when you edit it. |
-| [`data/posts.ts`](data/posts.ts) | Blog posts. The file explains the format. |
-| [`data/legal.ts`](data/legal.ts) | Privacy Policy and DMCA. Update `legalUpdated` when you edit it. |
-| [`data/unfollowx.ts`](data/unfollowx.ts) | UnfollowX Pro and `unfollowXPrivacy` |
+| File                                                 | What it holds                                                                        |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [`data/unique-labs.ts`](data/unique-labs.ts)         | Unique Labs services, journey, partners, leadership and FAQ, from www.uniquelabs.org |
+| [`data/product-details.ts`](data/product-details.ts) | Product page copy: summaries, descriptions, features, FAQs, covers, screenshots      |
+| [`data/products.ts`](data/products.ts)               | Unique Labs Chrome extensions (names, taglines, store links, websites)               |
+| [`data/now.ts`](data/now.ts)                         | The `/now` page. Update `nowUpdated` when you edit it.                               |
+| [`data/posts.ts`](data/posts.ts)                     | Blog posts. The file explains the format.                                            |
+| [`data/legal.ts`](data/legal.ts)                     | Privacy Policy and DMCA. Update `legalUpdated` when you edit it.                     |
+| [`data/unfollowx.ts`](data/unfollowx.ts)             | UnfollowX Pro and `unfollowXPrivacy`                                                 |
 
 ### Pages
 
 The navigation and footer link to every page. About, Contact, Privacy Policy, and DMCA sit together in the footer.
 
-| Page | Route | Content |
-| --- | --- | --- |
-| About | `/about` | `about`, `education`, `publications`, `skillGroups` |
-| Contact | `/contact` | `socials`, `contact` (including `topics`) |
-| Unique Labs | `/unique-labs` | `uniqueLabs` |
-| Research | `/research` | `currentResearch` and `publications` |
-| Projects | `/projects` | `projects` |
-| Product pages (9) | `/projects/{slug}` | `data/products.ts`, `data/product-details.ts` |
-| BCS Telegram bot | `/projects/bcs-newspaper-brief` | `pages.bcsBot`, the bot in `projects` |
-| Paper explainer | `/research/mcl-1-azo-hydrazone-paper` | `publications`, text in the page file |
-| CV | `/cv` (and the PDF) | `person`, `education`, `experience`, `skillGroups` |
-| Now | `/now` | `data/now.ts` |
-| Blog | `/blog`, `/blog/{slug}`, `/blog/rss.xml` (once there are posts) | `data/posts.ts` |
-| UnfollowX Pro privacy | `/projects/x-mass-unfollow/privacy` | `data/unfollowx.ts` (`unfollowXPrivacy`) |
-| Experience | `/experience` | `experience`, `education` |
-| Web3 Experience | `/experience/web3` | `web3Experience` |
-| Achievements | `/achievements` (once it has items) | `achievements` |
-| Privacy Policy and DMCA | `/privacy`, `/dmca` | `data/legal.ts` (update `legalUpdated` on edit) |
+| Page                    | Route                                                           | Content                                             |
+| ----------------------- | --------------------------------------------------------------- | --------------------------------------------------- |
+| About                   | `/about`                                                        | `about`, `education`, `publications`, `skillGroups` |
+| Contact                 | `/contact`                                                      | `socials`, `contact` (including `topics`)           |
+| Unique Labs             | `/unique-labs`                                                  | `uniqueLabs`                                        |
+| Research                | `/research`                                                     | `currentResearch` and `publications`                |
+| Projects                | `/projects`                                                     | `projects`                                          |
+| Product pages (9)       | `/projects/{slug}`                                              | `data/products.ts`, `data/product-details.ts`       |
+| BCS Telegram bot        | `/projects/bcs-newspaper-brief`                                 | `pages.bcsBot`, the bot in `projects`               |
+| Paper explainer         | `/research/mcl-1-azo-hydrazone-paper`                           | `publications`, text in the page file               |
+| CV                      | `/cv` (and the PDF)                                             | `person`, `education`, `experience`, `skillGroups`  |
+| Now                     | `/now`                                                          | `data/now.ts`                                       |
+| Blog                    | `/blog`, `/blog/{slug}`, `/blog/rss.xml` (once there are posts) | `data/posts.ts`                                     |
+| UnfollowX Pro privacy   | `/projects/x-mass-unfollow/privacy`                             | `data/unfollowx.ts` (`unfollowXPrivacy`)            |
+| Experience              | `/experience`                                                   | `experience`, `education`                           |
+| Web3 Experience         | `/experience/web3`                                              | `web3Experience`                                    |
+| Achievements            | `/achievements` (once it has items)                             | `achievements`                                      |
+| Privacy Policy and DMCA | `/privacy`, `/dmca`                                             | `data/legal.ts` (update `legalUpdated` on edit)     |
 
-Each page's title, description, and card summary come from `pages`. If you add a page, also list it in `app/sitemap.ts`, and its source files in `lib/lastmod.ts` (for its last-modified date).
+Each page's title, description, and card summary come from `pages`. If you add a page, also list it in `app/sitemap.ts`. Each page has an `updatedAt` date (YYYY-MM-DD) in its data: change it whenever the page's content changes. It feeds the sitemap, `dateModified` and the "Last updated" lines (`lib/lastmod.ts`).
 
 ### The CV
 
@@ -216,7 +216,7 @@ These are intentionally left empty rather than invented:
 - **Structured data.** Every page describes itself and points to the same person, website, and company (`lib/json-ld.ts`), including the alternative name `person.fullName`, the profile links, the ORCID iD, the University of Rajshahi and Unique Labs, plus a breadcrumb.
 - **UnfollowX Pro.** Its privacy page describes the extension as a `SoftwareApplication` whose canonical page is its own website, www.unfollowx.com.
 - **FAQs.** /about, /unique-labs and each product page show their questions and answers as text and as FAQPage markup, from the same data (`FaqList` and `faqNode()`).
-- **Sitemap and robots.** `/sitemap.xml` lists every page, with the date its content last changed (from git history, `lib/lastmod.ts`; left out when unknown) and the portrait, product covers and screenshots for image search. `/robots.txt` allows all crawlers, names the AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others) explicitly, and points to the sitemap. Sitemaps list pages, not keywords. Keywords belong in titles, headings, text, and structured data, which is where they are.
+- **Sitemap and robots.** `/sitemap.xml` lists every page, with the date its content last changed (each page's `updatedAt` in the data, never the build time; see `lib/lastmod.ts`) and the portrait, product covers and screenshots for image search. `/robots.txt` allows all crawlers, names the AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others) explicitly, and points to the sitemap. Sitemaps list pages, not keywords. Keywords belong in titles, headings, text, and structured data, which is where they are.
 - **`/llms.txt` and `/llms-full.txt`.** A plain-text summary of the site for AI assistants, and the full text of its main pages, both built from the same data as the pages (`lib/llms.ts`). See [`docs/SEO.md`](docs/SEO.md), section P, for the GEO notes.
 
 </details>

@@ -90,6 +90,11 @@ export interface PageMeta {
   /** One line shown on the cards that link to the page. */
   summary?: string;
   icon?: IconKey;
+  /**
+   * When the page's content last changed, YYYY-MM-DD (see lib/lastmod.ts).
+   * Change it whenever the page changes; never use the build time.
+   */
+  updatedAt?: string;
 }
 
 export interface SectionMeta {
@@ -194,8 +199,8 @@ export interface ProductDetail {
   cover?: ImageAsset;
   screenshots?: (ImageAsset & { caption?: string })[];
   faqs?: FaqItem[];
-  /** When the company website last updated the product, YYYY-MM-DD. */
-  updated?: string;
+  /** When this product's page last changed, YYYY-MM-DD (see lib/lastmod.ts). */
+  updatedAt?: string;
 }
 
 export interface Project {

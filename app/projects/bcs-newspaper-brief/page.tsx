@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { KeepExploring } from "@/components/sections/explore";
+import { LastUpdated } from "@/components/ui/last-updated";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
@@ -155,6 +156,7 @@ export default function BcsBotPage() {
             </dl>
           </aside>
         </div>
+        <LastUpdated href={page.href} className="mt-16" />
       </div>
       <KeepExploring current={pages.projects.href} />
     </>

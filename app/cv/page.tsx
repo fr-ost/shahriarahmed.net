@@ -22,7 +22,7 @@ import { extensions, listNames } from "@/data/products";
 import { partnerStats, services, tier1Partners } from "@/data/unique-labs";
 import { getCvLink } from "@/lib/cv";
 import { buildPageJsonLd, ids } from "@/lib/json-ld";
-import { pageLastModified } from "@/lib/lastmod";
+import { formatUpdated, pageUpdatedAt } from "@/lib/lastmod";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbTrail } from "@/lib/pages";
 import type { ExperienceEntry } from "@/lib/types";
@@ -90,7 +90,7 @@ function Entry({
 
 export default function CvPage() {
   const cvLink = getCvLink();
-  const updated = pageLastModified(page.href);
+  const updated = pageUpdatedAt(page.href);
   const paper = publications[0];
   const research = pick("masters-research", "cbcro", "icrast");
   const unique = byId("unique-labs");
@@ -298,15 +298,7 @@ export default function CvPage() {
             {updated ? (
               <>
                 {" "}
-                · Updated{" "}
-                <time dateTime={updated}>
-                  {new Date(updated).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "Asia/Dhaka",
-                  })}
-                </time>
+                · Last updated <time dateTime={updated}>{formatUpdated(updated)}</time>
               </>
             ) : null}
           </footer>

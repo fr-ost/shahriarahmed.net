@@ -54,6 +54,8 @@ export const site = {
    */
   url: "https://shahriarahmed.net",
   domain: "shahriarahmed.net",
+  /** When the homepage content last changed (YYYY-MM-DD); see lib/lastmod.ts. */
+  updatedAt: "2026-12-21",
   /** Homepage title in search results (about 60 characters at most). */
   title: "Shahriar Ahmed Tushar | Researcher, Unique Labs Co-Founder",
   /** Homepage description in search results (about 160 characters at most). */
@@ -303,6 +305,7 @@ export const sections = {
 export const pages = {
   about: {
     href: "/about",
+    updatedAt: "2026-12-21",
     label: "About",
     eyebrow: "About",
     title: "About",
@@ -315,6 +318,7 @@ export const pages = {
   },
   contact: {
     href: "/contact",
+    updatedAt: "2026-12-21",
     label: "Contact",
     eyebrow: "Contact",
     title: "Contact",
@@ -327,6 +331,7 @@ export const pages = {
   },
   uniqueLabs: {
     href: "/unique-labs",
+    updatedAt: "2026-12-21",
     label: "Unique Labs",
     eyebrow: "Company",
     title: "Unique",
@@ -340,6 +345,7 @@ export const pages = {
   },
   research: {
     href: "/research",
+    updatedAt: "2026-12-21",
     label: "Research",
     eyebrow: "Research",
     title: "Research",
@@ -352,6 +358,7 @@ export const pages = {
   },
   projects: {
     href: "/projects",
+    updatedAt: "2026-12-21",
     label: "Projects",
     eyebrow: "Projects",
     title: "Selected",
@@ -366,6 +373,7 @@ export const pages = {
   },
   experience: {
     href: "/experience",
+    updatedAt: "2026-12-21",
     label: "Experience",
     eyebrow: "Experience",
     title: "Experience",
@@ -378,6 +386,7 @@ export const pages = {
   },
   web3: {
     href: "/experience/web3",
+    updatedAt: "2026-12-21",
     label: "Web3 Experience",
     eyebrow: "Experience",
     title: "Web3",
@@ -403,6 +412,7 @@ export const pages = {
   },
   researchPaper: {
     href: "/research/mcl-1-azo-hydrazone-paper",
+    updatedAt: "2026-12-21",
     label: "Mcl-1 paper, explained",
     eyebrow: "Research explainer",
     title: "Our Mcl-1 paper,",
@@ -415,6 +425,7 @@ export const pages = {
   },
   bcsBot: {
     href: "/projects/bcs-newspaper-brief",
+    updatedAt: "2026-12-21",
     label: "Newspaper Brief Daily for BCS",
     eyebrow: "Telegram bot",
     title: "Newspaper Brief",
@@ -427,6 +438,7 @@ export const pages = {
   },
   cv: {
     href: "/cv",
+    updatedAt: "2026-12-21",
     label: "CV",
     eyebrow: "Curriculum vitae",
     title: "Curriculum",
@@ -450,6 +462,7 @@ export const pages = {
   },
   blog: {
     href: "/blog",
+    updatedAt: "2026-12-21",
     label: "Blog",
     eyebrow: "Writing",
     title: "Notes &",
@@ -464,6 +477,7 @@ export const pages = {
   },
   achievements: {
     href: "/achievements",
+    updatedAt: "2026-12-21",
     label: "Achievements",
     eyebrow: "Recognition",
     title: "Achievements",

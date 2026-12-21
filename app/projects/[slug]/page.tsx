@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KeepExploring } from "@/components/sections/explore";
+import { LastUpdated } from "@/components/ui/last-updated";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq";
@@ -307,6 +308,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             ))}
           </ul>
         </section>
+        <LastUpdated href={page.href} className="mt-16" />
       </div>
       <KeepExploring current={pages.projects.href} />
     </>

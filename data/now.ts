@@ -10,7 +10,7 @@
 
 import type { Link } from "@/lib/types";
 
-export const nowUpdated = { label: "22 November 2026", dateTime: "2026-11-22" };
+export const nowUpdated = { label: "21 December 2026", dateTime: "2026-12-21" };
 
 export interface NowItem {
   title: string;

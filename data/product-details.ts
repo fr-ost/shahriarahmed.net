@@ -117,7 +117,7 @@ export const productDetails: Record<string, ProductDetail> = {
           "It works with the new and the classic X website, in English, Spanish, Portuguese (Brazil), Hindi, Indonesian, Turkish and Arabic.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
   growx: {
     pricing: "FREEMIUM",
@@ -201,7 +201,7 @@ export const productDetails: Record<string, ProductDetail> = {
           "Smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
   "unique-pdf": {
     pricing: "FREE",
@@ -286,7 +286,7 @@ export const productDetails: Record<string, ProductDetail> = {
         answer: "Yes. It keeps working offline once installed.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
   frameshot: {
     pricing: "FREE",
@@ -365,7 +365,7 @@ export const productDetails: Record<string, ProductDetail> = {
         answer: "MP4, WebM and GIF.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
   twofold: {
     pricing: "FREE",
@@ -452,7 +452,7 @@ export const productDetails: Record<string, ProductDetail> = {
           "Backups are password-encrypted, and sync through Chrome Sync or Google Drive is end-to-end encrypted with your master password.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
   rowlio: {
     pricing: "FREE",
@@ -557,7 +557,7 @@ export const productDetails: Record<string, ProductDetail> = {
           "Yes. Pagination, infinite scroll and batch runs over a list of URLs are always started by you and bounded, with progress and a Stop button.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
   scorex: {
     pricing: "UNSPECIFIED",
@@ -657,7 +657,7 @@ export const productDetails: Record<string, ProductDetail> = {
         answer: "No. ScoreX is not affiliated with or endorsed by X Corp.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
   xaicg: {
     pricing: "FREE",
@@ -772,7 +772,7 @@ export const productDetails: Record<string, ProductDetail> = {
           "English, Spanish, German, French and Japanese. You can pick one or have it match the language of each post.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
   uniquefarm: {
     pricing: "UNSPECIFIED",
@@ -870,6 +870,6 @@ export const productDetails: Record<string, ProductDetail> = {
           "Yes. It works with your own OpenAI API key, and replies are billed to that OpenAI account.",
       },
     ],
-    updated: "2026-12-03",
+    updatedAt: "2026-12-03",
   },
 };

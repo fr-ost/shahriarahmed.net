@@ -11,7 +11,7 @@ import {
 } from "@/data/portfolio";
 import { extensions, listNames } from "@/data/products";
 import { companyFacts, companySite, founder, leadership, services } from "@/data/unique-labs";
-import { pageLastModified } from "@/lib/lastmod";
+import { pageUpdatedAt } from "@/lib/lastmod";
 import { breadcrumbTrail, pageTitle } from "@/lib/pages";
 import type {
   BrowserExtension,
@@ -57,9 +57,9 @@ const institutionSameAs: Record<string, string> = {
   "University of Rajshahi": "https://en.wikipedia.org/wiki/University_of_Rajshahi",
 };
 
-/** `dateModified` from git history, when known (see lib/lastmod.ts). */
-function dateModified(href: string) {
-  const date = pageLastModified(href);
+/** `dateModified` from the page's `updatedAt` (see lib/lastmod.ts). */
+export function dateModified(href: string) {
+  const date = pageUpdatedAt(href);
   return date ? { dateModified: date } : {};
 }
 

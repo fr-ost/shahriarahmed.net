@@ -1,18 +1,16 @@
 import type { MetadataRoute } from "next";
-import { legalUpdated } from "@/data/legal";
 import { pages, person } from "@/data/portfolio";
 import { productDetails } from "@/data/product-details";
 import { sortedPosts } from "@/data/posts";
 import { extensions } from "@/data/products";
-import { unfollowXPrivacyUpdated } from "@/data/unfollowx";
 import { absolute } from "@/lib/json-ld";
-import { pageLastModified } from "@/lib/lastmod";
+import { pageUpdatedAt } from "@/lib/lastmod";
 import { contentPages } from "@/lib/pages";
 
 /**
  * Every page of the site, for search engines. `lastmod` is when the page's
- * content last changed (from git, or the date written on legal pages) and
- * is left out when unknown. `changefreq` and `priority` are omitted:
+ * content last changed (its `updatedAt` in the data, see lib/lastmod.ts),
+ * never the build time, and is left out when unknown. `changefreq` and `priority` are omitted:
  * Google ignores them.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     href: string,
     extra: Partial<MetadataRoute.Sitemap[number]> = {},
   ): MetadataRoute.Sitemap[number] => {
-    const lastModified = pageLastModified(href);
+    const lastModified = pageUpdatedAt(href);
     return {
       url: absolute(href),
       ...(lastModified ? { lastModified } : {}),
@@ -50,9 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(pages.cv.href),
     entry(pages.now.href),
     entry(pages.contact.href),
-    ...[pages.privacy, pages.dmca].map((page) =>
-      entry(page.href, { lastModified: legalUpdated.dateTime }),
-    ),
-    entry(pages.unfollowXPrivacy.href, { lastModified: unfollowXPrivacyUpdated.dateTime }),
+    entry(pages.privacy.href),
+    entry(pages.dmca.href),
+    entry(pages.unfollowXPrivacy.href),
   ];
 }

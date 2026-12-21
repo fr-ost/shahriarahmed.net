@@ -51,7 +51,7 @@ export default function NowPage() {
       <JsonLd data={buildPageJsonLd({ page })} />
       <PageHeader page={page}>
         <p className="eyebrow mt-8 text-faint">
-          Updated <time dateTime={nowUpdated.dateTime}>{nowUpdated.label}</time> ·{" "}
+          Last updated <time dateTime={nowUpdated.dateTime}>{nowUpdated.label}</time> ·{" "}
           {person.location.city}, {person.location.country}
         </p>
       </PageHeader>

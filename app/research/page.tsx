@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { KeepExploring } from "@/components/sections/explore";
+import { LastUpdated } from "@/components/ui/last-updated";
 import { PublicationCount, PublicationList } from "@/components/sections/publications";
 import { CurrentResearchCard } from "@/components/sections/research";
 import { BlockHeading } from "@/components/ui/block-heading";
@@ -39,6 +40,7 @@ export default function ResearchPage() {
           />
           <PublicationList />
         </section>
+        <LastUpdated href={page.href} className="mt-16" />
       </div>
       <KeepExploring current={page.href} />
     </>

@@ -5,6 +5,7 @@ import {
   ExperienceTimeline,
 } from "@/components/sections/experience";
 import { KeepExploring } from "@/components/sections/explore";
+import { LastUpdated } from "@/components/ui/last-updated";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { experience, pages } from "@/data/portfolio";
@@ -31,6 +32,7 @@ export default function ExperiencePage() {
             <ExperienceAside />
           </div>
         </div>
+        <LastUpdated href={page.href} className="mt-16" />
       </div>
       <KeepExploring current={page.href} />
     </>

@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { KeepExploring } from "@/components/sections/explore";
+import { LastUpdated } from "@/components/ui/last-updated";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { PageHeader } from "@/components/ui/page-header";
 import { pages, person, publications } from "@/data/portfolio";
-import { absolute, buildPageJsonLd, ids } from "@/lib/json-ld";
+import { absolute, buildPageJsonLd, dateModified, ids } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -108,6 +109,7 @@ export default function PaperExplainerPage() {
     url,
     inLanguage: "en",
     datePublished: explainerPublished,
+    ...dateModified(page.href),
     author: { "@id": ids.person },
     publisher: { "@id": ids.person },
     mainEntityOfPage: { "@id": `${url}#webpage` },
@@ -337,6 +339,7 @@ export default function PaperExplainerPage() {
             </div>
           </aside>
         </div>
+        <LastUpdated href={page.href} className="mt-16" />
       </div>
       <KeepExploring current={pages.research.href} />
     </>

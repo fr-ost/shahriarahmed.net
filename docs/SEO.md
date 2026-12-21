@@ -1100,23 +1100,16 @@ export default function robots(): MetadataRoute.Robots {
 - Legal pages stay indexable, with the date written on the page as their
   `lastmod`.
 
-**Real `lastmod`:** `lib/lastmod.ts` asks git when the files behind each
-page last changed: the page's route folder, plus its data files.
+**Real `lastmod`** (changed in December 2026, see `docs/seo-geo/`): each
+page has an `updatedAt` date in its data, and `lib/lastmod.ts` reads it.
+The earlier version asked git, but most pages shared `data/portfolio.ts`,
+so one edit there moved 20 of 24 dates at once. Search engines learn to
+ignore a lastmod that moves on every change. Now a page's date changes
+only when someone changes it with the page's content.
 
-- If git is not available, the date is **left out** rather than invented.
-- It is also left out if the commit found is the cut-off of a shallow
-  clone, because that date is not the real one.
-- The same date feeds `dateModified` in the JSON-LD.
-
-> **[ASSUMPTION]** Vercel builds from a shallow git clone. After deploying,
-> open `/sitemap.xml`. If most `<lastmod>` lines are missing, add the
-> environment variable `VERCEL_DEEP_CLONE=true` in Vercel (Production) and
-> redeploy, so the full history is available. **[CONFIRM]** the variable
-> name against Vercel's current documentation.
-
-Many pages share `data/portfolio.ts`, so a change there updates their
-`lastmod` together. That is accurate (their content did change), and it
-evens out as pages get their own data files.
+- The same date feeds `dateModified` in the JSON-LD and the visible "Last
+  updated" lines.
+- `VERCEL_DEEP_CLONE` is no longer needed.
 
 **`llms.txt`:**
 
