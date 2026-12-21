@@ -241,7 +241,7 @@ export function buildLlmsFullTxt(): string {
     "",
     ...experience.map(
       (entry) =>
-        `- ${entry.role}, ${entry.organization}${entry.location ? `, ${entry.location}` : ""}${entry.period ? ` (${entry.period})` : ""}: ${entry.description}`,
+        `- ${entry.role}, ${entry.organization}${entry.location ? `, ${entry.location}` : ""}${entry.period ? ` (${entry.period})` : ""}: ${entry.description}${entry.details ? ` ${entry.details}` : ""}`,
     ),
     "",
     "## Education",

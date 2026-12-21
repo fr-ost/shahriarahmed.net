@@ -263,7 +263,10 @@ export interface ExperienceEntry {
   period: string | null;
   /** Shows a "Current" marker. */
   current?: boolean;
+  /** One or two short sentences. The CV prints only this. */
   description: string;
+  /** More sentences for the experience pages, shown after `description`. */
+  details?: string;
   /** Renders as the prominent, highlighted entry. */
   featured?: boolean;
   /** Related pages on this site (or elsewhere), most relevant first. */

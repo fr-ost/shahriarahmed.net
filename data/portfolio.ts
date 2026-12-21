@@ -319,7 +319,7 @@ export const pages = {
   },
   contact: {
     href: "/contact",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-11-06",
     label: "Contact",
     eyebrow: "Contact",
     title: "Contact",
@@ -458,7 +458,6 @@ export const pages = {
   },
   blog: {
     href: "/blog",
-    updatedAt: "2026-12-21",
     label: "Blog",
     eyebrow: "Writing",
     title: "Notes &",
@@ -473,7 +472,6 @@ export const pages = {
   },
   achievements: {
     href: "/achievements",
-    updatedAt: "2026-12-21",
     label: "Achievements",
     eyebrow: "Recognition",
     title: "Achievements",
@@ -889,9 +887,10 @@ const companyPeriod = `${companyFacts.founded} to Present`;
 const paperLink = { label: "Read the paper (DOI)", href: publications[0].url };
 const explainerLink = { label: "The Mcl-1 paper, explained", href: pages.researchPaper.href };
 
-/*  Newest first. Each entry has 2 to 4 short sentences and links to the     */
-/*  pages it relates to. Leave `location` or `organizationUrl` out when it   */
-/*  is not known; never guess.                                               */
+/*  Newest first. With `details`, each entry has 2 to 4 short sentences on  */
+/*  the experience pages; the CV prints `description` only. `links` point   */
+/*  to related pages. Leave `location` or `organizationUrl` out when it is  */
+/*  not known; never guess.                                                 */
 export const experience: ExperienceEntry[] = [
   {
     id: "unique-labs",
@@ -903,7 +902,7 @@ export const experience: ExperienceEntry[] = [
     period: companyPeriod,
     current: true,
     featured: true,
-    description: `Co-founded Unique Labs in ${companyFacts.founded}, when it was called Unique Tech, and run it as ${person.jobTitle}. It is a Web3 growth and software company that offers KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development. It has worked with ${partnerStats.total} partners. I developed all ${extensionsInWords} of its own Chrome extensions.`,
+    description: `Co-founded Unique Labs in ${companyFacts.founded}, when it was called Unique Tech, and run it as ${person.jobTitle}. It is a Web3 growth and software company offering KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, with ${partnerStats.total} partners. Developed all ${extensionsInWords} of its own Chrome extensions.`,
     links: [
       { label: "About Unique Labs", href: pages.uniqueLabs.href },
       { label: "Projects I developed", href: pages.projects.href },
@@ -919,7 +918,9 @@ export const experience: ExperienceEntry[] = [
     period: null,
     current: true,
     description:
-      "Master’s in Biochemistry & Molecular Biology, after completing the B.Sc. (Hons) there (2021 to 2026). The research is in cancer biology and the molecular mechanisms of disease. It uses computational methods such as density functional theory (DFT) and molecular docking. Details will be shared after publication.",
+      "Master’s in Biochemistry & Molecular Biology, after the B.Sc. (Hons) there (2021 to 2026). Research in cancer biology; details will be shared after publication.",
+    details:
+      "The work looks at the molecular mechanisms of disease, with computational methods such as density functional theory (DFT) and molecular docking.",
     links: [{ label: "Research", href: pages.research.href }, explainerLink],
   },
   {
@@ -942,7 +943,9 @@ export const experience: ExperienceEntry[] = [
     categories: ["Research"],
     period: "Jul 2025 to Sep 2026",
     description:
-      "CBCRO is a research organisation working in computational biosciences and chemistry, and I was one of its research members. My own computational work uses density functional theory (DFT) and molecular docking, the methods behind my 2026 paper.",
+      "Member of a research organisation working in computational biosciences and chemistry.",
+    details:
+      "That is the field of density functional theory (DFT) and molecular docking, the methods behind the 2026 paper.",
     links: [{ label: "Research", href: pages.research.href }, explainerLink],
   },
   {
@@ -961,7 +964,9 @@ export const experience: ExperienceEntry[] = [
       "2nd International Conference on “Recent Advances in Science and Technology” (ICRAST)",
     categories: ["Conferences"],
     period: null,
-    description: `Took part in the conference and presented the research published as DOI ${publications[0].doi}. The work studied an azo-hydrazone compound’s optical response and its predicted binding to the cancer protein Mcl-1.`,
+    description: `Presented the research published as DOI ${publications[0].doi}.`,
+    details:
+      "The work studied an azo-hydrazone compound’s optical response and its predicted binding to the cancer protein Mcl-1.",
     links: [explainerLink, { label: "Research", href: pages.research.href }],
   },
   {

@@ -111,6 +111,7 @@ export function ExperienceTimeline({
               </Heading>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
                 {entry.description}
+                {entry.details ? ` ${entry.details}` : null}
               </p>
               <EntryLinks entry={entry} className="mt-6" />
             </article>
@@ -123,7 +124,10 @@ export function ExperienceTimeline({
               <p className="mt-1 text-muted">
                 <Organization entry={entry} />
               </p>
-              <p className="mt-3 max-w-2xl leading-relaxed text-muted">{entry.description}</p>
+              <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+                {entry.description}
+                {entry.details ? ` ${entry.details}` : null}
+              </p>
               <EntryLinks entry={entry} className="mt-4" />
             </article>
           )}
