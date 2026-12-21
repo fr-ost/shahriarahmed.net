@@ -40,7 +40,7 @@ import {
   productsUrl,
   xExtensions,
 } from "./products";
-import { companyFacts, partnerStats, services } from "./unique-labs";
+import { companyFacts, companySite, partnerStats, services } from "./unique-labs";
 
 /* ── Site & SEO ─────────────────────────────────────────────────────────── */
 
@@ -882,28 +882,58 @@ export const archivedProjects: ArchivedProject[] = [
 /* ── Experience ─────────────────────────────────────────────────────────── */
 /*  Add a `period` such as "2024 to Present" when you want dates shown.      */
 
+/** Where the University of Rajshahi is. */
+const universityLocation = `${person.location.city}, ${person.location.country}`;
+const companyLocation = `${companyFacts.headquarters.city}, ${companyFacts.headquarters.country}`;
+const companyPeriod = `${companyFacts.founded} to Present`;
+const paperLink = { label: "Read the paper (DOI)", href: publications[0].url };
+const explainerLink = { label: "The Mcl-1 paper, explained", href: pages.researchPaper.href };
+
+/*  Newest first. Each entry has 2 to 4 short sentences and links to the     */
+/*  pages it relates to. Leave `location` or `organizationUrl` out when it   */
+/*  is not known; never guess.                                               */
 export const experience: ExperienceEntry[] = [
   {
     id: "unique-labs",
-    role: "Co-Founder",
+    role: person.jobTitle,
     organization: "Unique Labs",
+    organizationUrl: companySite,
+    location: companyLocation,
     categories: ["Entrepreneurship"],
-    period: "2019 to Present",
+    period: companyPeriod,
     current: true,
     featured: true,
-    description: `Co-founded Unique Labs (first called Unique Tech) in 2019 and run it as Co-Founder & COO: a Web3 growth and software company in Dhaka offering KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, with ${partnerStats.total} partners. Developed all ${extensionsInWords} of its own Chrome extensions.`,
-    link: { label: "About Unique Labs", href: "/unique-labs" },
+    description: `Co-founded Unique Labs in ${companyFacts.founded}, when it was called Unique Tech, and run it as ${person.jobTitle}. It is a Web3 growth and software company that offers KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development. It has worked with ${partnerStats.total} partners. I developed all ${extensionsInWords} of its own Chrome extensions.`,
+    links: [
+      { label: "About Unique Labs", href: pages.uniqueLabs.href },
+      { label: "Projects I developed", href: pages.projects.href },
+      { label: "Web3 experience", href: pages.web3.href },
+    ],
   },
   {
     id: "masters-research",
     role: "Master’s Student",
     organization: "Biochemistry & Molecular Biology · University of Rajshahi",
+    location: universityLocation,
     categories: ["Academic", "Research"],
     period: null,
     current: true,
     description:
-      "Master’s in Biochemistry & Molecular Biology, after completing the B.Sc. (Hons) there (2021 to 2026). Research in cancer biology; details will be shared after publication.",
-    link: { label: "View research", href: "/research" },
+      "Master’s in Biochemistry & Molecular Biology, after completing the B.Sc. (Hons) there (2021 to 2026). The research is in cancer biology and the molecular mechanisms of disease. It uses computational methods such as density functional theory (DFT) and molecular docking. Details will be shared after publication.",
+    links: [{ label: "Research", href: pages.research.href }, explainerLink],
+  },
+  {
+    id: "technology-projects",
+    role: "Developer",
+    organization: "Unique Labs & independent projects",
+    categories: ["Technology", "Projects"],
+    period: null,
+    description: `Developed a daily BCS Telegram bot and all ${extensionsInWords} of Unique Labs’ Chrome extensions: UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio. The extensions help people grow an X (Twitter) account and get everyday work done in the browser. Earlier built Signova, an AI-assisted crypto market analysis platform, now discontinued.`,
+    links: [
+      { label: "Projects", href: pages.projects.href },
+      { label: "The BCS Telegram bot", href: pages.bcsBot.href },
+      { label: "About Unique Labs", href: pages.uniqueLabs.href },
+    ],
   },
   {
     id: "cbcro",
@@ -912,7 +942,17 @@ export const experience: ExperienceEntry[] = [
     categories: ["Research"],
     period: "Jul 2025 to Sep 2026",
     description:
-      "Member of a research organisation working in computational biosciences and chemistry.",
+      "CBCRO is a research organisation working in computational biosciences and chemistry, and I was one of its research members. My own computational work uses density functional theory (DFT) and molecular docking, the methods behind my 2026 paper.",
+    links: [{ label: "Research", href: pages.research.href }, explainerLink],
+  },
+  {
+    id: "publication",
+    role: "Published Author",
+    organization: "Journal of Molecular Structure",
+    categories: ["Research"],
+    period: "17 Apr 2026",
+    description: `Co-author of “${publications[0].title}” (vol. ${publications[0].volume}, ${publications[0].articleNumber}). The paper combined lab experiments with DFT and molecular docking. It found a strong nonlinear optical response and predicted that the compound binds the cancer protein Mcl-1.`,
+    links: [explainerLink, paperLink],
   },
   {
     id: "icrast",
@@ -921,37 +961,18 @@ export const experience: ExperienceEntry[] = [
       "2nd International Conference on “Recent Advances in Science and Technology” (ICRAST)",
     categories: ["Conferences"],
     period: null,
-    description:
-      "Participated and presented the research published as DOI 10.1016/j.molstruc.2026.146299.",
-    link: { label: "View publication", href: "/research" },
-  },
-  {
-    id: "publication",
-    role: "Published Author",
-    organization: "Journal of Molecular Structure",
-    categories: ["Research"],
-    period: "17 Apr 2026",
-    description:
-      "Co-author of “Solvent-dependent nonlinear optical response and potential Mcl-1 antagonist activity of an azo–hydrazone derivative: Experimental and theoretical studies” (vol. 1368, 146299).",
-    link: { label: "Read the explainer", href: "/research/mcl-1-azo-hydrazone-paper" },
+    description: `Took part in the conference and presented the research published as DOI ${publications[0].doi}. The work studied an azo-hydrazone compound’s optical response and its predicted binding to the cancer protein Mcl-1.`,
+    links: [explainerLink, { label: "Research", href: pages.research.href }],
   },
   {
     id: "asm",
     role: "Joint IT Secretary (former)",
     organization: "ASM Student Chapter, University of Rajshahi",
+    location: universityLocation,
     categories: ["Academic"],
     period: null,
     description:
       "Served on the committee of the university’s ASM student chapter, as Joint IT Secretary.",
-  },
-  {
-    id: "technology-projects",
-    role: "Developer",
-    organization: "Unique Labs & independent projects",
-    categories: ["Technology", "Projects"],
-    period: null,
-    description: `Developed a daily BCS Telegram bot and all ${extensionsInWords} of Unique Labs’ Chrome extensions: UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio. Earlier built Signova, an AI-assisted crypto market analysis platform, now discontinued.`,
-    link: { label: "View projects", href: "/projects" },
   },
 ];
 
@@ -960,14 +981,20 @@ export const experience: ExperienceEntry[] = [
 export const web3Experience: ExperienceEntry[] = [
   {
     id: "unique-labs-web3",
-    role: "Co-Founder",
+    role: person.jobTitle,
     organization: "Unique Labs",
+    organizationUrl: companySite,
+    location: companyLocation,
     categories: ["Entrepreneurship"],
-    period: null,
+    period: companyPeriod,
     current: true,
     featured: true,
-    description: `KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, helping brands and Web3 projects build, launch and grow. ${partnerStats.total} partners as of ${partnerStats.updated.label}, including LBank, Gate, Bitget and Bybit.`,
-    link: { label: "About Unique Labs", href: "/unique-labs" },
+    description: `Unique Labs runs KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, helping brands and Web3 projects build, launch and grow. It has worked with ${partnerStats.total} partners as of ${partnerStats.updated.label}, including LBank, Gate, Bitget and Bybit. The company took part in their campaigns as an ambassador, a KOC or KOL partner, or a campaign partner.`,
+    links: [
+      { label: "About Unique Labs", href: pages.uniqueLabs.href },
+      { label: "All partners on uniquelabs.org", href: companyFacts.pages.partnerships },
+      { label: "Services on uniquelabs.org", href: companyFacts.pages.services },
+    ],
   },
   {
     id: "signova-web3",
@@ -976,8 +1003,8 @@ export const web3Experience: ExperienceEntry[] = [
     categories: ["Technology"],
     period: null,
     description:
-      "AI-assisted crypto market analysis and signal-generation platform, now discontinued.",
-    link: { label: "View archived projects", href: "/projects#archived" },
+      "Built Signova, an AI-assisted crypto market analysis platform that turned market data into trading signals. It is now discontinued and listed with the archived projects.",
+    links: [{ label: "View archived projects", href: `${pages.projects.href}#archived` }],
   },
 ];
 
@@ -989,7 +1016,7 @@ export const education: EducationEntry[] = [
     degree: "Master’s",
     field: "Biochemistry & Molecular Biology",
     institution: "University of Rajshahi",
-    location: "Rajshahi, Bangladesh",
+    location: universityLocation,
     period: null,
     status: "Current",
   },
@@ -998,7 +1025,7 @@ export const education: EducationEntry[] = [
     degree: "B.Sc. (Hons)",
     field: "Biochemistry & Molecular Biology",
     institution: "University of Rajshahi",
-    location: "Rajshahi, Bangladesh",
+    location: universityLocation,
     period: "2021 to 2026",
     status: "Completed",
   },

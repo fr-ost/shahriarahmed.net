@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KeepExploring } from "@/components/sections/explore";
 import { LastUpdated } from "@/components/ui/last-updated";
+import { RelatedLinks } from "@/components/ui/related-links";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq";
@@ -273,6 +274,14 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                   </ul>
                 </nav>
               ) : null}
+              <RelatedLinks
+                label={`More about ${item.name}’s developer`}
+                links={[
+                  { label: `About ${uniqueLabs.name}`, href: pages.uniqueLabs.href },
+                  { label: `${person.name}’s experience`, href: pages.experience.href },
+                  { label: "All projects", href: pages.projects.href },
+                ]}
+              />
             </div>
           </aside>
         </div>

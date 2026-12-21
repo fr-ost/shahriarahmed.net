@@ -209,7 +209,7 @@ export default function CvPage() {
               <Entry
                 key={entry.id}
                 title={entry.role}
-                where={entry.organization}
+                where={[entry.organization, entry.location].filter(Boolean).join(", ")}
                 period={entry.period}
               >
                 {entry.description}

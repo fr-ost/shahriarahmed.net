@@ -254,6 +254,10 @@ export interface ExperienceEntry {
   id: string;
   role: string;
   organization: string;
+  /** The organisation's own website. Leave out when it has none we can link. */
+  organizationUrl?: string;
+  /** Where the role is based, e.g. "Dhaka, Bangladesh". Leave out when unknown. */
+  location?: string;
   categories: ExperienceCategory[];
   /** e.g. "2024 to Present". `null` hides the period. */
   period: string | null;
@@ -262,7 +266,8 @@ export interface ExperienceEntry {
   description: string;
   /** Renders as the prominent, highlighted entry. */
   featured?: boolean;
-  link?: Link;
+  /** Related pages on this site (or elsewhere), most relevant first. */
+  links?: Link[];
 }
 
 /** A block of text on the privacy and DMCA pages. */

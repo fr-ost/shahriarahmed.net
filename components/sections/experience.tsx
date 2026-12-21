@@ -28,26 +28,43 @@ function Meta({ entry }: { entry: ExperienceEntry }) {
         </span>
       ) : null}
       {entry.period ? <p className="eyebrow text-faint">{entry.period}</p> : null}
+      {entry.location ? <p className="eyebrow text-faint">{entry.location}</p> : null}
     </div>
   );
 }
 
-function EntryLink({ entry, className }: { entry: ExperienceEntry; className: string }) {
-  if (!entry.link) return null;
+/** The organisation's name, linked to its website when there is one. */
+function Organization({ entry }: { entry: ExperienceEntry }) {
+  if (!entry.organizationUrl) return <>{entry.organization}</>;
   return (
     <SmartLink
-      href={entry.link.href}
-      className={cn(
-        "tap group/xp inline-flex items-center gap-2 text-sm font-medium text-fg hover:text-accent",
-        className,
-      )}
+      href={entry.organizationUrl}
+      className="underline decoration-line-strong decoration-1 underline-offset-4 hover:decoration-accent"
     >
-      {entry.link.label}
-      <ArrowRight
-        aria-hidden
-        className="size-4 transition-transform group-hover/xp:translate-x-0.5"
-      />
+      {entry.organization}
     </SmartLink>
+  );
+}
+
+function EntryLinks({ entry, className }: { entry: ExperienceEntry; className: string }) {
+  if (!entry.links?.length) return null;
+  return (
+    <ul className={cn("flex flex-wrap gap-x-6 gap-y-2", className)}>
+      {entry.links.map((link) => (
+        <li key={link.href}>
+          <SmartLink
+            href={link.href}
+            className="tap group/xp inline-flex items-center gap-2 text-sm font-medium text-fg hover:text-accent"
+          >
+            {link.label}
+            <ArrowRight
+              aria-hidden
+              className="size-4 transition-transform group-hover/xp:translate-x-0.5"
+            />
+          </SmartLink>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -90,12 +107,12 @@ export function ExperienceTimeline({
             <article className="spotlight rounded-3xl border border-line bg-elevated p-6 shadow-card sm:p-8">
               <Meta entry={entry} />
               <Heading className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.035em] text-fg sm:text-[2.5rem]">
-                {entry.role} <span className="text-accent">·</span> {entry.organization}
+                {entry.role} <span className="text-accent">·</span> <Organization entry={entry} />
               </Heading>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
                 {entry.description}
               </p>
-              <EntryLink entry={entry} className="mt-6" />
+              <EntryLinks entry={entry} className="mt-6" />
             </article>
           ) : (
             <article className="pt-0.5">
@@ -103,9 +120,11 @@ export function ExperienceTimeline({
               <Heading className="mt-3 text-xl font-semibold tracking-tight text-fg sm:text-2xl">
                 {entry.role}
               </Heading>
-              <p className="mt-1 text-muted">{entry.organization}</p>
+              <p className="mt-1 text-muted">
+                <Organization entry={entry} />
+              </p>
               <p className="mt-3 max-w-2xl leading-relaxed text-muted">{entry.description}</p>
-              <EntryLink entry={entry} className="mt-4" />
+              <EntryLinks entry={entry} className="mt-4" />
             </article>
           )}
         </Reveal>
