@@ -48,7 +48,7 @@ function pageFor(item: ProjectItem): PageMeta {
     eyebrow: "Chrome extension",
     title: item.name,
     description: item.tagline ?? item.description,
-    seoTitle: `${item.name} — Chrome Extension by ${person.name}`,
+    seoTitle: `${item.name} | Chrome Extension by ${person.name}`,
     seoDescription: item.seoDescription,
   };
 }

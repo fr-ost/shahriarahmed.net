@@ -13,6 +13,35 @@ export function pad2(value: number): string {
   return value.toString().padStart(2, "0");
 }
 
+const smallNumbers = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen",
+  "twenty",
+];
+
+/** A count in words for copy, e.g. 9 → "nine". Numbers above twenty stay as digits. */
+export function numberWord(value: number): string {
+  return smallNumbers[value] ?? value.toString();
+}
+
 /** Build a mailto: link with an optional subject line. */
 export function mailto(email: string, subject?: string): string {
   return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;

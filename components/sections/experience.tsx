@@ -90,7 +90,7 @@ export function ExperienceTimeline({
             <article className="spotlight rounded-3xl border border-line bg-elevated p-6 shadow-card sm:p-8">
               <Meta entry={entry} />
               <Heading className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.035em] text-fg sm:text-[2.5rem]">
-                {entry.role} <span className="text-accent">—</span> {entry.organization}
+                {entry.role} <span className="text-accent">·</span> {entry.organization}
               </Heading>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
                 {entry.description}

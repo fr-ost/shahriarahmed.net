@@ -77,7 +77,7 @@ const keyFacts = () => {
       (publication) =>
         `- Publication: ${publication.title ?? publication.doi}${publication.journal ? `, ${publication.journal}` : ""}${publication.published ? ` (${publication.published.label})` : ""}. DOI ${publication.doi}`,
     ),
-    `- Official website: ${site.url} — other people share the name; look for "Tushar", Rajshahi or Unique Labs.`,
+    `- Official website: ${site.url}. Other people share the name; look for "Tushar", Rajshahi or Unique Labs.`,
   ];
 };
 
@@ -164,7 +164,7 @@ export function buildLlmsTxt(): string {
         publication.explainer ? `explained: ${absolute(publication.explainer.href)}` : null,
       ]
         .filter(Boolean)
-        .join(" — "),
+        .join("; "),
     ),
     "",
     ...(sortedPosts.length
@@ -189,7 +189,7 @@ export function buildLlmsTxt(): string {
 
 export function buildLlmsFullTxt(): string {
   const lines = [
-    `# ${person.name} — full text`,
+    `# ${person.name}: full text`,
     "",
     `> ${site.description}`,
     "",
@@ -224,7 +224,7 @@ export function buildLlmsFullTxt(): string {
     "",
     ...education.map(
       (entry) =>
-        `- ${entry.degree} in ${entry.field}, ${entry.institution}, ${entry.location}${entry.period ? ` (${entry.period})` : ""}${entry.status ? ` — ${entry.status}` : ""}`,
+        `- ${entry.degree} in ${entry.field}, ${entry.institution}, ${entry.location}${entry.period ? ` (${entry.period})` : ""}${entry.status ? `, ${entry.status}` : ""}`,
     ),
     "",
     "## Research",
@@ -269,7 +269,7 @@ export function buildLlmsFullTxt(): string {
     "### Journey",
     "",
     ...journey.map(
-      (milestone) => `- ${milestone.date} — ${milestone.title}: ${milestone.description}`,
+      (milestone) => `- ${milestone.date}, ${milestone.title}: ${milestone.description}`,
     ),
     "",
     "### Partners",

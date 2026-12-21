@@ -41,7 +41,7 @@ interface PageMetadataOptions {
 
 /** Title, description, canonical URL and social cards for a standalone page. */
 export function pageMetadata(page: PageMeta, options: PageMetadataOptions = {}): Metadata {
-  const fullTitle = page.seoTitle ?? `${pageTitle(page)} — ${person.name}`;
+  const fullTitle = page.seoTitle ?? `${pageTitle(page)} | ${person.name}`;
   const description = page.seoDescription ?? page.description;
   const common = {
     url: page.href,

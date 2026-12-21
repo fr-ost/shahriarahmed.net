@@ -98,7 +98,7 @@ export function PartnersOverview() {
           <strong className="font-semibold text-fg">
             {partnerStats.total} partners, {partnerStats.tier1} of them Tier 1
           </strong>{" "}
-          — exchanges, launchpads, wallets and ecosystems — as of{" "}
+          across exchanges, launchpads, wallets and ecosystems, as of{" "}
           <time dateTime={partnerStats.updated.dateTime}>{partnerStats.updated.label}</time>. These
           are the Tier 1 partners: the most active relationships, plus IDO launchpads.
         </p>

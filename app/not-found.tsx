@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
+
+/** The layout's title template adds " | Shahriar Ahmed". Next.js adds noindex to 404 pages. */
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

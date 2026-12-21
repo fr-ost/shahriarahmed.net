@@ -255,7 +255,7 @@ export interface ExperienceEntry {
   role: string;
   organization: string;
   categories: ExperienceCategory[];
-  /** e.g. "2024 — Present". `null` hides the period. */
+  /** e.g. "2024 to Present". `null` hides the period. */
   period: string | null;
   /** Shows a "Current" marker. */
   current?: boolean;

@@ -4,7 +4,7 @@ import { THEME_COLORS } from "@/lib/theme";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${person.name} — ${person.title}`,
+    name: `${person.name} | ${person.title}`,
     short_name: person.name,
     description: site.description,
     start_url: "/",

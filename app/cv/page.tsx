@@ -76,9 +76,7 @@ function Entry({
     <div className="break-inside-avoid">
       <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 print:flex-row print:items-baseline print:justify-between">
         <h3 className="font-semibold tracking-tight text-fg">{title}</h3>
-        {period ? (
-          <p className="shrink-0 text-sm tabular-nums text-faint">{period.replace(" — ", "–")}</p>
-        ) : null}
+        {period ? <p className="shrink-0 text-sm tabular-nums text-faint">{period}</p> : null}
       </div>
       {where ? <p className="text-[0.9375rem] text-muted">{where}</p> : null}
       {children ? (

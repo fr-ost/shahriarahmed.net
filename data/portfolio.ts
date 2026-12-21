@@ -34,12 +34,13 @@ import type {
 } from "@/lib/types";
 import {
   extensions,
+  extensionsInWords,
   listNames,
   productivityExtensions,
   productsUrl,
   xExtensions,
 } from "./products";
-import { companyFacts, services } from "./unique-labs";
+import { companyFacts, partnerStats, services } from "./unique-labs";
 
 /* ── Site & SEO ─────────────────────────────────────────────────────────── */
 
@@ -272,7 +273,7 @@ export const sections = {
     eyebrow: "Work",
     title: "Research, ventures",
     titleAccent: "& products",
-    description: "What I am working on — each links to more.",
+    description: "What I am working on. Each one links to more.",
   },
   publications: {
     id: "publications",
@@ -323,7 +324,7 @@ export const pages = {
     eyebrow: "Contact",
     title: "Contact",
     titleAccent: "Shahriar Ahmed",
-    seoTitle: "Contact Shahriar Ahmed — Email & Profiles",
+    seoTitle: "Contact Shahriar Ahmed | Email & Profiles",
     seoDescription:
       "Contact Shahriar Ahmed (Shahriar Ahmed Tushar) in Rajshahi, Bangladesh, by email or through Google Scholar, ORCID, LinkedIn, GitHub, X and Telegram.",
     description:
@@ -336,11 +337,9 @@ export const pages = {
     eyebrow: "Company",
     title: "Unique",
     titleAccent: "Labs",
-    seoTitle: "Unique Labs by Shahriar Ahmed — Web3 Growth & Software",
-    seoDescription:
-      "Unique Labs, the Dhaka Web3 growth and software company co-founded by Shahriar Ahmed, who developed its 9 Chrome extensions. KOC & KOL marketing, 243 partners.",
-    description:
-      "Unique Labs, co-founded by Shahriar Ahmed, runs KOC and KOL campaigns, consultancy, digital marketing and blockchain development, and makes nine Chrome extensions — all developed by Shahriar.",
+    seoTitle: "Unique Labs by Shahriar Ahmed | Web3 Growth & Software",
+    seoDescription: `Unique Labs, the Dhaka Web3 growth and software company co-founded by Shahriar Ahmed, who developed its ${extensions.length} Chrome extensions. KOC & KOL marketing, ${partnerStats.total} partners.`,
+    description: `Unique Labs, co-founded by Shahriar Ahmed, runs KOC and KOL campaigns, consultancy, digital marketing and blockchain development, and makes ${extensionsInWords} Chrome extensions, all developed by Shahriar.`,
     icon: "building",
   },
   research: {
@@ -349,7 +348,7 @@ export const pages = {
     label: "Research",
     eyebrow: "Research",
     title: "Research",
-    seoTitle: "Research & Publications — Shahriar Ahmed",
+    seoTitle: "Research & Publications | Shahriar Ahmed",
     seoDescription:
       "Research by Shahriar Ahmed Tushar in Biochemistry & Molecular Biology at the University of Rajshahi: cancer biology and a Journal of Molecular Structure paper.",
     description: "Exploring molecular mechanisms through experimental biology.",
@@ -363,11 +362,9 @@ export const pages = {
     eyebrow: "Projects",
     title: "Selected",
     titleAccent: "Projects",
-    seoTitle: "Projects by Shahriar Ahmed — Chrome Extensions & Bots",
-    seoDescription:
-      "Shahriar Ahmed developed all nine Unique Labs Chrome extensions — UnfollowX Pro, GrowX, Unique PDF, FrameShot and more — and a daily BCS Telegram bot.",
-    description:
-      "All nine Unique Labs Chrome extensions, developed by Shahriar Ahmed — plus a Telegram bot and archived work.",
+    seoTitle: "Projects by Shahriar Ahmed | Chrome Extensions & Bots",
+    seoDescription: `Shahriar Ahmed developed all ${extensionsInWords} Unique Labs Chrome extensions, such as UnfollowX Pro, GrowX, Unique PDF and FrameShot, and a daily BCS Telegram bot.`,
+    description: `All ${extensionsInWords} Unique Labs Chrome extensions, developed by Shahriar Ahmed, plus a Telegram bot and archived work.`,
     summary: "Nine Chrome extensions I developed at Unique Labs, a Telegram bot, and archives.",
     icon: "code",
   },
@@ -377,8 +374,8 @@ export const pages = {
     label: "Experience",
     eyebrow: "Experience",
     title: "Experience",
-    description: "Entrepreneurship, research, and technology — one timeline.",
-    seoTitle: "Experience — Shahriar Ahmed, Unique Labs & BMB Research",
+    description: "Entrepreneurship, research and technology in one timeline.",
+    seoTitle: "Experience | Shahriar Ahmed, Unique Labs & BMB Research",
     seoDescription:
       "Experience of Shahriar Ahmed: Co-Founder & COO of Unique Labs since 2019; Master’s student in Biochemistry & Molecular Biology at the University of Rajshahi.",
     summary: "Unique Labs, graduate research, conferences, and publications.",
@@ -392,8 +389,7 @@ export const pages = {
     title: "Web3",
     titleAccent: "Experience",
     description: "Web3 work through Unique Labs: KOC and KOL campaigns, launches, and development.",
-    seoDescription:
-      "Web3 experience of Shahriar Ahmed, Co-Founder & COO of Unique Labs: KOC and KOL marketing, token launches and community work with 243 Web3 partners.",
+    seoDescription: `Web3 experience of Shahriar Ahmed, Co-Founder & COO of Unique Labs: KOC and KOL marketing, token launches and community work with ${partnerStats.total} Web3 partners.`,
     summary: "Web3 work through Unique Labs.",
     icon: "blocks",
   },
@@ -404,7 +400,7 @@ export const pages = {
     eyebrow: "UnfollowX Pro",
     title: "UnfollowX Pro",
     titleAccent: "Privacy Policy",
-    seoTitle: "UnfollowX Pro Privacy Policy — Chrome Extension for X",
+    seoTitle: "UnfollowX Pro Privacy Policy | Chrome Extension for X",
     seoDescription:
       "Privacy policy of UnfollowX Pro (formerly X Mass Unfollow), the Chrome extension for X: what stays on your device, what is sent to X, ads, and each permission.",
     description:
@@ -418,10 +414,10 @@ export const pages = {
     title: "Our Mcl-1 paper,",
     titleAccent: "in plain language",
     description:
-      "What our 2026 Journal of Molecular Structure paper did and found: an azo–hydrazone compound with a strong optical response, and its predicted grip on the cancer protein Mcl-1.",
-    seoTitle: "Mcl-1 Azo–Hydrazone Paper Explained — Shahriar Ahmed",
+      "What our 2026 Journal of Molecular Structure paper did and found: an azo-hydrazone compound with a strong optical response, and its predicted grip on the cancer protein Mcl-1.",
+    seoTitle: "Mcl-1 Azo-Hydrazone Paper Explained | Shahriar Ahmed",
     seoDescription:
-      "A plain-language guide by co-author Shahriar Ahmed Tushar to a 2026 Journal of Molecular Structure paper: an azo–hydrazone compound, its optics and Mcl-1.",
+      "A plain-language guide by co-author Shahriar Ahmed Tushar to a 2026 Journal of Molecular Structure paper: an azo-hydrazone compound, its optics and Mcl-1.",
   },
   bcsBot: {
     href: "/projects/bcs-newspaper-brief",
@@ -432,7 +428,7 @@ export const pages = {
     titleAccent: "Daily for BCS",
     description:
       "A Telegram bot with daily current affairs for BCS exam preparation: notes in Bangla and three MCQs, every day at 8 AM.",
-    seoTitle: "BCS Current Affairs Telegram Bot — Shahriar Ahmed",
+    seoTitle: "BCS Current Affairs Telegram Bot | Shahriar Ahmed",
     seoDescription:
       "Newspaper Brief Daily for BCS (@BCSNWZ_bot), a Telegram bot by Shahriar Ahmed: daily BCS current affairs notes in Bangla and three MCQs, every day at 8 AM.",
   },
@@ -444,8 +440,8 @@ export const pages = {
     title: "Curriculum",
     titleAccent: "Vitae",
     description:
-      "Education, research, publications, experience and skills of Shahriar Ahmed Tushar — on one page, and as a PDF.",
-    seoTitle: "CV — Shahriar Ahmed Tushar, Biochemistry & Unique Labs",
+      "Education, research, publications, experience and skills of Shahriar Ahmed Tushar, on one page and as a PDF.",
+    seoTitle: "CV | Shahriar Ahmed Tushar, Biochemistry & Unique Labs",
     seoDescription:
       "CV of Shahriar Ahmed Tushar, Rajshahi, Bangladesh: B.Sc. (Hons) and Master’s in Biochemistry & Molecular Biology, publication, Unique Labs. PDF download.",
   },
@@ -455,8 +451,8 @@ export const pages = {
     eyebrow: "Now",
     title: "What I’m doing",
     titleAccent: "now",
-    description: "What I am working on at the moment — research, Unique Labs and side projects.",
-    seoTitle: "Now — What Shahriar Ahmed Is Working On",
+    description: "What I am working on at the moment: research, Unique Labs and side projects.",
+    seoTitle: "Now | What Shahriar Ahmed Is Working On",
     seoDescription:
       "What Shahriar Ahmed is doing now: a Master’s in Biochemistry & Molecular Biology at the University of Rajshahi, Unique Labs, and Chrome extensions.",
   },
@@ -469,7 +465,7 @@ export const pages = {
     titleAccent: "articles",
     description:
       "Writing on biochemistry and research methods, building Chrome extensions, and Web3 marketing.",
-    seoTitle: "Blog — Shahriar Ahmed on Research, Extensions & Web3",
+    seoTitle: "Blog | Shahriar Ahmed on Research, Extensions & Web3",
     seoDescription:
       "Articles by Shahriar Ahmed (Shahriar Ahmed Tushar): biochemistry and research methods, building Chrome extensions at Unique Labs, and KOC marketing in Web3.",
     summary: "Articles on research, Chrome extensions and Web3.",
@@ -582,13 +578,12 @@ export const about: {
   /** Questions people ask, answered on /about. */
   faq: FaqItem[];
 } = {
-  inBrief:
-    "Shahriar Ahmed (full name Shahriar Ahmed Tushar) is a Bangladeshi biochemistry researcher and Web3 founder based in Rajshahi. Shahriar completed a B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), is now doing a Master’s there in cancer biology, and co-authored a 2026 paper in the Journal of Molecular Structure. In 2019 Shahriar co-founded Unique Labs — Co-Founder & COO today — and developed all nine of its Chrome extensions, including UnfollowX Pro, GrowX and Unique PDF.",
+  inBrief: `Shahriar Ahmed (full name Shahriar Ahmed Tushar) is a Bangladeshi biochemistry researcher and Web3 founder based in Rajshahi. Shahriar completed a B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021 to 2026), is now doing a Master’s there in cancer biology, and co-authored a 2026 paper in the Journal of Molecular Structure. Shahriar co-founded Unique Labs in 2019 and is now its Co-Founder & COO. Shahriar also developed all ${extensionsInWords} of its Chrome extensions, including UnfollowX Pro, GrowX and Unique PDF.`,
   paragraphs: [
     "I am Shahriar Ahmed Tushar, a Biochemistry and Molecular Biology researcher interested in understanding molecular mechanisms underlying disease and exploring how modern computational technologies can accelerate scientific discovery.",
-    "I completed my B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), and I am now doing my Master’s there, with research rooted in cancer biology. In the lab I work with cell culture, SDS-PAGE, affinity chromatography, hemagglutination and MTT assays, qPCR and apoptosis analysis; on the computer, with density functional theory (DFT) and molecular docking — the methods behind our 2026 paper on an azo–hydrazone compound and the cancer protein Mcl-1.",
+    "I completed my B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021 to 2026), and I am now doing my Master’s there, with research rooted in cancer biology. In the lab I work with cell culture, SDS-PAGE, affinity chromatography, hemagglutination and MTT assays, qPCR and apoptosis analysis; on the computer, with density functional theory (DFT) and molecular docking. These are the methods behind our 2026 paper on an azo-hydrazone compound and the cancer protein Mcl-1.",
     "From July 2025 to September 2026 I was a research member of the Computational Biosciences and Chemistry Research Organization (CBCRO). Earlier, I served as Joint IT Secretary of the ASM Student Chapter at the University of Rajshahi.",
-    "Alongside research, I co-founded Unique Labs in 2019 — it began as Unique Tech — and I am its Co-Founder & COO. It is a Web3 growth and software company based in Dhaka: we run KOC (Key Opinion Consumer) and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, and we have worked with 243 partners, such as LBank, Gate, Bitget and Bybit. I also developed all nine of our own Chrome extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio, ScoreX, XAICG and UniqueFarm. And I run a Telegram bot that sends daily current affairs to BCS exam candidates.",
+    `Alongside research, I co-founded Unique Labs in 2019. It began as Unique Tech, and I am its Co-Founder & COO. It is a Web3 growth and software company based in Dhaka: we run KOC (Key Opinion Consumer) and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, and we have worked with ${partnerStats.total} partners, such as LBank, Gate, Bitget and Bybit. I also developed all ${extensionsInWords} of our own Chrome extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio, ScoreX, XAICG and UniqueFarm. And I run a Telegram bot that sends daily current affairs to BCS exam candidates.`,
     "I live and work in Rajshahi, Bangladesh, in English and Bangla.",
   ],
   focusAreas: [
@@ -603,7 +598,7 @@ export const about: {
     { label: "Role", value: "Co-Founder & COO, Unique Labs" },
     { label: "Developer of", value: "All 9 Unique Labs Chrome extensions" },
     { label: "Field", value: "Biochemistry & Molecular Biology" },
-    { label: "Education", value: "B.Sc. (Hons) 2021–2026 • Master’s, ongoing" },
+    { label: "Education", value: "B.Sc. (Hons) 2021 to 2026 • Master’s, ongoing" },
     { label: "Research Focus", value: "Cancer Biology • Molecular Research" },
     { label: "Technology Focus", value: "AI • Software • Automation" },
     { label: "Institution", value: "University of Rajshahi" },
@@ -614,21 +609,20 @@ export const about: {
     {
       question: "Who is Shahriar Ahmed?",
       answer:
-        "Shahriar Ahmed — full name Shahriar Ahmed Tushar — is a biochemistry researcher at the University of Rajshahi and the Co-Founder & COO of Unique Labs, based in Rajshahi, Bangladesh. This website, shahriarahmed.net, is the official one; other people share the name, so look for “Tushar”, Rajshahi or Unique Labs to be sure it is the same person.",
+        "Shahriar Ahmed, full name Shahriar Ahmed Tushar, is a biochemistry researcher at the University of Rajshahi and the Co-Founder & COO of Unique Labs, based in Rajshahi, Bangladesh. This website, shahriarahmed.net, is the official one; other people share the name, so look for “Tushar”, Rajshahi or Unique Labs to be sure it is the same person.",
     },
     {
       question: "What is Unique Labs?",
-      answer:
-        "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first under the name Unique Tech. It offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development, has worked with 243 partners, and makes nine Chrome extensions, such as UnfollowX Pro, GrowX and Unique PDF, all of which I developed. Its website is www.uniquelabs.org.",
+      answer: `Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first under the name Unique Tech. It offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development, has worked with ${partnerStats.total} partners, and makes ${extensionsInWords} Chrome extensions, such as UnfollowX Pro, GrowX and Unique PDF, all of which I developed. Its website is www.uniquelabs.org.`,
     },
     {
       question: "Which products has Shahriar Ahmed developed?",
-      answer: `All nine of Unique Labs’ Chrome extensions: ${listNames(xExtensions)} for X (Twitter), and ${listNames(productivityExtensions)} for everyday work in the browser. Unique Labs publishes them, and each has a page on this site. I also run a Telegram bot that sends daily current affairs to BCS exam candidates.`,
+      answer: `All ${extensionsInWords} of Unique Labs’ Chrome extensions: ${listNames(xExtensions)} for X (Twitter), and ${listNames(productivityExtensions)} for everyday work in the browser. Unique Labs publishes them, and each has a page on this site. I also run a Telegram bot that sends daily current affairs to BCS exam candidates.`,
     },
     {
       question: "What does Shahriar Ahmed research?",
       answer:
-        "Cancer biology and the molecular mechanisms of disease, for my Master’s in Biochemistry & Molecular Biology at the University of Rajshahi, together with computational methods such as DFT and molecular docking. My first paper, published in 2026 in the Journal of Molecular Structure, studied an azo–hydrazone compound’s optical properties and its predicted binding to the cancer protein Mcl-1.",
+        "Cancer biology and the molecular mechanisms of disease, for my Master’s in Biochemistry & Molecular Biology at the University of Rajshahi, together with computational methods such as DFT and molecular docking. My first paper, published in 2026 in the Journal of Molecular Structure, studied an azo-hydrazone compound’s optical properties and its predicted binding to the cancer protein Mcl-1.",
     },
     {
       question: "Where is Shahriar Ahmed based?",
@@ -654,8 +648,7 @@ export const uniqueLabs: UniqueLabsInfo = {
   /** The founder's profile on the company website. */
   founderProfile: "https://www.uniquelabs.org/team/shahriar-ahmed",
   founderName: person.name,
-  description:
-    "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first as Unique Tech. We run KOC and KOL campaigns, consultancy, digital marketing and blockchain development for brands and Web3 projects, and we make nine Chrome extensions of our own, all of which I developed.",
+  description: `Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first as Unique Tech. We run KOC and KOL campaigns, consultancy, digital marketing and blockchain development for brands and Web3 projects, and we make ${extensionsInWords} Chrome extensions of our own, all of which I developed.`,
   // As on the company website (www.uniquelabs.org/about).
   mission:
     "To help brands and Web3 projects build, launch and grow, and to make useful technology accessible to everyone.",
@@ -700,9 +693,9 @@ export const researchIntro: ProseCopy = {
   eyebrow: "Focus",
   title: "What I research",
   paragraphs: [
-    "My research sits in biochemistry and molecular biology, with a focus on cancer biology and the molecular mechanisms of disease. Alongside the bench, I use computational biosciences — density functional theory (DFT) and molecular docking — to understand how molecules behave and to predict how they might interact with proteins.",
-    "I completed my B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), and I am now doing my Master’s there. My Master’s research is in cancer biology; its details stay confidential until the work is published.",
-    "From July 2025 to September 2026 I was a research member of the Computational Biosciences and Chemistry Research Organization (CBCRO). My first paper, published in the Journal of Molecular Structure in 2026, combined experiments with DFT and docking to study an azo–hydrazone compound and its predicted binding to the cancer protein Mcl-1. [Read the plain-language explainer](/research/mcl-1-azo-hydrazone-paper).",
+    "My research sits in biochemistry and molecular biology, with a focus on cancer biology and the molecular mechanisms of disease. Alongside the bench, I use computational biosciences, such as density functional theory (DFT) and molecular docking, to understand how molecules behave and to predict how they might interact with proteins.",
+    "I completed my B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021 to 2026), and I am now doing my Master’s there. My Master’s research is in cancer biology; its details stay confidential until the work is published.",
+    "From July 2025 to September 2026 I was a research member of the Computational Biosciences and Chemistry Research Organization (CBCRO). My first paper, published in the Journal of Molecular Structure in 2026, combined experiments with DFT and docking to study an azo-hydrazone compound and its predicted binding to the cancer protein Mcl-1. [Read the plain-language explainer](/research/mcl-1-azo-hydrazone-paper).",
   ],
   termsTitle: "Methods I work with",
   terms: [
@@ -819,7 +812,7 @@ export const projects: Project[] = [
     id: "productivity-extensions",
     name: "Productivity Extensions",
     description:
-      "Free Chrome extensions I developed at Unique Labs for everyday work in the browser — PDFs, screen capture, two-factor codes and web data — that keep your files on your device.",
+      "Free Chrome extensions I developed at Unique Labs for everyday work in the browser: PDFs, screen capture, two-factor codes and web data. They keep your files on your device.",
     categories: ["AI", "Web", "Tools"],
     technologies: ["Chrome extensions", "In-browser processing"],
     status: null,
@@ -887,7 +880,7 @@ export const archivedProjects: ArchivedProject[] = [
 ];
 
 /* ── Experience ─────────────────────────────────────────────────────────── */
-/*  Add a `period` such as "2024 — Present" when you want dates shown.       */
+/*  Add a `period` such as "2024 to Present" when you want dates shown.      */
 
 export const experience: ExperienceEntry[] = [
   {
@@ -895,11 +888,10 @@ export const experience: ExperienceEntry[] = [
     role: "Co-Founder",
     organization: "Unique Labs",
     categories: ["Entrepreneurship"],
-    period: "2019 — Present",
+    period: "2019 to Present",
     current: true,
     featured: true,
-    description:
-      "Co-founded Unique Labs (first called Unique Tech) in 2019 and run it as Co-Founder & COO: a Web3 growth and software company in Dhaka offering KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, with 243 partners. Developed all nine of its own Chrome extensions.",
+    description: `Co-founded Unique Labs (first called Unique Tech) in 2019 and run it as Co-Founder & COO: a Web3 growth and software company in Dhaka offering KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, with ${partnerStats.total} partners. Developed all ${extensionsInWords} of its own Chrome extensions.`,
     link: { label: "About Unique Labs", href: "/unique-labs" },
   },
   {
@@ -910,7 +902,7 @@ export const experience: ExperienceEntry[] = [
     period: null,
     current: true,
     description:
-      "Master’s in Biochemistry & Molecular Biology, after completing the B.Sc. (Hons) there (2021–2026). Research in cancer biology; details will be shared after publication.",
+      "Master’s in Biochemistry & Molecular Biology, after completing the B.Sc. (Hons) there (2021 to 2026). Research in cancer biology; details will be shared after publication.",
     link: { label: "View research", href: "/research" },
   },
   {
@@ -918,7 +910,7 @@ export const experience: ExperienceEntry[] = [
     role: "Research Member",
     organization: "Computational Biosciences and Chemistry Research Organization (CBCRO)",
     categories: ["Research"],
-    period: "Jul 2025 — Sep 2026",
+    period: "Jul 2025 to Sep 2026",
     description:
       "Member of a research organisation working in computational biosciences and chemistry.",
   },
@@ -958,8 +950,7 @@ export const experience: ExperienceEntry[] = [
     organization: "Unique Labs & independent projects",
     categories: ["Technology", "Projects"],
     period: null,
-    description:
-      "Developed all nine of Unique Labs’ Chrome extensions — UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio — and a daily BCS Telegram bot. Earlier built Signova, an AI-assisted crypto market analysis platform, now discontinued.",
+    description: `Developed a daily BCS Telegram bot and all ${extensionsInWords} of Unique Labs’ Chrome extensions: UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio. Earlier built Signova, an AI-assisted crypto market analysis platform, now discontinued.`,
     link: { label: "View projects", href: "/projects" },
   },
 ];
@@ -975,8 +966,7 @@ export const web3Experience: ExperienceEntry[] = [
     period: null,
     current: true,
     featured: true,
-    description:
-      "KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development — helping brands and Web3 projects build, launch and grow. 243 partners as of November 2026, including LBank, Gate, Bitget and Bybit.",
+    description: `KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, helping brands and Web3 projects build, launch and grow. ${partnerStats.total} partners as of ${partnerStats.updated.label}, including LBank, Gate, Bitget and Bybit.`,
     link: { label: "About Unique Labs", href: "/unique-labs" },
   },
   {
@@ -1009,7 +999,7 @@ export const education: EducationEntry[] = [
     field: "Biochemistry & Molecular Biology",
     institution: "University of Rajshahi",
     location: "Rajshahi, Bangladesh",
-    period: "2021 — 2026",
+    period: "2021 to 2026",
     status: "Completed",
   },
 ];

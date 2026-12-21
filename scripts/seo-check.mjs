@@ -172,7 +172,9 @@ async function checkPage(sitemapUrl) {
     }
   }
 
-  const lines = [`${path} [${res.status}]${res.status !== 200 ? ` → ${res.finalUrl} [${res.finalStatus}]` : ""}`];
+  const lines = [
+    `${path} [${res.status}]${res.status !== 200 ? ` → ${res.finalUrl} [${res.finalStatus}]` : ""}`,
+  ];
   lines.push(`  title (${title.length}): ${title || "(missing)"}`);
   lines.push(`  description: ${description ? description.length : "(missing)"} characters`);
   lines.push(`  canonical: ${canonical ?? "(missing)"}   robots: ${robots ?? "(none)"}`);
@@ -185,9 +187,11 @@ async function checkPage(sitemapUrl) {
   if (res.status !== 200) fail(path, `answers ${res.status}, not 200`);
   if (!title) fail(path, "missing title");
   else titles.set(title, [...(titles.get(title) ?? []), path]);
-  const expected = path === "/" ? [CANONICAL_ORIGIN, `${CANONICAL_ORIGIN}/`] : [`${CANONICAL_ORIGIN}${path}`];
+  const expected =
+    path === "/" ? [CANONICAL_ORIGIN, `${CANONICAL_ORIGIN}/`] : [`${CANONICAL_ORIGIN}${path}`];
   if (!canonical) fail(path, "missing canonical");
-  else if (!expected.includes(canonical)) fail(path, `canonical ${canonical} is not ${expected[0]}`);
+  else if (!expected.includes(canonical))
+    fail(path, `canonical ${canonical} is not ${expected[0]}`);
   if (h1 > 1) fail(path, `${h1} H1 elements`);
   if (ldErrors) fail(path, "JSON-LD does not parse");
   if (/noindex/i.test(robots ?? "")) fail(path, "noindex page in the sitemap");
@@ -203,6 +207,8 @@ async function checkPage(sitemapUrl) {
       fail(path, `dash in ${field}`);
       lines.push(`  DASH in ${field}: ${dashSnippets(value).join("  ")}`);
     }
+    // A plain string that should have been a template literal leaks "${...}".
+    if (value.includes("${")) fail(path, `unfilled \${...} placeholder in ${field}`);
   }
   console.log(lines.join("\n"));
 }
@@ -218,6 +224,7 @@ async function checkText(path, { dashes = false } = {}) {
       fail(path, "em or en dash in the text");
       console.log(`  DASH: ${dashSnippets(text).join("  ")}`);
     }
+    if (text.includes("${")) fail(path, "unfilled ${...} placeholder in the text");
   }
 }
 
@@ -232,7 +239,10 @@ async function main() {
   const pages = urls.filter((url) => !/\.(png|jpe?g|webp|gif|svg)$/i.test(url));
   const lastmods = [...sitemap.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
   console.log(`sitemap: ${pages.length} pages, ${lastmods.length} lastmod values`);
-  const counts = lastmods.reduce((map, value) => map.set(value, (map.get(value) ?? 0) + 1), new Map());
+  const counts = lastmods.reduce(
+    (map, value) => map.set(value, (map.get(value) ?? 0) + 1),
+    new Map(),
+  );
   const [mostCommon, times] = [...counts].sort((a, b) => b[1] - a[1])[0] ?? [];
   if (mostCommon) console.log(`  most common lastmod: ${mostCommon} (${times} pages)\n`);
 

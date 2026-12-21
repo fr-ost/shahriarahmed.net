@@ -40,7 +40,7 @@ export const unfollowX: BrowserExtension = {
   name: "UnfollowX Pro",
   formerName: "X Mass Unfollow",
   description:
-    "See who doesn't follow you back on X, who unfollowed you and which accounts have gone quiet — then unfollow the ones you choose, at a safe pace. Free, with no limits and no sign-up.",
+    "See who doesn't follow you back on X, who unfollowed you and which accounts have gone quiet. Then unfollow the ones you choose, at a safe pace. Free, with no limits and no sign-up.",
   website: "https://www.unfollowx.com/",
   storeUrl:
     "https://chromewebstore.google.com/detail/x-twitter-mass-unfollow-t/igpjmagghnibmjkkdcgpjgpkfkpiglnl",
@@ -62,7 +62,7 @@ export const unfollowXPrivacy: LegalSection[] = [
     heading: "What the extension does",
     paragraphs: [
       "UnfollowX Pro (formerly X Mass Unfollow) helps you find accounts on X that don’t follow you back and unfollow them. It works inside your own browser, using the X session you are already signed into. It never asks for your password, never signs in for you, and never sends your X account data to the developer or any other third party.",
-      "To read your following list and unfollow accounts, it sends requests only to X itself (x.com, and abs.twimg.com for X’s own app files) — the same requests X’s website makes when you use it.",
+      "To read your following list and unfollow accounts, it sends requests only to X itself (x.com, and abs.twimg.com for X’s own app files). These are the same requests X’s website makes when you use it.",
     ],
   },
   {
@@ -71,11 +71,11 @@ export const unfollowXPrivacy: LegalSection[] = [
       "The extension keeps the following in its own storage on your device. Delete all of it at any time from Dashboard → Settings → Delete all extension data, or by removing the extension.",
     ],
     list: [
-      "Settings — speed, daily limit, Keep rules.",
-      "Whitelist — handles you never want unfollowed.",
-      "Last scan — accounts you follow and whether they follow you back.",
-      "Unfollow history — who the extension unfollowed, and when.",
-      "Daily counter — recent unfollow times, to enforce your daily limit.",
+      "Settings: speed, daily limit, Keep rules.",
+      "Whitelist: handles you never want unfollowed.",
+      "Last scan: accounts you follow and whether they follow you back.",
+      "Unfollow history: who the extension unfollowed, and when.",
+      "Daily counter: recent unfollow times, to enforce your daily limit.",
     ],
   },
   {
@@ -88,14 +88,14 @@ export const unfollowXPrivacy: LegalSection[] = [
     heading: "Advertising",
     paragraphs: [
       "This extension uses AdsOnBread to display contextual ads. The SDK stores a random pseudonymous token and a 24-hour expiration time in local extension storage and transmits the unexpired token, browser language, impressions, and clicks to AdsOnBread for frequency capping, billing accuracy, and fraud prevention. An expired storage record is replaced the next time the SDK runs and can also be removed by clearing extension storage or uninstalling. AdsOnBread also derives coarse country from the network request. This information is not used for behavioral advertising or cross-site profiling.",
-      "Ads appear only inside the extension’s own popup and dashboard — never injected into x.com or any other website. AdsOnBread never receives your X account, following list, whitelist or history. See the AdsOnBread privacy policy for its retention schedule.",
+      "Ads appear only inside the extension’s own popup and dashboard. They are never injected into x.com or any other website. AdsOnBread never receives your X account, following list, whitelist or history. See the AdsOnBread privacy policy for its retention schedule.",
     ],
     links: [{ label: "AdsOnBread privacy policy", href: "https://adsonbread.com/privacy" }],
   },
   {
     heading: "Permissions",
     paragraphs: ["Each permission the extension asks for, and why:"],
-    list: permissions.map((permission) => `${permission.name} — ${permission.reason}`),
+    list: permissions.map((permission) => `${permission.name}: ${permission.reason}`),
   },
   {
     heading: "Children",

@@ -53,7 +53,7 @@ export function UniqueLabs({ as = "h2" }: UniqueLabsProps) {
         </span>
         <div>
           <p className="font-medium text-panel-fg">
-            {labs.founderRole} — {labs.founderName}
+            {labs.founderName}, {labs.founderRole}
           </p>
           <p className="eyebrow mt-1 text-panel-muted">{labs.name}</p>
         </div>

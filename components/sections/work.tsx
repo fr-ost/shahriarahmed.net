@@ -372,7 +372,7 @@ export function Work() {
                         <ExternalArrow />
                         <span className="sr-only">
                           {" "}
-                          — {bot.name} on Telegram (opens in a new tab)
+                          : {bot.name} on Telegram (opens in a new tab)
                         </span>
                       </a>
                     </div>

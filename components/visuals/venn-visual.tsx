@@ -161,7 +161,7 @@ export function VennVisual({ name, className }: { name: string; className?: stri
         </span>
       </div>
       <figcaption className="sr-only">
-        Diagram of three overlapping fields — technology, AI and experimentation — with {name} at
+        Diagram of three overlapping fields (technology, AI and experimentation) with {name} at
         their intersection.
       </figcaption>
     </figure>

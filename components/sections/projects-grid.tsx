@@ -271,7 +271,7 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
                       >
                         {item.page.label}
                         <ExternalArrow />
-                        <span className="sr-only"> — {item.name} (opens in a new tab)</span>
+                        <span className="sr-only">: {item.name} (opens in a new tab)</span>
                       </a>
                     ) : (
                       <Link href={item.page.href} className={itemLinkClass}>
@@ -280,7 +280,7 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
                           aria-hidden
                           className="size-3.5 transition-transform group-hover/link:translate-x-0.5"
                         />
-                        <span className="sr-only"> — {item.name}</span>
+                        <span className="sr-only">: {item.name}</span>
                       </Link>
                     )
                   ) : null}
@@ -293,7 +293,7 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
                     >
                       {item.linkLabel}
                       <ExternalArrow />
-                      <span className="sr-only"> — {item.name} (opens in a new tab)</span>
+                      <span className="sr-only">: {item.name} (opens in a new tab)</span>
                     </a>
                   ) : null}
                 </div>

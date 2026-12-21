@@ -57,7 +57,8 @@ export default function Web3Page() {
               .slice(0, 12)
               .map((partner) => partner.name)
               .join(", ")}{" "}
-            and more — as an ambassador, a KOC or KOL partner, or a campaign partner.
+            and more. I worked with them as an ambassador, a KOC or KOL partner, or a campaign
+            partner.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink href={`${pages.uniqueLabs.href}#partners-title`} icon="arrow-right">

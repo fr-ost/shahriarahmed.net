@@ -24,7 +24,7 @@ export function SocialLinks({ links, className, size = "md" }: SocialLinksProps)
               aria-label={
                 link.id === "email"
                   ? `Email ${link.handle}`
-                  : `${link.label} — ${link.handle}${isExternalHref(link.href) ? " (opens in a new tab)" : ""}`
+                  : `${link.label}: ${link.handle}${isExternalHref(link.href) ? " (opens in a new tab)" : ""}`
               }
               title={link.label}
               className={cn(

@@ -212,7 +212,7 @@ These are intentionally left empty rather than invented:
 
 <br/>
 
-- **Titles and descriptions.** Every page has its own title, description, and canonical URL (`seoTitle` and `seoDescription` in `pages`; the homepage uses `site.title` and `site.description`). Keep titles under about 60 characters and descriptions under about 160.
+- **Titles and descriptions.** Every page has its own title, description, and canonical URL (`seoTitle` and `seoDescription` in `pages`; the homepage uses `site.title` and `site.description`). Keep titles to 60 characters or fewer, with " | " as the separator, and descriptions between 120 and 160 characters. Do not use em or en dashes in any copy: use a comma, colon or period, and "to" for ranges (2021 to 2026). Write counts with the helpers in the data (for example `extensionsInWords` and `partnerStats`), not by hand. Run `npm run seo:check http://localhost:3000` against a local build to check all of this.
 - **Structured data.** Every page describes itself and points to the same person, website, and company (`lib/json-ld.ts`), including the alternative name `person.fullName`, the profile links, the ORCID iD, the University of Rajshahi and Unique Labs, plus a breadcrumb.
 - **UnfollowX Pro.** Its privacy page describes the extension as a `SoftwareApplication` whose canonical page is its own website, www.unfollowx.com.
 - **FAQs.** /about, /unique-labs and each product page show their questions and answers as text and as FAQPage markup, from the same data (`FaqList` and `faqNode()`).

@@ -13,6 +13,7 @@
  */
 
 import type { FaqItem, Milestone, Partner, TeamMember, UniqueLabsService } from "@/lib/types";
+import { extensionsInWords } from "./products";
 
 /** The company website. Its Organization node is `${companySite}/#organization`. */
 export const companySite = "https://www.uniquelabs.org";
@@ -47,6 +48,15 @@ export const companyFacts = {
     press: companyPage("/press"),
     contact: companyPage("/contact"),
   },
+} as const;
+
+/** Partner counts (partnerships.ts). Copy on this site reads them from here. */
+export const partnerStats = {
+  total: 243,
+  tier1: 38,
+  /** When the company last brought the list up to date. */
+  updated: { dateTime: "2026-11-22", label: "November 2026" },
+  note: "Names belong to their owners. Unique Labs lists campaigns it took part in as ambassadors, KOC or KOL partners, or campaign partners.",
 } as const;
 
 /* ── Leadership (team.ts) ───────────────────────────────────────────────── */
@@ -139,8 +149,7 @@ export const services: UniqueLabsService[] = [
   },
   {
     title: "Chrome extension development",
-    description:
-      "The team behind nine of its own Chrome extensions, building yours from idea to Chrome Web Store.",
+    description: `The team behind ${extensionsInWords} of its own Chrome extensions, building yours from idea to Chrome Web Store.`,
     icon: "puzzle",
     href: companyPage("/services/chrome-extension-development"),
   },
@@ -196,20 +205,11 @@ export const journey: Milestone[] = [
   {
     date: "2026",
     title: "Unique Labs today",
-    description:
-      "The same friends, now a company: KOC and consultancy services, digital marketing and blockchain development for 243 partners, and nine Chrome extensions built in-house, from UnfollowX Pro and GrowX to XAICG and UniqueFarm.",
+    description: `The same friends, now a company: KOC and consultancy services, digital marketing and blockchain development for ${partnerStats.total} partners, and ${extensionsInWords} Chrome extensions built in-house, from UnfollowX Pro and GrowX to XAICG and UniqueFarm.`,
   },
 ];
 
 /* ── Partners (partnerships.ts) ─────────────────────────────────────────── */
-
-export const partnerStats = {
-  total: 243,
-  tier1: 38,
-  /** When the company last brought the list up to date. */
-  updated: { dateTime: "2026-11-22", label: "November 2026" },
-  note: "Names belong to their owners. Unique Labs lists campaigns it took part in as ambassadors, KOC or KOL partners, or campaign partners.",
-} as const;
 
 /** Tier 1: the most active relationships, plus IDO launchpads, in the company's order. */
 export const tier1Partners: Partner[] = [
@@ -256,8 +256,7 @@ export const tier1Partners: Partner[] = [
 /* ── Summary on /unique-labs ────────────────────────────────────────────── */
 
 /** Answer first: a summary that reads well on its own, e.g. when quoted. */
-export const uniqueLabsInBrief =
-  "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, founded in 2019. It offers KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development for brands and Web3 projects; it has worked with 243 partners (38 of them Tier 1, as of November 2026); and it makes nine Chrome extensions of its own, all developed by Shahriar Ahmed. Abrar Hamim is its Founder & CEO, and Shahriar Ahmed is its Co-Founder & COO.";
+export const uniqueLabsInBrief = `Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, founded in 2019. It offers KOC and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development for brands and Web3 projects; it has worked with ${partnerStats.total} partners (${partnerStats.tier1} of them Tier 1, as of ${partnerStats.updated.label}); and it makes ${extensionsInWords} Chrome extensions of its own, all developed by Shahriar Ahmed. Abrar Hamim is its Founder & CEO, and Shahriar Ahmed is its Co-Founder & COO.`;
 
 /* ── FAQ on /unique-labs ────────────────────────────────────────────────── */
 /*  Answers restate the facts above, so assistants and search engines can    */
@@ -266,8 +265,7 @@ export const uniqueLabsInBrief =
 export const uniqueLabsFaq: FaqItem[] = [
   {
     question: "What is Unique Labs?",
-    answer:
-      "Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh. It offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development, helping brands and Web3 projects build, launch and grow. It also makes nine Chrome extensions of its own, such as UnfollowX Pro, GrowX and Unique PDF, all developed by its co-founder Shahriar Ahmed.",
+    answer: `Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh. It offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development, helping brands and Web3 projects build, launch and grow. It also makes ${extensionsInWords} Chrome extensions of its own, such as UnfollowX Pro, GrowX and Unique PDF, all developed by its co-founder Shahriar Ahmed.`,
   },
   {
     question: "Who founded Unique Labs, and when?",
@@ -286,23 +284,19 @@ export const uniqueLabsFaq: FaqItem[] = [
   },
   {
     question: "Which Chrome extensions has Unique Labs built?",
-    answer:
-      "Nine, all built in-house: UnfollowX Pro, GrowX, ScoreX, XAICG and UniqueFarm for X (Twitter), and Unique PDF, FrameShot, Twofold and Rowlio for everyday work in the browser. Each one has a page on this site.",
+    answer: `It has built ${extensionsInWords}, all in-house: UnfollowX Pro, GrowX, ScoreX, XAICG and UniqueFarm for X (Twitter), and Unique PDF, FrameShot, Twofold and Rowlio for everyday work in the browser. Each one has a page on this site.`,
   },
   {
     question: "Who developed the Unique Labs Chrome extensions?",
-    answer:
-      "Shahriar Ahmed, Co-Founder & COO of Unique Labs, developed all nine of them: UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio. Unique Labs publishes them on the Chrome Web Store.",
+    answer: `Shahriar Ahmed, Co-Founder & COO of Unique Labs, developed all ${extensionsInWords} of them: UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio. Unique Labs publishes them on the Chrome Web Store.`,
   },
   {
     question: "Who has Unique Labs worked with?",
-    answer:
-      "243 partners as of November 2026, 38 of them Tier 1, including LBank, Gate, Bitget, Bybit, KuCoin, OKX, Seedify and Galxe. The company took part in their campaigns as an ambassador, a KOC or KOL partner, or a campaign partner. The full list is at www.uniquelabs.org/partnerships.",
+    answer: `${partnerStats.total} partners as of ${partnerStats.updated.label}, ${partnerStats.tier1} of them Tier 1, including LBank, Gate, Bitget, Bybit, KuCoin, OKX, Seedify and Galxe. The company took part in their campaigns as an ambassador, a KOC or KOL partner, or a campaign partner. The full list is at www.uniquelabs.org/partnerships.`,
   },
   {
     question: "What does Shahriar Ahmed do at Unique Labs?",
-    answer:
-      "Shahriar Ahmed co-founded Unique Labs and is its Co-Founder & COO. Shahriar works on its services for brands and Web3 projects and developed all nine of its Chrome extensions, from UnfollowX Pro and GrowX to Unique PDF and Rowlio.",
+    answer: `Shahriar Ahmed co-founded Unique Labs and is its Co-Founder & COO. Shahriar works on its services for brands and Web3 projects and developed all ${extensionsInWords} of its Chrome extensions, from UnfollowX Pro and GrowX to Unique PDF and Rowlio.`,
   },
   {
     question: "How can I contact Unique Labs?",

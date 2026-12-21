@@ -10,6 +10,7 @@
  */
 
 import type { ProjectItem } from "@/lib/types";
+import { numberWord } from "@/lib/utils";
 import { unfollowX } from "./unfollowx";
 
 /** Every product, on the company website. */
@@ -52,7 +53,7 @@ export const xExtensions: ProjectItem[] = [
       "ScoreX (beta), a Chrome extension developed by Shahriar Ahmed at Unique Labs that replies to accounts you choose on X, in your own voice. Invite only.",
     tagline: "Boost your influencer score on X (Twitter).",
     description:
-      "A Chrome extension that replies to the smart accounts you choose on X, in your own voice, from your own browser. You approve every reply, or let it run within strict limits. Invite only — early access.",
+      "A Chrome extension that replies to the smart accounts you choose on X, in your own voice, from your own browser. You approve every reply, or let it run within strict limits. Invite only, in early access.",
     href: store("pckgdccdipdllagmieedopalgdoheklo"),
     linkLabel: "Chrome Web Store",
     page: { label: "Product page", href: "https://scorex.uniquelabs.org/" },
@@ -64,10 +65,9 @@ export const xExtensions: ProjectItem[] = [
     slug: "xaicg",
     seoDescription:
       "XAICG, a free Chrome extension developed by Shahriar Ahmed at Unique Labs: X (Twitter) replies, posts and threads in your own voice, with on-device AI.",
-    tagline:
-      "X AI Comment/Reply Generator for Twitter — free, unlimited replies in your own voice.",
+    tagline: "X AI Comment/Reply Generator for Twitter: free, unlimited replies in your own voice.",
     description:
-      "A free Chrome extension that writes replies, questions, posts and threads for X (Twitter) in your own voice. Free forever, no daily limit, no sign-up and no API key — drafts are written privately on your own computer.",
+      "A free Chrome extension that writes replies, questions, posts and threads for X (Twitter) in your own voice. Free forever, no daily limit, no sign-up and no API key. Drafts are written privately on your own computer.",
     href: store("lpophlkocboadjhancbdikipnphffgil"),
     linkLabel: "Chrome Web Store",
     page: { label: "Product page", href: "https://xaicg.uniquelabs.org/" },
@@ -99,7 +99,7 @@ export const productivityExtensions: ProjectItem[] = [
       "Unique PDF, a free Chrome extension developed by Shahriar Ahmed at Unique Labs: 20 PDF tools and AI chat with any PDF, all in your browser. No uploads.",
     tagline: "The free PDF editor with AI chat.",
     description:
-      "20 PDF tools in one Chrome extension — merge, split, compress, edit, sign and protect, plus Unique AI to chat with any PDF. Everything runs in your browser: nothing is uploaded.",
+      "20 PDF tools in one Chrome extension: merge, split, compress, edit, sign and protect, plus Unique AI to chat with any PDF. Everything runs in your browser: nothing is uploaded.",
     href: store("ogajiapfmheeiadeflajlkikpfkoobfl"),
     linkLabel: "Chrome Web Store",
     page: { label: "Product page", href: "https://pdf.uniquelabs.org/" },
@@ -112,7 +112,7 @@ export const productivityExtensions: ProjectItem[] = [
       "FrameShot, a free Chrome extension developed by Shahriar Ahmed at Unique Labs: screen recording with sound and camera, and full-page screenshots.",
     tagline: "Free screen recorder & full-page screenshot.",
     description:
-      "Record your screen with sound and camera, or capture a whole web page in one click — then annotate, blur and share. Free forever, no watermark, and your captures stay on your device.",
+      "Record your screen with sound and camera, or capture a whole web page in one click, then annotate, blur and share. Free forever, no watermark, and your captures stay on your device.",
     href: store("adcgjmghjagflmmndoajdidcopodacac"),
     linkLabel: "Chrome Web Store",
     page: { label: "Product page", href: "https://frameshot.uniquelabs.org/" },
@@ -149,6 +149,9 @@ export const productivityExtensions: ProjectItem[] = [
 
 /** All of them, in the company website's order of groups. */
 export const extensions: ProjectItem[] = [...xExtensions, ...productivityExtensions];
+
+/** How many extensions there are, in words ("nine"), so copy never goes stale. */
+export const extensionsInWords = numberWord(extensions.length);
 
 /** "A, B and C": extension names for running text. */
 export function listNames(items: ProjectItem[]): string {

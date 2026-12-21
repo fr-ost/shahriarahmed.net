@@ -78,7 +78,7 @@ function university(name: string) {
   };
 }
 
-/** "Jul 2025 — Sep 2026" → { startDate: "2025-07", endDate: "2026-09" }. */
+/** "Jul 2025 to Sep 2026" → { startDate: "2025-07", endDate: "2026-09" }. */
 function periodDates(period: string | null) {
   const months = [
     "Jan",
@@ -100,7 +100,7 @@ function periodDates(period: string | null) {
     const month = match[1] ? months.indexOf(match[1]) + 1 : 0;
     return month ? `${match[2]}-${String(month).padStart(2, "0")}` : match[2];
   };
-  const [start, end] = (period ?? "").split("—");
+  const [start, end] = (period ?? "").split(" to ");
   const startDate = parse(start);
   const endDate = parse(end);
   return { ...(startDate ? { startDate } : {}), ...(endDate ? { endDate } : {}) };
@@ -457,7 +457,7 @@ export function buildPageJsonLd({
         "@type": type,
         "@id": `${url}#webpage`,
         url,
-        name: page.seoTitle ?? `${pageTitle(page)} — ${person.name}`,
+        name: page.seoTitle ?? `${pageTitle(page)} | ${person.name}`,
         description: page.seoDescription ?? page.description,
         inLanguage: "en",
         ...dateModified(page.href),

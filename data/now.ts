@@ -31,7 +31,7 @@ export const now: NowItem[] = [
   },
   {
     title: "Developing Chrome extensions",
-    text: "Developing and maintaining all of Unique Labs’ extensions — UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio and UniqueFarm — with ScoreX and XAICG in beta.",
+    text: "Developing and maintaining all of Unique Labs’ extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio and UniqueFarm, with ScoreX and XAICG in beta.",
     link: { label: "Projects", href: "/projects" },
   },
   {
@@ -45,15 +45,15 @@ export const now: NowItem[] = [
 export const recently: NowItem[] = [
   {
     title: "Completed my B.Sc. (Hons)",
-    text: "Biochemistry & Molecular Biology, University of Rajshahi, 2021–2026.",
+    text: "Biochemistry & Molecular Biology, University of Rajshahi, 2021 to 2026.",
   },
   {
     title: "Published in the Journal of Molecular Structure",
-    text: "Co-authored a paper on an azo–hydrazone compound and the cancer protein Mcl-1 (April 2026).",
+    text: "Co-authored a paper on an azo-hydrazone compound and the cancer protein Mcl-1 (April 2026).",
     link: { label: "The paper, explained", href: "/research/mcl-1-azo-hydrazone-paper" },
   },
   {
     title: "Research member of CBCRO",
-    text: "Computational Biosciences and Chemistry Research Organization, July 2025 – September 2026.",
+    text: "Computational Biosciences and Chemistry Research Organization, July 2025 to September 2026.",
   },
 ];

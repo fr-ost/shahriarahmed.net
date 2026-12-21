@@ -73,7 +73,7 @@ export default function AboutPage() {
               Let’s work together
             </h2>
             <p className="mt-2 max-w-xl text-lg leading-relaxed text-muted">
-              Research collaborations, Unique Labs projects, or technology work — get in touch.
+              Get in touch about research collaborations, Unique Labs projects or technology work.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">

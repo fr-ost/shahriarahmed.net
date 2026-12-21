@@ -18,13 +18,23 @@ function count(n: number, noun: string, plural = `${noun}s`) {
   return `${pad2(n)} ${n === 1 ? noun : plural}`;
 }
 
+/** What the Projects page holds, counted by kind: "09 extensions · 01 bot". */
+function projectsStat(): string {
+  const byNoun = new Map<string, number>();
+  for (const project of projects) {
+    const noun = project.itemNoun ?? "project";
+    byNoun.set(noun, (byNoun.get(noun) ?? 0) + (project.items?.length || 1));
+  }
+  return [...byNoun].map(([noun, n]) => count(n, noun)).join(" · ");
+}
+
 /** A short, factual line about what each page holds. */
 function statFor(page: PageMeta): string {
   switch (page.href) {
     case pages.research.href:
       return count(publications.length, "publication");
     case pages.projects.href:
-      return count(projects.length, "project");
+      return projectsStat();
     case pages.experience.href:
       return count(experience.length, "entry", "entries");
     case pages.web3.href:

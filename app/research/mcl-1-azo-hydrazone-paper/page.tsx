@@ -38,14 +38,14 @@ const keyNumbers = [
 
 const glossary: { term: string; definition: string }[] = [
   {
-    term: "Azo–hydrazone",
+    term: "Azo-hydrazone",
     definition:
-      "A family of organic molecules with nitrogen–nitrogen linkages that can switch between two related forms. Many dyes belong to it.",
+      "A family of organic molecules with nitrogen-nitrogen linkages that can switch between two related forms. Many dyes belong to it.",
   },
   {
     term: "Nonlinear optics (NLO)",
     definition:
-      "How a material responds to intense light in ways that are not simply proportional to it — the basis of many laser and photonics technologies.",
+      "How a material responds to intense light in ways that are not simply proportional to it. This is the basis of many laser and photonics technologies.",
   },
   {
     term: "First hyperpolarizability (β)",
@@ -63,7 +63,7 @@ const glossary: { term: string; definition: string }[] = [
       "Density functional theory and its time-dependent form: quantum-chemistry methods for calculating a molecule’s structure, electrons and response to light on a computer.",
   },
   {
-    term: "HOMO–LUMO gap",
+    term: "HOMO-LUMO gap",
     definition:
       "The energy between a molecule’s highest occupied and lowest unoccupied orbitals; it relates to how easily the molecule absorbs light and moves charge.",
   },
@@ -184,9 +184,9 @@ export default function PaperExplainerPage() {
           <article className="min-w-0 lg:col-span-8">
             <Section id="summary-title" title="The paper in one paragraph">
               <p>
-                We made a new molecule, an azo–hydrazone compound called <strong>PDPMP</strong>, and
-                studied it in the lab and on the computer. Its response to intense light — its
-                nonlinear optical (NLO) response — came out strong: about 69 times that of urea, a
+                We made a new molecule, an azo-hydrazone compound called <strong>PDPMP</strong>, and
+                studied it in the lab and on the computer. Its response to intense light, its
+                nonlinear optical (NLO) response, came out strong: about 69 times that of urea, a
                 standard reference, and higher still in polar solvents. In computer docking against{" "}
                 <strong>Mcl-1</strong>, a protein many cancers depend on, it was predicted to bind
                 more strongly than the preclinical drug obatoclax. So it may be useful in two ways:
@@ -198,8 +198,8 @@ export default function PaperExplainerPage() {
               <p>
                 The compound is 4-((E)-phenyldiazenyl)-2-((E)-(2-phenylhydrazono)methyl)phenol,
                 PDPMP for short. After synthesis, its structure was confirmed with four standard
-                techniques: infrared spectroscopy (FT-IR), ultraviolet–visible spectroscopy
-                (UV–Vis), nuclear magnetic resonance (NMR) and liquid chromatography–mass
+                techniques: infrared spectroscopy (FT-IR), ultraviolet-visible spectroscopy
+                (UV-Vis), nuclear magnetic resonance (NMR) and liquid chromatography-mass
                 spectrometry (LC-MS).
               </p>
             </Section>
@@ -215,8 +215,8 @@ export default function PaperExplainerPage() {
 
             <Section id="light-title" title="What we found: light and solvents">
               <p>
-                The solvent mattered. Its polarity changed how PDPMP absorbs light (its UV–Vis
-                spectrum), its HOMO–LUMO gap, how charge moves across the molecule, and how
+                The solvent mattered. Its polarity changed how PDPMP absorbs light (its UV-Vis
+                spectrum), its HOMO-LUMO gap, how charge moves across the molecule, and how
                 efficient its nonlinear optical response is.
               </p>
               <ul className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
@@ -243,15 +243,15 @@ export default function PaperExplainerPage() {
             <Section id="mcl1-title" title="What we found: Mcl-1">
               <p>
                 Mcl-1 helps cells escape programmed cell death, and many cancers lean on it to
-                survive — which makes blocking it a goal of cancer drug research. We docked PDPMP
-                into two published structures of Mcl-1 (Protein Data Bank IDs 4HW3 and 6GL8). The
-                docking suggested that PDPMP binds Mcl-1 more strongly than obatoclax, a preclinical
-                drug that targets it.
+                survive. That makes blocking it a goal of cancer drug research. We docked PDPMP into
+                two published structures of Mcl-1 (Protein Data Bank IDs 4HW3 and 6GL8). The docking
+                suggested that PDPMP binds Mcl-1 more strongly than obatoclax, a preclinical drug
+                that targets it.
               </p>
               <p className="rounded-2xl border border-line bg-subtle/60 p-5 text-[0.9375rem]">
                 <strong>What this does and does not show.</strong> Docking is a computer prediction.
-                It is a reason to study PDPMP further as a possible anticancer agent — which is how
-                the paper puts it — not evidence that it treats cancer.
+                It is a reason to study PDPMP further as a possible anticancer agent, which is how
+                the paper puts it. It is not evidence that it treats cancer.
               </p>
             </Section>
 
@@ -259,8 +259,8 @@ export default function PaperExplainerPage() {
               <p>
                 Strong nonlinear optical molecules are wanted for photonics and laser technology,
                 and a molecule whose response can be tuned by its solvent is easier to put to work.
-                The paper suggests PDPMP could serve as a dual-function material — optical on one
-                side, a candidate Mcl-1 antagonist on the other — and that both deserve further
+                The paper suggests PDPMP could serve as a dual-function material: optical on one
+                side, a candidate Mcl-1 antagonist on the other. It also says both deserve further
                 investigation.
               </p>
             </Section>
