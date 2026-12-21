@@ -14,7 +14,8 @@
 
 import type { FaqItem, Milestone, Partner, TeamMember, UniqueLabsService } from "@/lib/types";
 
-const companySite = "https://www.uniquelabs.org";
+/** The company website. Its Organization node is `${companySite}/#organization`. */
+export const companySite = "https://www.uniquelabs.org";
 
 /** A page of the company website. */
 export const companyPage = (path: string) => `${companySite}${path}`;

@@ -64,6 +64,11 @@ export const contentIcons: Record<IconKey, LucideIcon> = {
 
 type IconComponent = ComponentType<{ size?: number; className?: string }>;
 
+/** For research profiles without a brand icon here. */
+function ProfileIcon({ size = 18, className }: { size?: number; className?: string }) {
+  return <BookOpenText size={size} className={className} strokeWidth={1.75} aria-hidden="true" />;
+}
+
 function MailIcon({ size = 18, className }: { size?: number; className?: string }) {
   return <Mail size={size} className={className} strokeWidth={1.75} aria-hidden="true" />;
 }
@@ -79,4 +84,7 @@ export const socialIcons: Record<SocialId, IconComponent> = {
   instagram: InstagramIcon,
   telegram: TelegramIcon,
   whatsapp: WhatsAppIcon,
+  researchgate: ProfileIcon,
+  bdresnet: ProfileIcon,
+  academia: ProfileIcon,
 };

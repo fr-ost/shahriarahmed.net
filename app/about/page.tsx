@@ -24,6 +24,7 @@ export default function AboutPage() {
           page,
           type: "AboutPage",
           mainEntity: { "@id": ids.person },
+          imageRef: ids.portrait,
           nodes: [personNode(), organizationNode(), faqNode(about.faq, page.href)],
         })}
       />

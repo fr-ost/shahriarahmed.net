@@ -45,15 +45,17 @@ import { companyFacts, services } from "./unique-labs";
 
 export const site = {
   /**
-   * The site's address, used in canonical links, the sitemap, robots.txt,
-   * structured data and llms.txt. It must be the host Vercel serves without
-   * redirecting (Project → Settings → Domains → the primary domain).
-   * NEXT_PUBLIC_SITE_URL overrides it, e.g. "https://www.shahriarahmed.net".
+   * The site's one address. Every absolute URL comes from it: metadataBase,
+   * canonical links, the sitemap, robots.txt, structured data, the llms
+   * files and share images. It must be the host Vercel serves without a
+   * redirect (Vercel → Settings → Domains → primary domain): see
+   * docs/seo-geo/HOST_SWITCH.md. Fixed on purpose, so no setting can split
+   * the site across two hosts.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://shahriarahmed.net").replace(/\/$/, ""),
+  url: "https://shahriarahmed.net",
   domain: "shahriarahmed.net",
   /** Homepage title in search results (about 60 characters at most). */
-  title: "Shahriar Ahmed — Researcher & Co-Founder of Unique Labs",
+  title: "Shahriar Ahmed Tushar | Researcher, Unique Labs Co-Founder",
   /** Homepage description in search results (about 160 characters at most). */
   description:
     "Shahriar Ahmed (Shahriar Ahmed Tushar): Biochemistry & Molecular Biology researcher at the University of Rajshahi, Bangladesh, and co-founder of Unique Labs.",
@@ -66,6 +68,8 @@ export const person = {
   name: "Shahriar Ahmed",
   /** Full name, also used on publications. */
   fullName: "Shahriar Ahmed Tushar",
+  /** The full name in Bengali script, once confirmed (see docs/seo-geo/CONTENT_TODO.md). */
+  nameBn: null as string | null,
   givenName: "Shahriar",
   familyName: "Ahmed",
   /** Professional title, shown prominently across the site. */
@@ -108,8 +112,19 @@ export const person = {
   portrait: {
     src: "/images/shahriar-ahmed.webp",
     alt: "Portrait of Shahriar Ahmed, Co-Founder of Unique Labs",
+    width: 880,
+    height: 880,
   },
 } as const;
+
+/** "Biochemistry & Molecular Biology" → "Biochemistry and Molecular Biology". */
+const inWords = (text: string) => text.replace(/ & /g, " and ");
+
+/**
+ * One sentence that tells this Shahriar Ahmed apart from others with the
+ * same name. Used in the structured data and the llms files.
+ */
+export const disambiguation = `${inWords(person.field)} researcher at the ${person.institution}, ${person.location.country}, and ${inWords(person.jobTitle)} of ${person.company}. Also known as ${person.fullName}.`;
 
 /* ── Social links (use these URLs exactly) ──────────────────────────────── */
 /*  Listed in display order. `group` sets where a link appears in the        */
@@ -122,12 +137,35 @@ export const socialGroups: { id: SocialGroup; label: string }[] = [
   { id: "social", label: "Social & messaging" },
 ];
 
+/**
+ * Research profiles to add once they exist: paste the profile URL in
+ * `href`. Until then nothing is shown and nothing goes into the
+ * structured data (see docs/seo-geo/CONTENT_TODO.md).
+ */
+const laterProfiles: SocialLink[] = [
+  {
+    id: "researchgate",
+    label: "ResearchGate",
+    handle: "Research profile",
+    href: null,
+    group: "research",
+  },
+  {
+    id: "bdresnet",
+    label: "BDResNET",
+    handle: "Researcher profile",
+    href: null,
+    group: "research",
+  },
+  { id: "academia", label: "Academia.edu", handle: "Papers", href: null, group: "research" },
+];
+
 export const socials: SocialLink[] = [
   {
     id: "scholar",
     label: "Google Scholar",
     handle: "Publications & citations",
-    href: "https://scholar.google.com/citations?user=Z7z7L_kAAAAJ&hl=en",
+    href: "https://scholar.google.com/citations?user=Z7z7L_kAAAAJ",
     group: "research",
     featured: true,
   },
@@ -200,6 +238,7 @@ export const socials: SocialLink[] = [
     href: null,
     group: "social",
   },
+  ...laterProfiles.filter((profile) => profile.href),
 ];
 
 /* ── Navigation ─────────────────────────────────────────────────────────── */
@@ -268,7 +307,7 @@ export const pages = {
     eyebrow: "About",
     title: "About",
     titleAccent: "Shahriar Ahmed",
-    seoTitle: "About Shahriar Ahmed Tushar — Researcher & Founder",
+    seoTitle: "About Shahriar Ahmed Tushar | Researcher and Founder",
     seoDescription:
       "Shahriar Ahmed (Shahriar Ahmed Tushar) is a biochemistry researcher from Rajshahi, Bangladesh, and Co-Founder & COO of Unique Labs. Background, skills, FAQ.",
     description:
@@ -532,7 +571,7 @@ export const about: {
   inBrief:
     "Shahriar Ahmed (full name Shahriar Ahmed Tushar) is a Bangladeshi biochemistry researcher and Web3 founder based in Rajshahi. Shahriar completed a B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), is now doing a Master’s there in cancer biology, and co-authored a 2026 paper in the Journal of Molecular Structure. In 2019 Shahriar co-founded Unique Labs — Co-Founder & COO today — and developed all nine of its Chrome extensions, including UnfollowX Pro, GrowX and Unique PDF.",
   paragraphs: [
-    "I am a Biochemistry & Molecular Biology researcher interested in understanding molecular mechanisms underlying disease and exploring how modern computational technologies can accelerate scientific discovery.",
+    "I am Shahriar Ahmed Tushar, a Biochemistry and Molecular Biology researcher interested in understanding molecular mechanisms underlying disease and exploring how modern computational technologies can accelerate scientific discovery.",
     "I completed my B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021–2026), and I am now doing my Master’s there, with research rooted in cancer biology. In the lab I work with cell culture, SDS-PAGE, affinity chromatography, hemagglutination and MTT assays, qPCR and apoptosis analysis; on the computer, with density functional theory (DFT) and molecular docking — the methods behind our 2026 paper on an azo–hydrazone compound and the cancer protein Mcl-1.",
     "From July 2025 to September 2026 I was a research member of the Computational Biosciences and Chemistry Research Organization (CBCRO). Earlier, I served as Joint IT Secretary of the ASM Student Chapter at the University of Rajshahi.",
     "Alongside research, I co-founded Unique Labs in 2019 — it began as Unique Tech — and I am its Co-Founder & COO. It is a Web3 growth and software company based in Dhaka: we run KOC (Key Opinion Consumer) and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, and we have worked with 243 partners, such as LBank, Gate, Bitget and Bybit. I also developed all nine of our own Chrome extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio, ScoreX, XAICG and UniqueFarm. And I run a Telegram bot that sends daily current affairs to BCS exam candidates.",

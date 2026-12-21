@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "icons": "node scripts/generate-icons.mjs",
-    "cv:pdf": "node scripts/cv-pdf.mjs"
+    "cv:pdf": "node scripts/cv-pdf.mjs",
+    "seo:check": "node scripts/seo-check.mjs",
+    "check:host": "node scripts/check-host.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.48.0",

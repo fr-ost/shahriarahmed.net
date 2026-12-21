@@ -1,4 +1,5 @@
 import {
+  disambiguation,
   education,
   experience,
   pages,
@@ -9,7 +10,7 @@ import {
   uniqueLabs,
 } from "@/data/portfolio";
 import { extensions, listNames } from "@/data/products";
-import { companyFacts, founder, leadership, services } from "@/data/unique-labs";
+import { companyFacts, companySite, founder, leadership, services } from "@/data/unique-labs";
 import { pageLastModified } from "@/lib/lastmod";
 import { breadcrumbTrail, pageTitle } from "@/lib/pages";
 import type {
@@ -31,8 +32,25 @@ import type {
 export const ids = {
   person: `${site.url}/#person`,
   website: `${site.url}/#website`,
-  organization: `${site.url}${pages.uniqueLabs.href}#organization`,
+  /** The same @id the company website uses, so the two graphs join. */
+  organization: `${companySite}/#organization`,
+  portrait: `${site.url}/#portrait`,
 };
+
+/** The portrait, shared by the Person and the pages about them. */
+function portraitNode() {
+  return {
+    "@type": "ImageObject",
+    "@id": ids.portrait,
+    url: absolute(person.portrait.src),
+    caption: person.portrait.alt,
+    width: person.portrait.width,
+    height: person.portrait.height,
+  };
+}
+
+/** Other names for the person: the full name, and the Bengali one once set. */
+const alternateNames = [person.fullName, ...(person.nameBn ? [person.nameBn] : [])];
 
 /** Wikipedia pages that identify institutions unambiguously. */
 const institutionSameAs: Record<string, string> = {
@@ -88,10 +106,14 @@ function periodDates(period: string | null) {
   return { ...(startDate ? { startDate } : {}), ...(endDate ? { endDate } : {}) };
 }
 
-/** Research and student organisations, as roles with their dates. */
+/**
+ * Research and student organisations, as roles with their dates. A former
+ * role without an end date is left out, so it is never read as current.
+ */
 function memberships() {
   return experience
     .filter((entry) => ["cbcro", "asm"].includes(entry.id))
+    .filter((entry) => !/\(former\)$/.test(entry.role) || periodDates(entry.period).endDate)
     .map((entry) => ({
       "@type": "OrganizationRole",
       roleName: entry.role.replace(/ \(former\)$/, ""),
@@ -115,16 +137,12 @@ export function personNode() {
     "@type": "Person",
     "@id": ids.person,
     name: person.name,
-    // Searches for "Shahriar" alone should match this person too.
-    alternateName: [person.fullName, person.givenName],
+    alternateName: alternateNames,
+    disambiguatingDescription: disambiguation,
     givenName: person.givenName,
     familyName: person.familyName,
     url: personUrl,
-    image: {
-      "@type": "ImageObject",
-      url: `${site.url}${person.portrait.src}`,
-      caption: person.portrait.alt,
-    },
+    image: portraitNode(),
     email: `mailto:${person.email}`,
     jobTitle: person.jobTitle,
     description: site.description,
@@ -186,8 +204,7 @@ function personReference() {
     "@type": "Person",
     "@id": ids.person,
     name: person.name,
-    // Searches for "Shahriar" alone should match this person too.
-    alternateName: [person.fullName, person.givenName],
+    alternateName: alternateNames,
     url: personUrl,
   };
 }
@@ -209,14 +226,21 @@ export function organizationNode({ full = false }: { full?: boolean } = {}) {
     ...(uniqueLabs.alternateNames ?? []),
     ...(uniqueLabs.formerName ? [uniqueLabs.formerName] : []),
   ];
-  const sameAs = [uniqueLabs.website, uniqueLabs.linkedin, uniqueLabs.github].filter(
-    (url): url is string => Boolean(url),
+  // Its other profiles; its own website is the `url`.
+  const sameAs = [uniqueLabs.linkedin, uniqueLabs.github].filter((url): url is string =>
+    Boolean(url),
   );
-  return {
+  const compact = {
     "@type": "Organization",
     "@id": ids.organization,
     name: uniqueLabs.name,
     url: uniqueLabs.website ?? absolute(pages.uniqueLabs.href),
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+  // Other pages only identify the company; uniquelabs.org describes it.
+  if (!full) return compact;
+  return {
+    ...compact,
     ...(alternateName.length ? { alternateName } : {}),
     ...(uniqueLabs.founded ? { foundingDate: uniqueLabs.founded } : {}),
     description: pages.uniqueLabs.description,
@@ -232,26 +256,21 @@ export function organizationNode({ full = false }: { full?: boolean } = {}) {
     email: companyFacts.email,
     // The services, plus the two focus areas they do not already name.
     knowsAbout: [...services.map((service) => service.title), "Web3", "AI & experimentation"],
-    ...(sameAs.length ? { sameAs } : {}),
-    ...(full
-      ? {
-          employee: leadership.map(teamMemberNode),
-          hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: `${uniqueLabs.name} services`,
-            itemListElement: services.map((service) => ({
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: service.title,
-                description: service.description,
-                ...(service.href ? { url: service.href } : {}),
-                provider: { "@id": ids.organization },
-              },
-            })),
-          },
-        }
-      : {}),
+    employee: leadership.map(teamMemberNode),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${uniqueLabs.name} services`,
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+          ...(service.href ? { url: service.href } : {}),
+          provider: { "@id": ids.organization },
+        },
+      })),
+    },
   };
 }
 
@@ -276,7 +295,7 @@ function websiteNode() {
     "@id": ids.website,
     url: site.url,
     name: person.name,
-    alternateName: [person.fullName, person.givenName, site.domain],
+    alternateName: [person.fullName, site.domain],
     description: site.description,
     inLanguage: "en",
     publisher: { "@id": ids.person },
@@ -329,6 +348,7 @@ export function buildHomeJsonLd() {
         description: site.description,
         inLanguage: "en",
         ...dateModified("/"),
+        primaryImageOfPage: { "@id": ids.portrait },
         mainEntity: { "@id": ids.person },
         about: { "@id": ids.person },
         isPartOf: { "@id": ids.website },
@@ -409,6 +429,8 @@ interface PageJsonLdOptions {
   mainEntity?: { "@id": string };
   /** The page's main image, e.g. a product screenshot. */
   image?: ImageAsset;
+  /** Or a reference to an image node already in the graph, e.g. the portrait. */
+  imageRef?: string;
   /** Extra nodes, e.g. the full person or company description. */
   nodes?: object[];
 }
@@ -421,6 +443,7 @@ export function buildPageJsonLd({
   about: subject = { "@id": ids.person },
   mainEntity,
   image,
+  imageRef,
   nodes = [],
 }: PageJsonLdOptions) {
   const url = absolute(page.href);
@@ -451,7 +474,9 @@ export function buildPageJsonLd({
                 height: image.height,
               },
             }
-          : {}),
+          : imageRef
+            ? { primaryImageOfPage: { "@id": imageRef } }
+            : {}),
         breadcrumb: { "@id": breadcrumbId },
       },
       {

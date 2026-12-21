@@ -44,7 +44,10 @@ export type SocialId =
   | "facebook"
   | "instagram"
   | "telegram"
-  | "whatsapp";
+  | "whatsapp"
+  | "researchgate"
+  | "bdresnet"
+  | "academia";
 
 /** Groups used to organise the links in the Contact section. */
 export type SocialGroup = "research" | "professional" | "social";
