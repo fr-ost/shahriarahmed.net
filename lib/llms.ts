@@ -2,6 +2,7 @@ import {
   about,
   archivedProjects,
   developerFaq,
+  disambiguation,
   education,
   experience,
   pages,
@@ -30,6 +31,7 @@ import {
   uniqueLabsInBrief,
 } from "@/data/unique-labs";
 import { absolute } from "@/lib/json-ld";
+import { formatUpdated, pageUpdatedAt, siteUpdatedAt } from "@/lib/lastmod";
 import { contentPages } from "@/lib/pages";
 import type { FaqItem, ProjectItem } from "@/lib/types";
 
@@ -53,6 +55,18 @@ const profileLines = () => [
   `- Email: ${person.email}`,
 ];
 
+/** " (updated 21 December 2026)" for a page whose data has a date. */
+const updatedNote = (href: string) => {
+  const date = pageUpdatedAt(href);
+  return date ? ` (updated ${formatUpdated(date)})` : "";
+};
+
+/** Where a section of llms-full.txt comes from, and when that page changed. */
+const source = (href: string) => `Source: ${absolute(href)}${updatedNote(href)}`;
+
+/** Who this is, in one sentence, so a reader can tell the person from others with the name. */
+const identity = () => [disambiguation, "", `Last updated: ${formatUpdated(siteUpdatedAt())}.`];
+
 const faqLines = (items: FaqItem[]) =>
   items.flatMap((item) => [`### ${item.question}`, "", item.answer, ""]);
 
@@ -62,6 +76,7 @@ const keyFacts = () => {
   const completed = education.filter((entry) => entry.status === "Completed");
   return [
     `- Name: ${person.name} (full name ${person.fullName})`,
+    `- Also known as: ${[person.fullName, ...(person.nameBn ? [person.nameBn] : [])].join(", ")}`,
     `- Based in: ${person.location.city}, ${person.location.country}`,
     `- Role: ${person.jobTitle} of ${uniqueLabs.name} (co-founded ${uniqueLabs.founded}${uniqueLabs.formerName ? `, first as ${uniqueLabs.formerName}` : ""}): ${absolute(pages.uniqueLabs.href)}`,
     `- Developer of: all ${extensions.length} ${uniqueLabs.name} Chrome extensions (${listNames(extensions)}): ${absolute(pages.projects.href)}`,
@@ -89,6 +104,8 @@ export function buildLlmsTxt(): string {
     "",
     `> ${site.description}`,
     "",
+    ...identity(),
+    "",
     about.inBrief,
     "",
     `The full text of the main pages, in one file: ${absolute("/llms-full.txt")}`,
@@ -99,7 +116,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Pages",
     "",
-    `- [Home](${site.url}): ${site.description}`,
+    `- [Home](${site.url})${updatedNote("/")}: ${site.description}`,
     ...[
       pages.about,
       pages.uniqueLabs,
@@ -109,7 +126,10 @@ export function buildLlmsTxt(): string {
       pages.cv,
       pages.now,
       pages.contact,
-    ].map((page) => `- [${page.label}](${absolute(page.href)}): ${page.description}`),
+    ].map(
+      (page) =>
+        `- [${page.label}](${absolute(page.href)})${updatedNote(page.href)}: ${page.description}`,
+    ),
     "",
     `## ${uniqueLabs.name}`,
     "",
@@ -131,7 +151,9 @@ export function buildLlmsTxt(): string {
     "",
     ...extensions.map((item) => {
       const links = [
-        onSite(item) ? `on this site: ${onSite(item)}` : null,
+        onSite(item)
+          ? `on this site: ${onSite(item)}${updatedNote(`/projects/${item.slug}`)}`
+          : null,
         item.page ? `website: ${item.page.href}` : null,
         item.href ? `Chrome Web Store: ${item.href}` : null,
       ].filter(Boolean);
@@ -193,6 +215,8 @@ export function buildLlmsFullTxt(): string {
     "",
     `> ${site.description}`,
     "",
+    ...identity(),
+    "",
     `The main pages of ${site.url}, as plain text, for AI assistants. The short index is ${absolute("/llms.txt")}.`,
     "",
     "## Key facts",
@@ -201,7 +225,7 @@ export function buildLlmsFullTxt(): string {
     "",
     `## About ${person.name}`,
     "",
-    `Source: ${absolute(pages.about.href)}`,
+    source(pages.about.href),
     "",
     about.inBrief,
     "",
@@ -213,7 +237,7 @@ export function buildLlmsFullTxt(): string {
     ...faqLines(about.faq),
     "## Experience",
     "",
-    `Source: ${absolute(pages.experience.href)}`,
+    source(pages.experience.href),
     "",
     ...experience.map(
       (entry) =>
@@ -229,7 +253,7 @@ export function buildLlmsFullTxt(): string {
     "",
     "## Research",
     "",
-    `Source: ${absolute(pages.research.href)}`,
+    source(pages.research.href),
     "",
     ...researchIntro.paragraphs.flatMap((paragraph) => [absoluteLinks(paragraph), ""]),
     ...publications.flatMap((publication) => [
@@ -253,7 +277,7 @@ export function buildLlmsFullTxt(): string {
     ]),
     `## ${uniqueLabs.name}`,
     "",
-    `Source: ${absolute(pages.uniqueLabs.href)} · Company website: ${uniqueLabs.website}`,
+    `${source(pages.uniqueLabs.href)} · Company website: ${uniqueLabs.website}`,
     "",
     uniqueLabsInBrief,
     "",
@@ -285,7 +309,7 @@ export function buildLlmsFullTxt(): string {
     ...faqLines(uniqueLabsFaq),
     "## Web3",
     "",
-    `Source: ${absolute(pages.web3.href)}`,
+    source(pages.web3.href),
     "",
     ...web3Intro.paragraphs.flatMap((paragraph) => [absoluteLinks(paragraph), ""]),
     "## Chrome extensions",
@@ -301,7 +325,7 @@ export function buildLlmsFullTxt(): string {
         `Developer: ${person.name} (${person.jobTitle}, ${uniqueLabs.name}). Publisher: ${uniqueLabs.name}.`,
         "",
         [
-          onSite(item) ? `Page: ${onSite(item)}` : null,
+          onSite(item) ? `Page: ${onSite(item)}${updatedNote(`/projects/${item.slug}`)}` : null,
           item.page ? `Website: ${item.page.href}` : null,
           item.href ? `Chrome Web Store: ${item.href}` : null,
           detail?.privacyPolicy ? `Privacy policy: ${detail.privacyPolicy}` : null,

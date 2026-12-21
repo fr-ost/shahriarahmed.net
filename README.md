@@ -69,15 +69,18 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-| Script              | What it does                                                           |
-| ------------------- | ---------------------------------------------------------------------- |
-| `npm run dev`       | Next.js dev server at `http://localhost:3000`                          |
-| `npm run lint`      | ESLint                                                                 |
-| `npm run typecheck` | TypeScript (`next typegen` and `tsc --noEmit`)                         |
-| `npm run build`     | Production build. This also type-checks.                               |
-| `npm run start`     | Serve the production build                                             |
-| `npm run icons`     | Regenerate the favicon and app icons from `scripts/generate-icons.mjs` |
-| `npm run cv:pdf`    | Print `/cv` to `public/Shahriar-Ahmed-CV.pdf` (see [The CV](#the-cv))  |
+| Script               | What it does                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`        | Next.js dev server at `http://localhost:3000`                                                                               |
+| `npm run lint`       | ESLint                                                                                                                      |
+| `npm run typecheck`  | TypeScript (`next typegen` and `tsc --noEmit`)                                                                              |
+| `npm run build`      | Production build. This also type-checks.                                                                                    |
+| `npm run start`      | Serve the production build                                                                                                  |
+| `npm run icons`      | Regenerate the favicon and app icons from `scripts/generate-icons.mjs`                                                      |
+| `npm run cv:pdf`     | Print `/cv` to `public/Shahriar-Ahmed-CV.pdf` (see [The CV](#the-cv))                                                       |
+| `npm run seo:check`  | Check titles, canonicals, JSON-LD, dashes and llms files of a running build, e.g. `npm run seo:check http://localhost:3000` |
+| `npm run check:host` | Check that www redirects to the bare domain (see `docs/seo-geo/HOST_SWITCH.md`)                                             |
+| `npm run indexnow`   | Send the live sitemap's URLs to IndexNow; `-- --changed-days 2` sends only recent changes, `-- --dry-run` sends nothing     |
 
 No environment variables are required to build or run the site.
 
@@ -213,6 +216,8 @@ These are intentionally left empty rather than invented:
 <br/>
 
 - **Titles and descriptions.** Every page has its own title, description, and canonical URL (`seoTitle` and `seoDescription` in `pages`; the homepage uses `site.title` and `site.description`). Keep titles to 60 characters or fewer, with " | " as the separator, and descriptions between 120 and 160 characters. Do not use em or en dashes in any copy: use a comma, colon or period, and "to" for ranges (2021 to 2026). Write counts with the helpers in the data (for example `extensionsInWords` and `partnerStats`), not by hand. Run `npm run seo:check http://localhost:3000` against a local build to check all of this.
+- **IndexNow.** The key is the 32-character hex `.txt` file in `public/`; keep it as the only copy. After each production deploy, `.github/workflows/indexnow.yml` sends the pages whose `updatedAt` is in the last two days. It skips with a warning until the bare domain serves the key file (after the host switch).
+- **Search engine verification.** Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` (the `msvalidate.01` value) in Vercel to add the verification meta tags. Leave them unset to add nothing.
 - **Structured data.** Every page describes itself and points to the same person, website, and company (`lib/json-ld.ts`), including the alternative name `person.fullName`, the profile links, the ORCID iD, the University of Rajshahi and Unique Labs, plus a breadcrumb.
 - **UnfollowX Pro.** Its privacy page describes the extension as a `SoftwareApplication` whose canonical page is its own website, www.unfollowx.com.
 - **FAQs.** /about, /unique-labs and each product page show their questions and answers as text and as FAQPage markup, from the same data (`FaqList` and `faqNode()`).

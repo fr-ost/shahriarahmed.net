@@ -44,3 +44,8 @@ export function formatUpdated(date: string): string {
     timeZone: "UTC",
   });
 }
+
+/** The most recent date any page changed, for "last updated" on whole-site files. */
+export function siteUpdatedAt(): string {
+  return [...byHref.values()].sort().at(-1) ?? site.updatedAt;
+}
