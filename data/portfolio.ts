@@ -22,6 +22,7 @@ import type {
   LabeledValue,
   NavItem,
   PageMeta,
+  PersonalProject,
   Project,
   ProjectCategory,
   ProseCopy,
@@ -32,6 +33,12 @@ import type {
   SocialLink,
   UniqueLabsInfo,
 } from "@/lib/types";
+import { numberWord, prettyUrl } from "@/lib/utils";
+import {
+  personalProjects,
+  personalProjectsInWords,
+  personalProjectsPeriod,
+} from "./personal-projects";
 import {
   extensions,
   extensionsInWords,
@@ -56,7 +63,7 @@ export const site = {
   url: "https://shahriarahmed.net",
   domain: "shahriarahmed.net",
   /** When the homepage content last changed (YYYY-MM-DD); see lib/lastmod.ts. */
-  updatedAt: "2026-12-21",
+  updatedAt: "2026-12-22",
   /** Homepage title in search results (about 60 characters at most). */
   title: "Shahriar Ahmed Tushar | Researcher, Unique Labs Co-Founder",
   /** Homepage description in search results (about 160 characters at most). */
@@ -71,6 +78,8 @@ export const person = {
   name: "Shahriar Ahmed",
   /** Full name, also used on publications. */
   fullName: "Shahriar Ahmed Tushar",
+  /** How SSRN and OpenAlex shorten the name on the 2026 paper. */
+  indexedAs: ["Shahriar Tushar"],
   /** The full name in Bengali script, once confirmed (see docs/seo-geo/CONTENT_TODO.md). */
   nameBn: null as string | null,
   givenName: "Shahriar",
@@ -306,7 +315,7 @@ export const sections = {
 export const pages = {
   about: {
     href: "/about",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     label: "About",
     eyebrow: "About",
     title: "About",
@@ -344,7 +353,7 @@ export const pages = {
   },
   research: {
     href: "/research",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     label: "Research",
     eyebrow: "Research",
     title: "Research",
@@ -357,20 +366,35 @@ export const pages = {
   },
   projects: {
     href: "/projects",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     label: "Projects",
     eyebrow: "Projects",
     title: "Selected",
     titleAccent: "Projects",
-    seoTitle: "Projects by Shahriar Ahmed | Chrome Extensions & Bots",
-    seoDescription: `Shahriar Ahmed developed all ${extensionsInWords} Unique Labs Chrome extensions, such as UnfollowX Pro, GrowX, Unique PDF and FrameShot, and a daily BCS Telegram bot.`,
-    description: `All ${extensionsInWords} Unique Labs Chrome extensions, developed by Shahriar Ahmed, plus a Telegram bot and archived work.`,
-    summary: "Nine Chrome extensions I developed at Unique Labs, a Telegram bot, and archives.",
+    seoTitle: "Projects by Shahriar Ahmed | Extensions, Apps & Bots",
+    seoDescription: `Projects by Shahriar Ahmed: all ${extensionsInWords} Unique Labs Chrome extensions, ${personalProjectsInWords} personal projects such as Hisab and SolHunter, and a BCS Telegram bot.`,
+    description: `All ${extensionsInWords} Unique Labs Chrome extensions, ${personalProjectsInWords} personal projects, a daily Telegram bot and archived work, all by Shahriar Ahmed.`,
+    summary: `${extensionsInWords[0].toUpperCase()}${extensionsInWords.slice(1)} Chrome extensions I developed at Unique Labs, ${personalProjectsInWords} personal projects, and a Telegram bot.`,
     icon: "code",
+  },
+  works: {
+    href: "/works",
+    updatedAt: "2026-12-22",
+    label: "All works",
+    eyebrow: "Works",
+    title: "All works by",
+    titleAccent: "Shahriar Ahmed",
+    seoTitle: "All Works by Shahriar Ahmed | Research, Apps & Extensions",
+    seoDescription:
+      "Every work of Shahriar Ahmed (Shahriar Ahmed Tushar) in one list: a research paper, Chrome extensions, personal projects, a Telegram bot and websites.",
+    description:
+      "Everything I have published or built, in one list: research, Chrome extensions, personal projects, a Telegram bot and websites.",
+    summary: "Research, extensions, projects, a bot and websites in one list.",
+    icon: "compass",
   },
   experience: {
     href: "/experience",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     label: "Experience",
     eyebrow: "Experience",
     title: "Experience",
@@ -408,7 +432,7 @@ export const pages = {
   },
   researchPaper: {
     href: "/research/mcl-1-azo-hydrazone-paper",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     label: "Mcl-1 paper, explained",
     eyebrow: "Research explainer",
     title: "Our Mcl-1 paper,",
@@ -421,20 +445,20 @@ export const pages = {
   },
   bcsBot: {
     href: "/projects/bcs-newspaper-brief",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     label: "Newspaper Brief Daily for BCS",
     eyebrow: "Telegram bot",
     title: "Newspaper Brief",
     titleAccent: "Daily for BCS",
     description:
-      "A Telegram bot with daily current affairs for BCS exam preparation: notes in Bangla and three MCQs, every day at 8 AM.",
+      "A Telegram bot with daily current affairs for BCS exam preparation: notes in Bangla, three MCQs and a PDF, every day at 8 AM Bangladesh time.",
     seoTitle: "BCS Current Affairs Telegram Bot | Shahriar Ahmed",
     seoDescription:
-      "Newspaper Brief Daily for BCS (@BCSNWZ_bot), a Telegram bot by Shahriar Ahmed: daily BCS current affairs notes in Bangla and three MCQs, every day at 8 AM.",
+      "BCS current affairs on Telegram, by Shahriar Ahmed: @BCSNWZ_bot sends notes in Bangla, three MCQ quizzes and a PDF every day at 8 AM, plus a Friday revision.",
   },
   cv: {
     href: "/cv",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     label: "CV",
     eyebrow: "Curriculum vitae",
     title: "Curriculum",
@@ -557,6 +581,12 @@ export const publications: Publication[] = [
     volume: "1368",
     articleNumber: "146299",
     published: { label: "17 April 2026", dateTime: "2026-04-17" },
+    // Same title and authors in Crossref's record of this DOI.
+    preprint: {
+      label: "Preprint on SSRN",
+      doi: "10.2139/ssrn.6172703",
+      url: "https://doi.org/10.2139/ssrn.6172703",
+    },
     abstract:
       "An azo-hydrazone derivative, 4-((E)-phenyldiazenyl)-2-((E)-(2-phenylhydrazono)methyl)phenol (PDPMP), was synthesized and characterized using FT-IR, UV–Vis, NMR, and LC-MS. Its structural, electronic, and nonlinear optical (NLO) properties were examined via DFT and TD-DFT at the B3LYP/6–311++G(d,p) level with the IEFPCM solvent model. The influence of solvent polarity on electronic transitions, charge transfer, NLO response, and antagonist activity was explored systematically. Solvent polarity significantly altered UV–Vis absorption, HOMO–LUMO gap, charge-transfer behavior, and NLO efficiency. PDPMP exhibited first-order hyperpolarizability (βtotal) of 537 × 10⁻³¹ esu, which is approximately 69 times greater than the reference value for urea (βtotal = 7.803 × 10⁻³¹ esu) and 3.5 time than p-nitroaniline (βtotal = 155 × 10–31 esu) and increasing up to threefold in polar solvents with notable positive solvatochromism. NTO and TDM analyses confirmed solvent-induced intramolecular charge transfer, while NBO and RDG analyses revealed orbital delocalization and noncovalent interactions. Molecular docking against Mcl-1 (PDB IDs: 4HW3, 6GL8) suggested that PDPMP has higher binding affinity than the preclinical drug Obatoclax. These findings suggest that it may serve as a dual-function NLO material and merit additional investigation for its potential as an anticancer agent.",
     presentedAt:
@@ -576,12 +606,13 @@ export const about: {
   /** Questions people ask, answered on /about. */
   faq: FaqItem[];
 } = {
-  inBrief: `Shahriar Ahmed (full name Shahriar Ahmed Tushar) is a Bangladeshi biochemistry researcher and Web3 founder based in Rajshahi. Shahriar completed a B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021 to 2026), is now doing a Master’s there in cancer biology, and co-authored a 2026 paper in the Journal of Molecular Structure. Shahriar co-founded Unique Labs in 2019 and is now its Co-Founder & COO. Shahriar also developed all ${extensionsInWords} of its Chrome extensions, including UnfollowX Pro, GrowX and Unique PDF.`,
+  inBrief: `Shahriar Ahmed (full name Shahriar Ahmed Tushar) is a Bangladeshi biochemistry researcher and Web3 founder based in Rajshahi. Shahriar completed a B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021 to 2026), is now doing a Master’s there in cancer biology, and co-authored a 2026 paper in the Journal of Molecular Structure. Shahriar co-founded Unique Labs in 2019 and is now its Co-Founder & COO. Shahriar also developed all ${extensionsInWords} of its Chrome extensions, including UnfollowX Pro, GrowX and Unique PDF, and builds personal projects such as Hisab, an expense tracker, and SolHunter, a Solana research tool.`,
   paragraphs: [
     "I am Shahriar Ahmed Tushar, a Biochemistry and Molecular Biology researcher interested in understanding molecular mechanisms underlying disease and exploring how modern computational technologies can accelerate scientific discovery.",
     "I completed my B.Sc. (Hons) in Biochemistry & Molecular Biology at the University of Rajshahi (2021 to 2026), and I am now doing my Master’s there, with research rooted in cancer biology. In the lab I work with cell culture, SDS-PAGE, affinity chromatography, hemagglutination and MTT assays, qPCR and apoptosis analysis; on the computer, with density functional theory (DFT) and molecular docking. These are the methods behind our 2026 paper on an azo-hydrazone compound and the cancer protein Mcl-1.",
     "From July 2025 to September 2026 I was a research member of the Computational Biosciences and Chemistry Research Organization (CBCRO). Earlier, I served as Joint IT Secretary of the ASM Student Chapter at the University of Rajshahi.",
     `Alongside research, I co-founded Unique Labs in 2019. It began as Unique Tech, and I am its Co-Founder & COO. It is a Web3 growth and software company based in Dhaka: we run KOC (Key Opinion Consumer) and KOL campaigns, token launch marketing, consultancy, digital marketing, community management and blockchain development, and we have worked with ${partnerStats.total} partners, such as LBank, Gate, Bitget and Bybit. I also developed all ${extensionsInWords} of our own Chrome extensions: UnfollowX Pro, GrowX, Unique PDF, FrameShot, Twofold, Rowlio, ScoreX, XAICG and UniqueFarm. And I run a Telegram bot that sends daily current affairs to BCS exam candidates.`,
+    "I also build tools of my own, with the source code on GitHub: Hisab, a personal finance ledger that reads bKash and bank messages; SolHunter, a research engine for new Solana tokens; TG Cleaner, which clears out old Telegram groups; SF Scrapper, for researching followers on X; and a Telegram bot that turns Office files into PDF.",
     "I live and work in Rajshahi, Bangladesh, in English and Bangla.",
   ],
   focusAreas: [
@@ -594,7 +625,10 @@ export const about: {
   profile: [
     { label: "Full name", value: "Shahriar Ahmed Tushar" },
     { label: "Role", value: "Co-Founder & COO, Unique Labs" },
-    { label: "Developer of", value: "All 9 Unique Labs Chrome extensions" },
+    {
+      label: "Developer of",
+      value: `All ${extensions.length} Unique Labs Chrome extensions • ${personalProjects.length} personal projects`,
+    },
     { label: "Field", value: "Biochemistry & Molecular Biology" },
     { label: "Education", value: "B.Sc. (Hons) 2021 to 2026 • Master’s, ongoing" },
     { label: "Research Focus", value: "Cancer Biology • Molecular Research" },
@@ -610,12 +644,17 @@ export const about: {
         "Shahriar Ahmed, full name Shahriar Ahmed Tushar, is a biochemistry researcher at the University of Rajshahi and the Co-Founder & COO of Unique Labs, based in Rajshahi, Bangladesh. This website, shahriarahmed.net, is the official one; other people share the name, so look for “Tushar”, Rajshahi or Unique Labs to be sure it is the same person.",
     },
     {
+      question: "Is Shahriar Ahmed Tushar the same person as Shahriar Ahmed of Unique Labs?",
+      answer:
+        "Yes. Shahriar Ahmed Tushar is my full name, and the one on my publications. At Unique Labs and on this site I go by Shahriar Ahmed, and some research databases shorten it to Shahriar Tushar. My ORCID iD is 0009-0005-3432-7559.",
+    },
+    {
       question: "What is Unique Labs?",
       answer: `Unique Labs is a Web3 growth and software company based in Dhaka, Bangladesh, which I co-founded in 2019, first under the name Unique Tech. It offers KOC and KOL campaigns, consultancy, digital marketing and blockchain development, has worked with ${partnerStats.total} partners, and makes ${extensionsInWords} Chrome extensions, such as UnfollowX Pro, GrowX and Unique PDF, all of which I developed. Its website is www.uniquelabs.org.`,
     },
     {
       question: "Which products has Shahriar Ahmed developed?",
-      answer: `All ${extensionsInWords} of Unique Labs’ Chrome extensions: ${listNames(xExtensions)} for X (Twitter), and ${listNames(productivityExtensions)} for everyday work in the browser. Unique Labs publishes them, and each has a page on this site. I also run a Telegram bot that sends daily current affairs to BCS exam candidates.`,
+      answer: `All ${extensionsInWords} of Unique Labs’ Chrome extensions: ${listNames(xExtensions)} for X (Twitter), and ${listNames(productivityExtensions)} for everyday work in the browser. Unique Labs publishes them, and each has a page on this site. My own GitHub has ${personalProjectsInWords} personal projects: ${listNames(personalProjects)}. I also run a Telegram bot that sends daily current affairs to BCS exam candidates. Everything is listed at shahriarahmed.net/works.`,
     },
     {
       question: "What does Shahriar Ahmed research?",
@@ -682,6 +721,14 @@ export function developerFaq(product: string): FaqItem {
   };
 }
 
+/** "Who made …?" for a personal project, on its page and in llms-full.txt. */
+export function makerFaq(project: PersonalProject): FaqItem {
+  return {
+    question: `Who made ${project.name}?`,
+    answer: `${project.name} was built by ${person.name} (${person.fullName}), ${uniqueLabs.founderRole} of ${uniqueLabs.name}, as a personal project. The source code is on GitHub: ${prettyUrl(project.href)}.`,
+  };
+}
+
 /* ── Research ───────────────────────────────────────────────────────────── */
 /*  Current research stays confidential until it is published; the site     */
 /*  shows this placeholder instead of project details.                       */
@@ -736,6 +783,30 @@ export const researchIntro: ProseCopy = {
     },
   ],
 };
+
+const [firstPaper] = publications;
+
+/** Questions about the research, answered on /research. */
+export const researchFaq: FaqItem[] = [
+  {
+    question: "What has Shahriar Ahmed Tushar published?",
+    answer: `One journal paper so far: “${firstPaper.title}”, in the ${firstPaper.journal} (volume ${firstPaper.volume}, article ${firstPaper.articleNumber}), published on ${firstPaper.published?.label} with ${numberWord((firstPaper.authors?.length ?? 1) - 1)} co-authors. The same paper is on SSRN as a preprint.`,
+  },
+  {
+    question: "Where can I read the paper?",
+    answer: `The published version is at ${prettyUrl(firstPaper.url)}, and the preprint is at ${prettyUrl(firstPaper.preprint?.url ?? "")}. A plain-language explainer is on this site.`,
+  },
+  {
+    question: "What is Shahriar Ahmed Tushar’s ORCID iD?",
+    answer:
+      "0009-0005-3432-7559. My ORCID and Google Scholar profiles are linked on this page and on the Contact page.",
+  },
+  {
+    question: "What is Shahriar Ahmed researching now?",
+    answer:
+      "Cancer biology, for a Master’s in Biochemistry & Molecular Biology at the University of Rajshahi. The details stay confidential until the work is published.",
+  },
+];
 
 /** The company's story, on /unique-labs. */
 export const uniqueLabsStory: ProseCopy = {
@@ -820,24 +891,47 @@ export const projects: Project[] = [
     icon: "puzzle",
   },
   {
-    id: "telegram-bots",
-    name: "Telegram Bots",
-    description: "Bots that bring useful, timely content straight into a Telegram chat.",
-    categories: ["Automation", "Tools"],
-    technologies: ["Telegram", "Automation"],
+    // Facts and pages: see data/personal-projects.ts.
+    id: "personal-projects",
+    name: "Personal Projects",
+    description:
+      "Tools I built outside Unique Labs, with the source code on GitHub: a finance ledger, a token research engine, and helpers for Telegram and X.",
+    categories: ["AI", "Web", "Automation", "Tools"],
+    technologies: ["Python", "TypeScript", "JavaScript", "Kotlin"],
     status: null,
+    items: personalProjects,
+    itemNoun: "project",
+    wide: true,
+    links: { github: "https://github.com/fr-ost", demo: null },
+    icon: "code",
+  },
+  {
+    id: "telegram-bots",
+    name: "Telegram Bot",
+    description: "A bot that brings the day’s news to BCS exam candidates, as study notes.",
+    categories: ["AI", "Automation", "Tools"],
+    technologies: ["Python", "Telegram", "GitHub Actions"],
+    status: null,
+    details: [
+      { label: "Every day", value: "Up to 8 stories in Bangla, at 8 AM" },
+      { label: "Practice", value: "Three MCQs as Telegram quizzes" },
+      { label: "To keep", value: "A PDF copy with a one-page revision sheet" },
+      { label: "Fridays", value: "The week’s revision, with 10 more MCQs" },
+      { label: "Monthly", value: "A PDF of last month, on the 1st" },
+    ],
     items: [
       {
         name: "Newspaper Brief Daily for BCS",
         slug: "bcs-newspaper-brief",
         description:
-          "Daily current affairs for BCS exam preparation: notes in Bangla and three MCQs, delivered every day at 8 AM.",
+          "Daily current affairs for BCS exam preparation: notes in Bangla, three MCQs and a PDF every day at 8 AM, and a revision every Friday.",
         href: "https://t.me/BCSNWZ_bot",
         linkLabel: "@BCSNWZ_bot",
         icon: "/images/bcs-news/bcs-news-icon.webp",
       },
     ],
     itemNoun: "bot",
+    wide: true,
     links: { github: null, demo: null },
     icon: "bot",
   },
@@ -853,6 +947,7 @@ export const archivedProjects: ArchivedProject[] = [
     kind: "AI web platform",
     description: "AI-assisted crypto market analysis that turned market data into trading signals.",
     icon: "chart",
+    sourceCode: "https://github.com/fr-ost/SIGNOVA",
   },
   {
     id: "smart-follower-checker",
@@ -929,9 +1024,10 @@ export const experience: ExperienceEntry[] = [
     organization: "Unique Labs & independent projects",
     categories: ["Technology", "Projects"],
     period: null,
-    description: `Developed a daily BCS Telegram bot and all ${extensionsInWords} of Unique Labs’ Chrome extensions: UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio. The extensions help people grow an X (Twitter) account and get everyday work done in the browser. Earlier built Signova, an AI-assisted crypto market analysis platform, now discontinued.`,
+    description: `Developed a daily BCS Telegram bot and all ${extensionsInWords} of Unique Labs’ Chrome extensions: UnfollowX Pro, GrowX, ScoreX, XAICG, UniqueFarm, Unique PDF, FrameShot, Twofold and Rowlio. Built ${personalProjectsInWords} personal projects from ${personalProjectsPeriod}, with the source code on GitHub: ${listNames(personalProjects)}. Earlier built Signova, an AI-assisted crypto market analysis platform, now discontinued.`,
     links: [
       { label: "Projects", href: pages.projects.href },
+      { label: "All works", href: pages.works.href },
       { label: "The BCS Telegram bot", href: pages.bcsBot.href },
       { label: "About Unique Labs", href: pages.uniqueLabs.href },
     ],

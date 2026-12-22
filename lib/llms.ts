@@ -1,3 +1,5 @@
+import { bcsBot, bcsBotContents, bcsBotFaqs, bcsBotMethod, bcsBotPrivacy } from "@/data/bcs-bot";
+import { personalProjects } from "@/data/personal-projects";
 import {
   about,
   archivedProjects,
@@ -5,10 +7,11 @@ import {
   disambiguation,
   education,
   experience,
+  makerFaq,
   pages,
   person,
-  projects,
   publications,
+  researchFaq,
   researchIntro,
   site,
   socials,
@@ -30,7 +33,8 @@ import {
   uniqueLabsFaq,
   uniqueLabsInBrief,
 } from "@/data/unique-labs";
-import { absolute } from "@/lib/json-ld";
+import { websites } from "@/data/works";
+import { absolute, alternateNames } from "@/lib/json-ld";
 import { formatUpdated, pageUpdatedAt, siteUpdatedAt } from "@/lib/lastmod";
 import { contentPages } from "@/lib/pages";
 import type { FaqItem, ProjectItem } from "@/lib/types";
@@ -76,10 +80,12 @@ const keyFacts = () => {
   const completed = education.filter((entry) => entry.status === "Completed");
   return [
     `- Name: ${person.name} (full name ${person.fullName})`,
-    `- Also known as: ${[person.fullName, ...(person.nameBn ? [person.nameBn] : [])].join(", ")}`,
+    `- Also known as: ${alternateNames.join(", ")}`,
     `- Based in: ${person.location.city}, ${person.location.country}`,
     `- Role: ${person.jobTitle} of ${uniqueLabs.name} (co-founded ${uniqueLabs.founded}${uniqueLabs.formerName ? `, first as ${uniqueLabs.formerName}` : ""}): ${absolute(pages.uniqueLabs.href)}`,
     `- Developer of: all ${extensions.length} ${uniqueLabs.name} Chrome extensions (${listNames(extensions)}): ${absolute(pages.projects.href)}`,
+    `- Personal projects: ${listNames(personalProjects)}, and the Telegram bot ${bcsBot.name} (${bcsBot.username})`,
+    `- Every work in one list: ${absolute(pages.works.href)}`,
     `- Field: ${person.field}, ${person.institution}`,
     ...completed.map(
       (entry) =>
@@ -90,7 +96,7 @@ const keyFacts = () => {
       : []),
     ...publications.map(
       (publication) =>
-        `- Publication: ${publication.title ?? publication.doi}${publication.journal ? `, ${publication.journal}` : ""}${publication.published ? ` (${publication.published.label})` : ""}. DOI ${publication.doi}`,
+        `- Publication: ${publication.title ?? publication.doi}${publication.journal ? `, ${publication.journal}` : ""}${publication.published ? ` (${publication.published.label})` : ""}. DOI ${publication.doi}${publication.preprint ? `. ${publication.preprint.label}: DOI ${publication.preprint.doi}` : ""}`,
     ),
     `- Official website: ${site.url}. Other people share the name; look for "Tushar", Rajshahi or Unique Labs.`,
   ];
@@ -160,19 +166,27 @@ export function buildLlmsTxt(): string {
       return `- ${item.name}${item.status ? ` (${item.status})` : ""}: ${item.tagline ?? item.description} (${links.join("; ")})`;
     }),
     "",
-    "## Other projects",
+    "## Personal projects",
     "",
-    ...projects
-      .filter((project) => !project.items?.some((item) => extensions.includes(item)))
-      .flatMap((project) => [
-        `- ${project.name}: ${project.description}`,
-        ...(project.items ?? []).map((item) => {
-          const link = item.page ? absolute(item.page.href) : item.href;
-          return `  - ${item.name}${link ? ` (${link})` : ""}: ${item.description}`;
-        }),
-      ]),
+    `Built by ${person.name} outside ${uniqueLabs.name}. The source code of each is on GitHub.`,
+    "",
+    ...personalProjects.map(
+      (project) =>
+        `- ${project.name} (${project.kind}): ${project.tagline} (on this site: ${absolute(`/projects/${project.slug}`)}${updatedNote(`/projects/${project.slug}`)}; source code: ${project.href})`,
+    ),
+    "",
+    "## Telegram bot and archived projects",
+    "",
+    `- ${bcsBot.name} (${bcsBot.username}): ${pages.bcsBot.description} (on this site: ${absolute(pages.bcsBot.href)}${updatedNote(pages.bcsBot.href)}; Telegram: ${bcsBot.url})`,
     ...archivedProjects.map(
-      (project) => `- ${project.name} (discontinued): ${project.description}`,
+      (project) => `- ${project.name} (${project.kind}, discontinued): ${project.description}`,
+    ),
+    "",
+    "## Websites",
+    "",
+    ...websites.map(
+      (website) =>
+        `- ${website.name}: ${website.description} (${website.href === "/" ? site.url : website.href})`,
     ),
     "",
     "## Publications",
@@ -183,6 +197,7 @@ export function buildLlmsTxt(): string {
         publication.journal,
         publication.published?.label,
         publication.url,
+        publication.preprint ? `${publication.preprint.label}: ${publication.preprint.url}` : null,
         publication.explainer ? `explained: ${absolute(publication.explainer.href)}` : null,
       ]
         .filter(Boolean)
@@ -266,6 +281,9 @@ export function buildLlmsFullTxt(): string {
           : null,
         publication.published ? `Published ${publication.published.label}.` : null,
         `DOI: ${publication.doi} (${publication.url}).`,
+        publication.preprint
+          ? `${publication.preprint.label}: ${publication.preprint.doi} (${publication.preprint.url}).`
+          : null,
       ]
         .filter(Boolean)
         .join(" "),
@@ -275,6 +293,9 @@ export function buildLlmsFullTxt(): string {
         ? [`Plain-language explainer: ${absolute(publication.explainer.href)}`, ""]
         : []),
     ]),
+    "### Questions about the research",
+    "",
+    ...researchFaq.flatMap((faq) => [`Q: ${faq.question}`, `A: ${faq.answer}`, ""]),
     `## ${uniqueLabs.name}`,
     "",
     `${source(pages.uniqueLabs.href)} · Company website: ${uniqueLabs.website}`,
@@ -349,6 +370,47 @@ export function buildLlmsFullTxt(): string {
     }),
     `${unfollowX.name} was formerly called ${unfollowX.formerName}.`,
     "",
+    "## Personal projects",
+    "",
+    `Built by ${person.name} outside ${uniqueLabs.name}. The source code of each is on GitHub.`,
+    "",
+    ...personalProjects.flatMap((project) => {
+      const { detail } = project;
+      const href = `/projects/${project.slug}`;
+      return [
+        `### ${project.name} (${project.kind})`,
+        "",
+        `Developer: ${person.name}. Runs on: ${project.platform}. Built with: ${project.stack.join(", ")}.`,
+        "",
+        `Page: ${absolute(href)}${updatedNote(href)} · Source code: ${project.href}`,
+        "",
+        detail.whatIs,
+        "",
+        ...(detail.audience ? [`Who it is for: ${detail.audience}.`, ""] : []),
+        absoluteLinks(detail.description),
+        "",
+        "Features:",
+        ...detail.features.map((feature) => `- ${feature.title}: ${feature.description}`),
+        "",
+        ...[makerFaq(project), ...(detail.faqs ?? [])].flatMap((faq) => [
+          `Q: ${faq.question}`,
+          `A: ${faq.answer}`,
+          "",
+        ]),
+      ];
+    }),
+    `## ${bcsBot.name}, a Telegram bot`,
+    "",
+    source(pages.bcsBot.href),
+    "",
+    `Telegram: ${bcsBot.username} (${bcsBot.url}). Developer: ${person.name}.`,
+    "",
+    ...bcsBotContents.map((item) => `- ${item.title} ${item.text}`),
+    "",
+    ...bcsBotMethod.flatMap((paragraph) => [paragraph, ""]),
+    `Privacy: ${bcsBotPrivacy}`,
+    "",
+    ...bcsBotFaqs.flatMap((faq) => [`Q: ${faq.question}`, `A: ${faq.answer}`, ""]),
     "## Profiles",
     "",
     ...profileLines(),

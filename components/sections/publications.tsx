@@ -53,6 +53,22 @@ function PublicationCard({
       value: <time dateTime={published.dateTime}>{published.label}</time>,
     });
   }
+  if (publication.preprint) {
+    meta.push({
+      label: "Preprint",
+      value: (
+        <a
+          href={publication.preprint.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tap font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+        >
+          {publication.preprint.label}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ),
+    });
+  }
   if (publication.presentedAt) {
     meta.push({
       label: "Presented at",

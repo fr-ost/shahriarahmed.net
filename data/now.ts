@@ -9,8 +9,14 @@
  */
 
 import type { Link } from "@/lib/types";
+import {
+  personalProjects,
+  personalProjectsInWords,
+  personalProjectsPeriod,
+} from "./personal-projects";
+import { listNames } from "./products";
 
-export const nowUpdated = { label: "21 December 2026", dateTime: "2026-12-21" };
+export const nowUpdated = { label: "22 December 2026", dateTime: "2026-12-22" };
 
 export interface NowItem {
   title: string;
@@ -36,13 +42,18 @@ export const now: NowItem[] = [
   },
   {
     title: "A daily brief for BCS candidates",
-    text: "Sending current affairs notes in Bangla and three MCQs every morning at 8 AM through the @BCSNWZ_bot Telegram bot.",
+    text: "Sending current affairs notes in Bangla, three MCQs and a PDF every morning at 8 AM, Bangladesh time, through the @BCSNWZ_bot Telegram bot.",
     link: { label: "The bot", href: "/projects/bcs-newspaper-brief" },
   },
 ];
 
 /** Recently finished, for context. */
 export const recently: NowItem[] = [
+  {
+    title: `Built ${personalProjectsInWords} projects of my own`,
+    text: `${listNames(personalProjects)}, from ${personalProjectsPeriod}. The source code is on GitHub.`,
+    link: { label: "All works", href: "/works" },
+  },
   {
     title: "Completed my B.Sc. (Hons)",
     text: "Biochemistry & Molecular Biology, University of Rajshahi, 2021 to 2026.",

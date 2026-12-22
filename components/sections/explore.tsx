@@ -10,6 +10,7 @@ import {
   publications,
   web3Experience,
 } from "@/data/portfolio";
+import { works } from "@/data/works";
 import { contentPages } from "@/lib/pages";
 import type { PageMeta } from "@/lib/types";
 import { cn, pad2 } from "@/lib/utils";
@@ -35,6 +36,8 @@ function statFor(page: PageMeta): string {
       return count(publications.length, "publication");
     case pages.projects.href:
       return projectsStat();
+    case pages.works.href:
+      return count(works.length, "work");
     case pages.experience.href:
       return count(experience.length, "entry", "entries");
     case pages.web3.href:

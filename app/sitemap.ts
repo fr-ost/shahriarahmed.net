@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { personalProjects } from "@/data/personal-projects";
 import { pages, person } from "@/data/portfolio";
 import { productDetails } from "@/data/product-details";
 import { sortedPosts } from "@/data/posts";
@@ -26,7 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...extra,
     };
   };
-  const products = extensions.filter((item) => item.slug);
+  const products = [
+    ...extensions.map((item) => ({
+      slug: item.slug,
+      detail: item.slug ? productDetails[item.slug] : undefined,
+    })),
+    ...personalProjects,
+  ].filter((item) => item.slug);
 
   return [
     entry("/", { images: [portrait] }),
@@ -34,12 +41,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(pages.uniqueLabs.href),
     ...contentPages.map((page) => entry(page.href)),
     entry(pages.researchPaper.href),
-    ...products.map((item) => {
-      const detail = item.slug ? productDetails[item.slug] : undefined;
+    ...products.map(({ slug, detail }) => {
       const images = [detail?.cover, ...(detail?.screenshots ?? [])]
         .filter((image) => image !== undefined)
         .map((image) => absolute(image.src));
-      return entry(`/projects/${item.slug}`, images.length ? { images } : {});
+      return entry(`/projects/${slug}`, images.length ? { images } : {});
     }),
     entry(pages.bcsBot.href),
     ...sortedPosts.map((post) =>

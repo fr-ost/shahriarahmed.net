@@ -335,6 +335,20 @@ export default function PaperExplainerPage() {
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </p>
+                {paper.preprint ? (
+                  <p className="mt-4 text-sm">
+                    <span className="eyebrow block text-faint">Preprint</span>
+                    <a
+                      href={paper.preprint.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tap mt-1 inline-block break-all font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+                    >
+                      {paper.preprint.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </p>
+                ) : null}
               </div>
             </div>
           </aside>

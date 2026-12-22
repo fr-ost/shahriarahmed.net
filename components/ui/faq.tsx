@@ -25,6 +25,7 @@ export function FaqList({
       {items.map((item) => (
         <div
           key={item.question}
+          lang={item.lang}
           className={cn(
             "grid grid-cols-1",
             split ? "gap-3 py-7 lg:grid-cols-12 lg:gap-12" : "gap-2 py-6",

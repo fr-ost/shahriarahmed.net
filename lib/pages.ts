@@ -9,6 +9,7 @@ import type { PageMeta } from "@/lib/types";
 export const contentPages: PageMeta[] = [
   pages.research,
   pages.projects,
+  pages.works,
   pages.experience,
   pages.web3,
   ...(posts.length > 0 ? [pages.blog] : []),

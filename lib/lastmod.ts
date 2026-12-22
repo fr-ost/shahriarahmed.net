@@ -1,5 +1,6 @@
 import { dmcaUpdated, privacyUpdated } from "@/data/legal";
 import { nowUpdated } from "@/data/now";
+import { personalProjects } from "@/data/personal-projects";
 import { pages, site } from "@/data/portfolio";
 import { productDetails } from "@/data/product-details";
 import { unfollowXPrivacyUpdated } from "@/data/unfollowx";
@@ -10,7 +11,8 @@ import { unfollowXPrivacyUpdated } from "@/data/unfollowx";
  *
  * The dates are written in the data, next to the content they describe:
  * `updatedAt` on each page in data/portfolio.ts (and `site.updatedAt` for
- * the homepage), `updatedAt` on each product in data/product-details.ts,
+ * the homepage), `updatedAt` on each product in data/product-details.ts
+ * and each project in data/personal-projects.ts,
  * and the dates the /now and legal pages already show. Change a page's
  * date when its content changes. Never use the build or deploy time:
  * search engines learn to ignore a date that moves on every deploy.
@@ -26,6 +28,9 @@ const byHref = new Map<string, string>([
   [pages.dmca.href, dmcaUpdated.dateTime],
   [pages.unfollowXPrivacy.href, unfollowXPrivacyUpdated.dateTime],
   ...Object.entries(productDetails).flatMap(([slug, detail]): [string, string][] =>
+    detail.updatedAt ? [[`/projects/${slug}`, detail.updatedAt]] : [],
+  ),
+  ...personalProjects.flatMap(({ slug, detail }): [string, string][] =>
     detail.updatedAt ? [[`/projects/${slug}`, detail.updatedAt]] : [],
   ),
 ]);

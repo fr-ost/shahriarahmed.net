@@ -147,3 +147,30 @@ Where the plan was unclear, I chose the safest option:
 - `docs/seo-geo/CONTENT_PLAN.md` and `drafts/`: posts
 - `scripts/seo-check.mjs`, `scripts/check-host.mjs`, `scripts/indexnow.mjs`
 - `.github/workflows/indexnow.yml`
+
+## Update, 22 December 2026: every work on the site
+
+Asked for: "do maximum seo and geo", and all works added.
+
+**Added**
+
+- `/works`: all 25 works in one list, with ItemList markup.
+- Pages for five personal projects: Hisab, SolHunter, TG Cleaner, SF
+  Scrapper and PDF Converter Bot, with covers, screenshots made from
+  invented data, FAQs, and SoftwareApplication and SoftwareSourceCode markup.
+- The BCS bot page rewritten from the bot's README, with a section in Bangla.
+- The SSRN preprint of the paper, a research FAQ, and the Semantic Scholar
+  and OpenAlex author pages in the Person markup.
+- Links to the public source code of Signova and four websites.
+
+**Corrected**
+
+- GrowX: the trial is 14 days, and the free plan has the Slow pace.
+- Rowlio: linked to its Chrome Web Store listing.
+
+**Search check** (not on Google itself): the site did not come up for
+"Shahriar Ahmed" or "Shahriar Ahmed Tushar". Nobody else in the results
+uses the full name, so that one is realistic. The short name is shared
+with a cricketer and many others. The main thing in the way is still step
+1 of `OFFSITE_CHECKLIST.md`: every page names the bare domain as its
+address, and the bare domain redirects to www.

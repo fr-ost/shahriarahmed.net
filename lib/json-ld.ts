@@ -9,6 +9,7 @@ import {
   socials,
   uniqueLabs,
 } from "@/data/portfolio";
+import { personalProjects } from "@/data/personal-projects";
 import { extensions, listNames } from "@/data/products";
 import { companyFacts, companySite, founder, leadership, services } from "@/data/unique-labs";
 import { pageUpdatedAt } from "@/lib/lastmod";
@@ -18,9 +19,11 @@ import type {
   FaqItem,
   ImageAsset,
   PageMeta,
+  PersonalProject,
   ProductDetail,
   ProjectItem,
 } from "@/lib/types";
+import { isExternalHref } from "@/lib/utils";
 
 /**
  * schema.org structured data (JSON-LD). Every page describes itself and
@@ -49,8 +52,21 @@ function portraitNode() {
   };
 }
 
-/** Other names for the person: the full name, and the Bengali one once set. */
-const alternateNames = [person.fullName, ...(person.nameBn ? [person.nameBn] : [])];
+/** Other names for the person: the full name, how databases shorten it, and the Bengali one once set. */
+export const alternateNames = [
+  person.fullName,
+  ...person.indexedAs,
+  ...(person.nameBn ? [person.nameBn] : []),
+];
+
+/**
+ * The person's pages in research databases, found by the paper's DOI and the
+ * ORCID iD. For machines only: they repeat what Scholar and ORCID show.
+ */
+const researchDatabases = [
+  "https://www.semanticscholar.org/author/2430392126",
+  "https://openalex.org/A5124903136",
+];
 
 /** Wikipedia pages that identify institutions unambiguously. */
 const institutionSameAs: Record<string, string> = {
@@ -128,6 +144,7 @@ export function personNode() {
       .filter((social) => social.id !== "email" && social.href)
       .map((social) => social.href),
     ...(uniqueLabs.founderProfile ? [uniqueLabs.founderProfile] : []),
+    ...researchDatabases,
   ];
   const orcid = socials.find((social) => social.id === "orcid");
   const completed = education.filter((entry) => entry.status === "Completed");
@@ -157,7 +174,7 @@ export function personNode() {
       {
         "@type": "Occupation",
         name: "Chrome Extension Developer",
-        description: `Developed all ${extensions.length} of ${uniqueLabs.name}’ Chrome extensions: ${listNames(extensions)}.`,
+        description: `Developed all ${extensions.length} of ${uniqueLabs.name}’ Chrome extensions: ${listNames(extensions)}. Personal projects: ${listNames(personalProjects)}.`,
       },
       {
         "@type": "Occupation",
@@ -284,6 +301,7 @@ export function faqNode(items: FaqItem[], href: string) {
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
+      ...(item.lang ? { inLanguage: item.lang } : {}),
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
   };
@@ -311,6 +329,23 @@ export function articleNodes() {
       headline: publication.title,
       url: publication.url,
       sameAs: publication.url,
+      ...(publication.preprint
+        ? {
+            isBasedOn: {
+              "@type": "ScholarlyArticle",
+              "@id": publication.preprint.url,
+              headline: publication.title,
+              name: publication.preprint.label,
+              url: publication.preprint.url,
+              creativeWorkStatus: "Preprint",
+              identifier: {
+                "@type": "PropertyValue",
+                propertyID: "DOI",
+                value: publication.preprint.doi,
+              },
+            },
+          }
+        : {}),
       identifier: { "@type": "PropertyValue", propertyID: "DOI", value: publication.doi },
       author: publication.authors
         ? publication.authors.map((name) =>
@@ -415,6 +450,70 @@ export function productNode(item: ProjectItem, detail: ProductDetail | undefined
     author: { "@id": ids.person },
     creator: { "@id": ids.person },
     publisher: { "@type": "Organization", "@id": ids.organization, name: uniqueLabs.name },
+  };
+}
+
+/**
+ * A personal project, as the application and its public source code. Only the
+ * person is named as its maker: Unique Labs does not publish these.
+ */
+export function personalProjectNodes(project: PersonalProject, href: string) {
+  const url = absolute(href);
+  const softwareId = `${url}#software`;
+  const { detail } = project;
+  return [
+    {
+      "@type": "SoftwareApplication",
+      "@id": softwareId,
+      name: project.name,
+      description: project.description,
+      url,
+      sameAs: [project.href],
+      ...(project.icon ? { image: absolute(project.icon) } : {}),
+      applicationCategory: project.applicationCategory,
+      applicationSubCategory: project.kind,
+      operatingSystem: project.operatingSystem,
+      featureList: detail.features.map((feature) => feature.title),
+      ...(detail.screenshots?.length
+        ? { screenshot: detail.screenshots.map((shot) => absolute(shot.src)) }
+        : {}),
+      ...(detail.audience
+        ? { audience: { "@type": "Audience", audienceType: detail.audience } }
+        : {}),
+      author: { "@id": ids.person },
+      creator: { "@id": ids.person },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${url}#source`,
+      name: `${project.name} source code`,
+      url: project.href,
+      codeRepository: project.href,
+      programmingLanguage: project.languages,
+      dateCreated: project.started,
+      dateModified: project.updated,
+      targetProduct: { "@id": softwareId },
+      author: { "@id": ids.person },
+    },
+  ];
+}
+
+/** The works a page lists, in order. Works without an address have a name only. */
+export function workListNode(
+  items: { name: string; href?: string | null }[],
+  { href, name }: { href: string; name: string },
+) {
+  return {
+    "@type": "ItemList",
+    "@id": `${absolute(href)}#list`,
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      ...(item.href ? { url: isExternalHref(item.href) ? item.href : absolute(item.href) } : {}),
+    })),
   };
 }
 

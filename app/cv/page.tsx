@@ -18,6 +18,7 @@ import {
   socials,
   uniqueLabs,
 } from "@/data/portfolio";
+import { personalProjects } from "@/data/personal-projects";
 import { extensions, listNames } from "@/data/products";
 import { partnerStats, services, tier1Partners } from "@/data/unique-labs";
 import { getCvLink } from "@/lib/cv";
@@ -243,6 +244,7 @@ export default function CvPage() {
                     Telegram: {bots.map((item) => `${item.name} (${item.linkLabel})`).join(", ")}.
                   </p>
                 ) : null}
+                <p className="mt-1.5">Personal projects: {listNames(personalProjects)}.</p>
               </Entry>
             </CvSection>
           ) : null}

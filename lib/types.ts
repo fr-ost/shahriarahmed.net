@@ -141,6 +141,8 @@ export interface Publication {
   /** Publication date, e.g. { label: "17 April 2026", dateTime: "2026-04-17" }. */
   published: { label: string; dateTime: string } | null;
   abstract: string | null;
+  /** An earlier public version of the paper, e.g. on SSRN. */
+  preprint?: { label: string; doi: string; url: string };
   /** Conference or event where the work was presented, if any. */
   presentedAt: string | null;
   /** A page on this site that explains the paper in plain language. */
@@ -198,9 +200,40 @@ export interface ProductDetail {
   support?: string;
   cover?: ImageAsset;
   screenshots?: (ImageAsset & { caption?: string })[];
+  /** A line under the screenshots' heading, e.g. that their data is made up. */
+  screenshotsNote?: string;
   faqs?: FaqItem[];
   /** When this product's page last changed, YYYY-MM-DD (see lib/lastmod.ts). */
   updatedAt?: string;
+}
+
+/**
+ * A project of my own, outside the Unique Labs products, with its source code
+ * on GitHub (`href`). See data/personal-projects.ts.
+ */
+export interface PersonalProject extends ProjectItem {
+  slug: string;
+  /** The public repository on GitHub. */
+  href: string;
+  /** What it is, e.g. "Telegram bot". */
+  kind: string;
+  seoTitle: string;
+  seoDescription: string;
+  tagline: string;
+  /** Where it runs, e.g. "Web and Android". */
+  platform: string;
+  /** What it is built with: languages, frameworks and services. */
+  stack: string[];
+  /** Programming languages, for structured data. */
+  languages: string[];
+  /** schema.org values: "FinanceApplication", "Web, Android". */
+  applicationCategory: string;
+  operatingSystem: string;
+  /** First and latest commit on GitHub, YYYY-MM-DD. */
+  started: string;
+  updated: string;
+  /** What its page says, in the same shape as a product's. */
+  detail: ProductDetail;
 }
 
 export interface Project {
@@ -220,6 +253,8 @@ export interface Project {
   items?: ProjectItem[];
   /** Singular noun for `items`, e.g. "bot" (shown as "03 bots"). */
   itemNoun?: string;
+  /** Give the card on /projects the full width of the grid. */
+  wide?: boolean;
   links: {
     github: string | null;
     demo: string | null;
@@ -240,6 +275,8 @@ export interface ArchivedProject {
   /** One short sentence. */
   description: string;
   icon: IconKey;
+  /** Its public repository, if there is one. */
+  sourceCode?: string;
 }
 
 export type ExperienceCategory =
@@ -342,6 +379,8 @@ export interface Partner {
 export interface FaqItem {
   question: string;
   answer: string;
+  /** Set when the question is not in English, e.g. "bn". */
+  lang?: string;
 }
 
 export interface UniqueLabsInfo {

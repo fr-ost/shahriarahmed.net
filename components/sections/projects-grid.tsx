@@ -29,6 +29,7 @@ export function ProjectsGrid({ projects, categories }: ProjectsGridProps) {
   ];
   const visible =
     filter === "All" ? projects : projects.filter((project) => project.categories.includes(filter));
+  const halfWidth = visible.filter((project) => !project.wide);
 
   return (
     <div>
@@ -77,8 +78,9 @@ export function ProjectsGrid({ projects, categories }: ProjectsGridProps) {
 
       <ul key={filter} className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
         {visible.map((project, index) => {
-          // With an odd number of cards, the first one spans both columns.
-          const wide = visible.length % 2 === 1 && index === 0;
+          // With an odd number of half-width cards, their first one spans both columns.
+          const wide =
+            project.wide || (halfWidth.length % 2 === 1 && project.id === halfWidth[0].id);
           return (
             <Reveal
               as="li"
@@ -96,7 +98,7 @@ export function ProjectsGrid({ projects, categories }: ProjectsGridProps) {
   );
 }
 
-/** Projects that are no longer running: small boxes, without links. */
+/** Projects that are no longer running: small boxes, linked to their code if it is public. */
 export function ArchivedProjects({ projects }: { projects: ArchivedProject[] }) {
   return (
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -116,6 +118,18 @@ export function ArchivedProjects({ projects }: { projects: ArchivedProject[] }) 
               </h3>
               <p className="mt-0.5 text-xs text-faint">{project.kind} · Discontinued</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
+              {project.sourceCode ? (
+                <a
+                  href={project.sourceCode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(itemLinkClass, "mt-2.5")}
+                >
+                  Source code
+                  <ExternalArrow />
+                  <span className="sr-only">: {project.name} (opens in a new tab)</span>
+                </a>
+              ) : null}
             </div>
           </li>
         );
@@ -220,9 +234,14 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
       </div>
 
       {items.length > 0 ? (
-        <ul className="mt-6 divide-y divide-line border-t border-line">
+        <ul
+          className={cn(
+            "mt-6 grid grid-cols-1",
+            wide && items.length > 1 && "md:grid-cols-2 md:gap-x-12",
+          )}
+        >
           {items.map((item) => (
-            <li key={item.name} className="py-4 last:pb-0">
+            <li key={item.name} className="border-t border-line py-4 last:pb-0">
               <h3 className="flex items-center gap-3 text-[0.9375rem] font-semibold leading-snug tracking-tight text-fg">
                 {hasItemIcons ? (
                   item.icon ? (

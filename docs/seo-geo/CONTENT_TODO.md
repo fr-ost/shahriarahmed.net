@@ -59,9 +59,12 @@ and links. These are the gaps. They live in `experience` and
 - **Obatoclax wording:** the explainer calls obatoclax "a preclinical
   drug". Obatoclax was tested in clinical trials. Check the paper's own
   wording and change the explainer if needed.
-- **BCS bot:** the time zone of "8 AM" (Bangladesh time?), whether the bot
-  is free, and what the bot stores about subscribers. With those, the
-  bot page can say more under "Privacy" and in its FAQ.
+- **BCS bot:** its page now follows the bot's README (Bangladesh time, what
+  it stores, its sources). Still open: whether to call it free, since no
+  price is written anywhere. Please also read the Bangla text in
+  `data/bcs-bot.ts` (`bcsBotBangla`): I wrote all of it except the first line.
+- **BCS bot's source code:** the site does not link to it yet. Go through
+  "Public or private" in the bot's README before adding the link.
 - **Page dates:** every page now has an `updatedAt` in the data. Pages
   whose text changed in this task are dated 21 December 2026. The nine
   product pages keep 20 December 2026 (their last real content change);
@@ -70,7 +73,20 @@ and links. These are the gaps. They live in `experience` and
   edits (dashes to colons). Its "Last updated" date was left as it was,
   because the policy itself did not change.
 
-## 5. Carried over from earlier work
+## 5. Personal projects
+
+The five are in `data/personal-projects.ts`, with facts from their READMEs.
+
+- [ ] They are called "personal projects" because they are on your GitHub
+      and not on the Unique Labs website. Tell me if any of them belongs
+      to Unique Labs.
+- [ ] If Hisab or SolHunter runs somewhere other people can use it, send
+      the address. The pages only link to the source code.
+- [ ] None of the five repositories has a licence, so the site says
+      "source code on GitHub", not "open source". Add a licence if you
+      want to call them open source.
+
+## 6. Carried over from earlier work
 
 These were open before this task and are still open:
 
@@ -81,7 +97,7 @@ These were open before this task and are still open:
 - [ ] Facts for product case studies (users, ratings, launch dates).
 - [ ] The draft insight article from the earlier SEO work.
 
-## 6. Drafts
+## 7. Drafts
 
 Two blog drafts are in `docs/seo-geo/drafts/`. Fill in every
 `[OWNER INPUT: …]`, add citations to the Mcl-1 draft, then publish as

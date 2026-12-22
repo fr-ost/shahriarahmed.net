@@ -126,7 +126,7 @@ export const productDetails: Record<string, ProductDetail> = {
       "GrowX is an all-in-one X (Twitter) growth extension for Chrome. It combines smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup in one tool. It is free, with an optional Premium plan, and it is built by Unique Labs.",
     audience: "Creators and brands growing on X (Twitter)",
     description:
-      "GrowX is the all-in-one X (Twitter) growth tool for Chrome: smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup, in one extension.\n\n### Free forever, with an optional Premium\n\nThe free plan includes the Safe and Balanced auto-follow paces, sources and core filters, and scheduling with up to 10 posts waiting. Premium adds faster paces and more room, with a free 30-day trial and no credit card required.",
+      "GrowX is the all-in-one X (Twitter) growth tool for Chrome: smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup, in one extension.\n\n### Free forever, with an optional Premium\n\nThe free plan includes auto follow at the Slow pace (about 100 a day), core filters, scheduling with up to 10 posts waiting, analytics for your latest 30 posts and 7 days of follower history. Premium adds the faster paces and more room, with a free 14-day trial and no credit card required.",
     features: [
       {
         title: "Smart auto follow",
@@ -188,12 +188,12 @@ export const productDetails: Record<string, ProductDetail> = {
       {
         question: "Is GrowX free?",
         answer:
-          "Yes. The free plan includes the Safe and Balanced auto-follow paces, sources and core filters, and scheduling with up to 10 posts waiting.",
+          "Yes, the free plan is free forever. It includes auto follow at the Slow pace (about 100 a day), core filters, scheduling with up to 10 posts waiting, analytics for your latest 30 posts and 7 days of follower history.",
       },
       {
         question: "What does GrowX Premium add?",
         answer:
-          "Premium adds faster paces and more room. It has a free 30-day trial and no credit card is required.",
+          "Premium adds the faster paces and more room. New accounts can try it free for 14 days, and no credit card is required.",
       },
       {
         question: "What tools are included?",
@@ -201,7 +201,7 @@ export const productDetails: Record<string, ProductDetail> = {
           "Smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup.",
       },
     ],
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-22",
   },
   "unique-pdf": {
     pricing: "FREE",
@@ -557,7 +557,7 @@ export const productDetails: Record<string, ProductDetail> = {
           "Yes. Pagination, infinite scroll and batch runs over a list of URLs are always started by you and bounded, with progress and a Stop button.",
       },
     ],
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-22",
   },
   scorex: {
     pricing: "UNSPECIFIED",

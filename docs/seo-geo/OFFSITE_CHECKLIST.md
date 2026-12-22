@@ -18,9 +18,9 @@ answers 200. Do everything below after it passes.
 
 ## 2. Google Search Console
 
-1. Add a **Domain** property for `shahriarahmed.net` (DNS verification).
-   If you prefer the HTML tag method, set `GOOGLE_SITE_VERIFICATION` in
-   Vercel instead.
+1. Open the **Domain** property for `shahriarahmed.net`. The domain's DNS
+   already has a `google-site-verification` record (checked 22 December
+   2026), so it is probably verified. If it is not there, add it again.
 2. Submit `https://shahriarahmed.net/sitemap.xml` under Sitemaps.
 3. Use URL Inspection, then Request indexing, for:
    - `https://shahriarahmed.net/`
@@ -28,6 +28,9 @@ answers 200. Do everything below after it passes.
    - `https://shahriarahmed.net/research`
    - `https://shahriarahmed.net/experience`
    - `https://shahriarahmed.net/cv`
+   - `https://shahriarahmed.net/works`
+   - `https://shahriarahmed.net/projects/bcs-newspaper-brief`
+   - `https://shahriarahmed.net/projects/hisab`
 4. Over the next weeks, watch the **Pages** report. "Page with redirect"
    for www URLs is expected and goes away over time.
 
@@ -55,9 +58,16 @@ Use the same name, the same photo and the same one-line bio everywhere.
 
 Profiles the site already links to:
 
-- [ ] Google Scholar: https://scholar.google.com/citations?user=Z7z7L_kAAAAJ (homepage field)
-- [ ] ORCID: https://orcid.org/0009-0005-3432-7559 (add the website, and
-      under "Also known as" add: Shahriar Ahmed Tushar)
+- [ ] Google Scholar: https://scholar.google.com/citations?user=Z7z7L_kAAAAJ
+      (homepage field; empty on 22 December 2026)
+- [ ] ORCID: https://orcid.org/0009-0005-3432-7559 (on 22 December 2026 the
+      public record had no website, biography, keywords or other names. Add
+      the website and the bio, and under "Also known as" add: Shahriar Ahmed,
+      Shahriar Tushar)
+- [ ] Semantic Scholar: https://www.semanticscholar.org/author/2430392126
+      (claim the author page, then add the homepage)
+- [ ] SSRN: your author page for the preprint, https://doi.org/10.2139/ssrn.6172703
+      (use the full name, and add the website)
 - [ ] GitHub: https://github.com/fr-ost (website field)
 - [ ] LinkedIn: https://www.linkedin.com/in/shahriar-bmb/ (contact info, website)
 - [ ] X: https://x.com/0x_nation (website field)
@@ -102,20 +112,27 @@ make this change in that repo if you ask.)
 ## 10. "Built by Shahriar Ahmed" on the product sites
 
 On each product site, add a small footer line, "Built by Shahriar Ahmed",
-linking to https://shahriarahmed.net/about:
+linking to https://shahriarahmed.net/about. Checked on 22 December 2026:
 
-- https://www.unfollowx.com
-- https://www.growxapp.org/
-- https://scorex.uniquelabs.org/
-- https://xaicg.uniquelabs.org/
-- https://farm.uniquelabs.org/
-- https://pdf.uniquelabs.org/
-- https://frameshot.uniquelabs.org/
-- https://twofold.uniquelabs.org/
-- https://rowlio.uniquelabs.org/
+No link to your site yet:
+
+- [ ] https://scorex.uniquelabs.org/
+- [ ] https://xaicg.uniquelabs.org/
+- [ ] https://farm.uniquelabs.org/
+- [ ] https://twofold.uniquelabs.org/
+- [ ] https://rowlio.uniquelabs.org/
+
+Already linked, to the www address (change it to the address you keep in
+step 1): unfollowx.com, growxapp.org, pdf.uniquelabs.org and
+frameshot.uniquelabs.org.
 
 Also put the site URL in the "website" field of your Chrome Web Store
 developer account.
+
+On GitHub, fill in the "Website" field of each project's repository with
+its page here, for example https://shahriarahmed.net/projects/hisab for
+EXPENSE-TRACKER. The same goes for SOLHUNTER, TGCLEANER, SF-SCRAPPER and
+PDFCONVERTER.
 
 ## 11. Earn real links
 

@@ -4,6 +4,8 @@ import {
   BotMessageSquare,
   BriefcaseBusiness,
   Building2,
+  CodeXml,
+  LayoutList,
   Microscope,
   Puzzle,
 } from "lucide-react";
@@ -24,6 +26,7 @@ import {
   sections,
   uniqueLabs,
 } from "@/data/portfolio";
+import { personalProjects } from "@/data/personal-projects";
 import { extensions, productsUrl } from "@/data/products";
 import { companyFacts, partnerStats } from "@/data/unique-labs";
 import type { ProjectItem } from "@/lib/types";
@@ -93,7 +96,80 @@ function ExternalArrow() {
   );
 }
 
-/** Unique Labs' Chrome extensions: each tile opens the product's own website. */
+const tileClass = cn(
+  aboveStretched,
+  "flex h-full items-center gap-3 rounded-xl border border-line bg-bg/60 p-2.5 pr-3 transition-colors hover:border-accent/40",
+);
+
+/** A small tile for one project: icon, name and a line about it. */
+function ProjectTile({ item }: { item: ProjectItem }) {
+  return (
+    <SmartLink
+      href={item.slug ? `/projects/${item.slug}` : (item.page?.href ?? item.href ?? productsUrl)}
+      className={tileClass}
+    >
+      {item.icon ? (
+        <Image
+          src={item.icon}
+          alt=""
+          width={36}
+          height={36}
+          className="size-9 shrink-0 rounded-lg"
+        />
+      ) : null}
+      <span className="min-w-0">
+        <span className="flex items-center gap-2 text-sm font-semibold text-fg">
+          <span className="truncate">{item.name}</span>
+          {item.status ? <span className="eyebrow shrink-0 text-faint">{item.status}</span> : null}
+        </span>
+        <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted">
+          {item.tagline ?? item.description}
+        </span>
+      </span>
+    </SmartLink>
+  );
+}
+
+/** Tools built outside Unique Labs, and the way to the list of every work. */
+function PersonalProjectsCard({ items, delay }: { items: ProjectItem[]; delay: number }) {
+  return (
+    <Card delay={delay} className="md:col-span-2 lg:col-span-12">
+      <div className="flex items-start justify-between gap-4">
+        <IconTile>
+          <CodeXml aria-hidden className="size-5" strokeWidth={1.6} />
+        </IconTile>
+        <span className="eyebrow text-faint">{items.length} personal projects</span>
+      </div>
+      <h3 className="mt-8 text-xl font-semibold leading-snug tracking-[-0.02em] text-fg">
+        <Link href={pages.projects.href} className={stretched}>
+          Tools I built on my own, with the source code on GitHub
+        </Link>
+      </h3>
+      <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <li key={item.name}>
+            <ProjectTile item={item} />
+          </li>
+        ))}
+        <li>
+          <Link href={pages.works.href} className={tileClass}>
+            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-elevated text-accent">
+              <LayoutList aria-hidden className="size-4" strokeWidth={1.6} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-fg">{pages.works.label}</span>
+              <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted">
+                {pages.works.summary}
+              </span>
+            </span>
+          </Link>
+        </li>
+      </ul>
+    </Card>
+  );
+}
+
+/** Unique Labs' Chrome extensions: each tile opens the product's page on this site. */
 function ProductsCard({ items, delay }: { items: ProjectItem[]; delay: number }) {
   return (
     <Card delay={delay} className="md:col-span-2 lg:col-span-8">
@@ -111,36 +187,7 @@ function ProductsCard({ items, delay }: { items: ProjectItem[]; delay: number })
       <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((item) => (
           <li key={item.name}>
-            <SmartLink
-              href={
-                item.slug ? `/projects/${item.slug}` : (item.page?.href ?? item.href ?? productsUrl)
-              }
-              className={cn(
-                aboveStretched,
-                "flex h-full items-center gap-3 rounded-xl border border-line bg-bg/60 p-2.5 pr-3 transition-colors hover:border-accent/40",
-              )}
-            >
-              {item.icon ? (
-                <Image
-                  src={item.icon}
-                  alt=""
-                  width={36}
-                  height={36}
-                  className="size-9 shrink-0 rounded-lg"
-                />
-              ) : null}
-              <span className="min-w-0">
-                <span className="flex items-center gap-2 text-sm font-semibold text-fg">
-                  <span className="truncate">{item.name}</span>
-                  {item.status ? (
-                    <span className="eyebrow shrink-0 text-faint">{item.status}</span>
-                  ) : null}
-                </span>
-                <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted">
-                  {item.tagline ?? item.description}
-                </span>
-              </span>
-            </SmartLink>
+            <ProjectTile item={item} />
           </li>
         ))}
       </ul>
@@ -382,6 +429,8 @@ export function Work() {
             </ul>
           </Card>
         ) : null}
+
+        <PersonalProjectsCard items={personalProjects} delay={0.04} />
       </ul>
     </Section>
   );

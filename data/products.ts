@@ -139,8 +139,7 @@ export const productivityExtensions: ProjectItem[] = [
     tagline: "Turn any webpage into structured data.",
     description:
       "A free web scraper and data extractor for Chrome. Extract tables, listings, links, images and contact details into clean rows, then export to CSV, Excel or JSON. Everything runs in your browser.",
-    // Not linked to a store listing on the company website yet.
-    href: null,
+    href: store("edfbobhhldmnmagjbckplbffcilnffhb"),
     linkLabel: "Chrome Web Store",
     page: { label: "Product page", href: "https://rowlio.uniquelabs.org/" },
     icon: logo("rowlio"),

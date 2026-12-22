@@ -123,15 +123,18 @@ All text, links, and facts live in **[`data/portfolio.ts`](data/portfolio.ts)**,
 
 Other content files:
 
-| File                                                 | What it holds                                                                        |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`data/unique-labs.ts`](data/unique-labs.ts)         | Unique Labs services, journey, partners, leadership and FAQ, from www.uniquelabs.org |
-| [`data/product-details.ts`](data/product-details.ts) | Product page copy: summaries, descriptions, features, FAQs, covers, screenshots      |
-| [`data/products.ts`](data/products.ts)               | Unique Labs Chrome extensions (names, taglines, store links, websites)               |
-| [`data/now.ts`](data/now.ts)                         | The `/now` page. Update `nowUpdated` when you edit it.                               |
-| [`data/posts.ts`](data/posts.ts)                     | Blog posts. The file explains the format.                                            |
-| [`data/legal.ts`](data/legal.ts)                     | Privacy Policy and DMCA. Update that policy's date when you edit it.                 |
-| [`data/unfollowx.ts`](data/unfollowx.ts)             | UnfollowX Pro and `unfollowXPrivacy`                                                 |
+| File                                                     | What it holds                                                                                  |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`data/unique-labs.ts`](data/unique-labs.ts)             | Unique Labs services, journey, partners, leadership and FAQ, from www.uniquelabs.org           |
+| [`data/product-details.ts`](data/product-details.ts)     | Product page copy: summaries, descriptions, features, FAQs, covers, screenshots                |
+| [`data/products.ts`](data/products.ts)                   | Unique Labs Chrome extensions (names, taglines, store links, websites)                         |
+| [`data/personal-projects.ts`](data/personal-projects.ts) | My own projects on GitHub (Hisab, SolHunter, …) and the text of their pages                    |
+| [`data/bcs-bot.ts`](data/bcs-bot.ts)                     | The text of the BCS Telegram bot's page, from the bot's README                                 |
+| [`data/works.ts`](data/works.ts)                         | `/works`, the list of every work. Built from the other files; only `websites` is written there |
+| [`data/now.ts`](data/now.ts)                             | The `/now` page. Update `nowUpdated` when you edit it.                                         |
+| [`data/posts.ts`](data/posts.ts)                         | Blog posts. The file explains the format.                                                      |
+| [`data/legal.ts`](data/legal.ts)                         | Privacy Policy and DMCA. Update that policy's date when you edit it.                           |
+| [`data/unfollowx.ts`](data/unfollowx.ts)                 | UnfollowX Pro and `unfollowXPrivacy`                                                           |
 
 ### Pages
 
@@ -144,8 +147,10 @@ The navigation and footer link to every page. About, Contact, Privacy Policy, an
 | Unique Labs             | `/unique-labs`                                                  | `uniqueLabs`                                        |
 | Research                | `/research`                                                     | `currentResearch` and `publications`                |
 | Projects                | `/projects`                                                     | `projects`                                          |
+| All works               | `/works`                                                        | `data/works.ts`                                     |
 | Product pages (9)       | `/projects/{slug}`                                              | `data/products.ts`, `data/product-details.ts`       |
-| BCS Telegram bot        | `/projects/bcs-newspaper-brief`                                 | `pages.bcsBot`, the bot in `projects`               |
+| Personal projects (5)   | `/projects/{slug}`                                              | `data/personal-projects.ts`                         |
+| BCS Telegram bot        | `/projects/bcs-newspaper-brief`                                 | `data/bcs-bot.ts`, `pages.bcsBot`                   |
 | Paper explainer         | `/research/mcl-1-azo-hydrazone-paper`                           | `publications`, text in the page file               |
 | CV                      | `/cv` (and the PDF)                                             | `person`, `education`, `experience`, `skillGroups`  |
 | Now                     | `/now`                                                          | `data/now.ts`                                       |
@@ -182,12 +187,14 @@ Links appear in the Contact section, grouped by their `group` (`research`, `prof
 
 The Chrome extensions come from the Unique Labs website. **[`data/products.ts`](data/products.ts)** copies the names, taglines, summaries, store links, and product websites from `src/content/products.ts` in the `fr-ost/www.uniquelabs.org` repository, and the logos from its `public/images/products/` (saved here in `public/images/products/` as 96 px WebP, with the covers in `covers/`). Each extension also has its own page, `/projects/{slug}`, with the short answer, audience, description, features, FAQs and screenshots from the company website, in `data/product-details.ts` (screenshots in `public/images/products/screenshots/`). The company's services (`service-pages.ts`), journey (`milestones.ts`), partner count and Tier 1 partners (`partnerships.ts`), leadership (`team.ts`) and facts (`company.ts`, the /press page) are in **[`data/unique-labs.ts`](data/unique-labs.ts)**. When something is added or changed there, update these files to match.
 
+My own projects are in **[`data/personal-projects.ts`](data/personal-projects.ts)**, with facts from each repository's README. A project added there gets a page at `/projects/{slug}`, and shows up on the homepage, `/projects`, `/works`, the CV, the sitemap and the `llms` files by itself. Its images go in `public/images/products/` (a 96 px icon, a 1400 × 560 cover in `covers/`, 1280 × 800 screenshots in `screenshots/`). Use made-up data in screenshots, never real accounts. Say "source code on GitHub" rather than "open source" unless the repository has a licence.
+
 - An item can carry a `tagline` (used on the homepage) and a `status` such as "Beta" or "Private" (shown as a small label).
 - A project can link to its live site (`links.website`), list key facts (`details`), and group several apps under one card (`items`, each with its own link). The Chrome extensions and Telegram bots work this way.
 - An item can also link to its own website (`page`, shown as "Product page" before the store link), as the extensions do.
 - Cards with items show how many they contain (`itemNoun`, for example "02 extensions") instead of a status.
-- When the number of visible cards is odd, the first one spans the full width.
-- Discontinued projects go in `archivedProjects`: a name, what it was (`kind`), one short sentence, and an icon. They are shown as small boxes under "Archived projects (discontinued)", without links.
+- A card marked `wide` spans the full width. When the number of the other visible cards is odd, their first one does too.
+- Discontinued projects go in `archivedProjects`: a name, what it was (`kind`), one short sentence, and an icon. They are shown as small boxes under "Archived projects (discontinued)", with a link only if their code is public (`sourceCode`).
 
 ### UnfollowX Pro
 
@@ -269,6 +276,9 @@ data/legal.ts         Privacy Policy and DMCA text
 data/products.ts      Unique Labs' Chrome extensions (from www.uniquelabs.org)
 data/unfollowx.ts     UnfollowX Pro and its privacy policy
 data/product-details.ts  Product page copy (from www.uniquelabs.org)
+data/personal-projects.ts  Personal projects on GitHub, and their page copy
+data/bcs-bot.ts       The BCS Telegram bot's page
+data/works.ts         The list of every work, for /works
 data/now.ts           The /now page
 data/posts.ts         Blog posts
 docs/SEO.md           SEO plan and checklist
