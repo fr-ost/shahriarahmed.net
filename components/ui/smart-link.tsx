@@ -4,14 +4,17 @@ import { isExternalHref } from "@/lib/utils";
 
 type SmartLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
+/** A file of this site, such as the CV as a PDF. The router only knows pages. */
+const isFile = (href: string) => /\.[a-z0-9]+$/i.test(href);
+
 /**
  * Anchor that opens external URLs in a new tab (with safe `rel`) and tells
  * screen-reader users when a link leaves the site. Links to other pages of
- * the site use client-side navigation; in-page and mailto links behave
+ * the site use client-side navigation; files, in-page and mailto links behave
  * normally.
  */
 export function SmartLink({ href, children, ...props }: SmartLinkProps) {
-  if (href.startsWith("/")) {
+  if (href.startsWith("/") && !isFile(href)) {
     return (
       <Link href={href} {...props}>
         {children}
