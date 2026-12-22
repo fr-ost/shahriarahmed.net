@@ -98,8 +98,10 @@ to `laterProfiles`.
 In the uniquelabs.org repo, the team page `/team/shahriar-ahmed` should
 use `https://www.shahriarahmed.net/#person` as the Person `@id`. Both sites
 then describe the same person node, which helps search engines join them.
-Its website link (`src/content/team.ts`) should also use the www address.
-(I can make both changes in that repo if you ask.)
+Until then they are joined by links in both directions: the team page links
+to https://www.shahriarahmed.net (the www address since 22 December 2026),
+and this site lists the team page in its `sameAs`. (I can change the `@id`
+in that repo if you ask.)
 
 ## 10. "Built by Shahriar Ahmed" on the product sites
 

@@ -48,6 +48,11 @@ and links. These are the gaps. They live in `experience` and
   numbers from there.
 - **Extensions:** the site counts them from `data/products.ts` (nine
   today). Add or remove a product there and every count follows.
+- **GrowX's second screenshot** (`growx-2.webp`, also on uniquelabs.org)
+  is from an older version: it shows the free pace as "Safe", about 150 a
+  day. It is now "Slow", about 100 a day. The newer picture on growxapp.org
+  has the right pace, but its button still says "Try free for 30 days" and
+  the trial is 14 days. Send a new screenshot of that screen to replace it.
 - **Unique PDF, "20 PDF tools":** from the product's own description.
   Confirm it is still 20.
 - **Explainer date:** the explainer's `datePublished` stays 22 November
