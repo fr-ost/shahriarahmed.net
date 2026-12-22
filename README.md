@@ -130,7 +130,7 @@ Other content files:
 | [`data/products.ts`](data/products.ts)               | Unique Labs Chrome extensions (names, taglines, store links, websites)               |
 | [`data/now.ts`](data/now.ts)                         | The `/now` page. Update `nowUpdated` when you edit it.                               |
 | [`data/posts.ts`](data/posts.ts)                     | Blog posts. The file explains the format.                                            |
-| [`data/legal.ts`](data/legal.ts)                     | Privacy Policy and DMCA. Update `legalUpdated` when you edit it.                     |
+| [`data/legal.ts`](data/legal.ts)                     | Privacy Policy and DMCA. Update that policy's date when you edit it.                 |
 | [`data/unfollowx.ts`](data/unfollowx.ts)             | UnfollowX Pro and `unfollowXPrivacy`                                                 |
 
 ### Pages
@@ -154,7 +154,7 @@ The navigation and footer link to every page. About, Contact, Privacy Policy, an
 | Experience              | `/experience`                                                   | `experience`, `education`                           |
 | Web3 Experience         | `/experience/web3`                                              | `web3Experience`                                    |
 | Achievements            | `/achievements` (once it has items)                             | `achievements`                                      |
-| Privacy Policy and DMCA | `/privacy`, `/dmca`                                             | `data/legal.ts` (update `legalUpdated` on edit)     |
+| Privacy Policy and DMCA | `/privacy`, `/dmca`                                             | `data/legal.ts` (update its date on edit)           |
 
 Each page's title, description, and card summary come from `pages`. If you add a page, also list it in `app/sitemap.ts`. Each page has an `updatedAt` date (YYYY-MM-DD) in its data: change it whenever the page's content changes. It feeds the sitemap, `dateModified` and the "Last updated" lines (`lib/lastmod.ts`).
 
@@ -296,7 +296,7 @@ public/               Portrait, manifest icons, extension icons and covers, the 
   - **Scrolling.** CSS moves the reading-progress bar and the timeline rails (scroll-driven animations), and an observer switches the navbar, so no script runs on each frame. Browsers without scroll-driven animations use one passive handler each for the bar and the rails, at most once per frame. The only other scroll handler pauses the molecular network, and only with a mouse.
   - **Blur and masks.** No blur is animated, the navbar is solid, and the large backgrounds fade by painting the page colour over them (`bg-grid-fade`, `Aurora`) instead of using CSS masks.
   - **Images.** Pre-sized WebP served as-is (`images.unoptimized`, so no image-optimisation quota can run out). Browsers keep `/images` for a day, so give a replaced image a new file name if it must show at once.
-  - **Loading.** The Google tag loads once the page is idle. There are no page transitions, so navigation is immediate.
+  - **Loading.** Pages load nothing from other domains: no analytics, ads, or trackers. There are no page transitions, so navigation is immediate.
 - **Icons.** Edit the mark in `scripts/generate-icons.mjs` and run `npm run icons` to regenerate the favicon and app icons.
 
 </details>

@@ -50,25 +50,25 @@ On top of that, this change adds:
 - stronger entity data: occupations, memberships, languages and the
   company's 2019 founding;
 - real `lastmod` dates in the sitemap, with robots.txt cleaned up;
-- a lighter Google tag and stricter security headers.
+- stricter security headers.
 
 What remains is mostly off-site: profile consistency, Search Console, and
 writing.
 
 ### Top 10 fixes, by impact ÷ effort
 
-| #   | Fix                                                                                                                         | Impact      | Effort | Status                               |
-| --- | --------------------------------------------------------------------------------------------------------------------------- | ----------- | ------ | ------------------------------------ |
-| 1   | Make the apex `shahriarahmed.net` the primary domain in Vercel, with `www` 308-redirecting to it (B)                        | Critical    | 5 min  | **You**                              |
-| 2   | Stop the 402 images: `images.unoptimized`, with icons pre-sized to WebP (C)                                                 | Critical    | S      | **Done**                             |
-| 3   | Verify Search Console (Domain property) and Bing, then submit the sitemap (N)                                               | High        | S      | **You**                              |
-| 4   | robots.txt without `Host`; sitemap with real `lastmod` and no `changefreq`/`priority` (H)                                   | Medium      | S      | **Done**                             |
-| 5   | Product case-study pages, paper explainer, bot page (Bangla), /cv + PDF, /now (G)                                           | High        | M      | **Done**                             |
-| 6   | One identity everywhere: LinkedIn education, Rajshahi not Dhaka, @0x_nation as the main X account (F, K)                    | High        | S      | **You**                              |
-| 7   | Entity JSON-LD: occupations, alumniOf, memberOf, languages, homeLocation, foundingDate, SoftwareApplication per product (E) | Medium      | S      | **Done**                             |
-| 8   | Answer-first "In brief" and FAQ on /about; more copy on /research, /unique-labs, /experience/web3 (F)                       | Medium      | S      | **Done**                             |
-| 9   | Google tag after the page is idle (`lazyOnload`), HSTS preload, CSP (M)                                                     | Medium      | S      | **Done** (Consent Mode is your call) |
-| 10  | Start the blog: one post a week for 12 weeks (J)                                                                            | High (slow) | L      | **You** (blog is built)              |
+| #   | Fix                                                                                                                         | Impact      | Effort | Status                  |
+| --- | --------------------------------------------------------------------------------------------------------------------------- | ----------- | ------ | ----------------------- |
+| 1   | Make the apex `shahriarahmed.net` the primary domain in Vercel, with `www` 308-redirecting to it (B)                        | Critical    | 5 min  | **You**                 |
+| 2   | Stop the 402 images: `images.unoptimized`, with icons pre-sized to WebP (C)                                                 | Critical    | S      | **Done**                |
+| 3   | Verify Search Console (Domain property) and Bing, then submit the sitemap (N)                                               | High        | S      | **You**                 |
+| 4   | robots.txt without `Host`; sitemap with real `lastmod` and no `changefreq`/`priority` (H)                                   | Medium      | S      | **Done**                |
+| 5   | Product case-study pages, paper explainer, bot page (Bangla), /cv + PDF, /now (G)                                           | High        | M      | **Done**                |
+| 6   | One identity everywhere: LinkedIn education, Rajshahi not Dhaka, @0x_nation as the main X account (F, K)                    | High        | S      | **You**                 |
+| 7   | Entity JSON-LD: occupations, alumniOf, memberOf, languages, homeLocation, foundingDate, SoftwareApplication per product (E) | Medium      | S      | **Done**                |
+| 8   | Answer-first "In brief" and FAQ on /about; more copy on /research, /unique-labs, /experience/web3 (F)                       | Medium      | S      | **Done**                |
+| 9   | HSTS preload, CSP (M); the Google Ads tag was removed on 22 December 2026                                                   | Medium      | S      | **Done**                |
+| 10  | Start the blog: one post a week for 12 weeks (J)                                                                            | High (slow) | L      | **You** (blog is built) |
 
 ---
 
@@ -249,7 +249,7 @@ the title and description. The table was generated from the built site.
 | `/cv`                                 | CV \| Shahriar Ahmed Tushar, Biochemistry & Unique Labs (54)     | CV of Shahriar Ahmed Tushar, Rajshahi, Bangladesh: B.Sc. (Hons) and Master’s in Biochemistry & Molecular Biology, publication, Unique Labs. PDF download. (153)        | Shahriar Ahmed Tushar              | Shahriar Ahmed, Co-Founder of Unique Labs                      |
 | `/now`                                | Now \| What Shahriar Ahmed Is Working On (39)                    | What Shahriar Ahmed is doing now: a Master’s in Biochemistry & Molecular Biology at the University of Rajshahi, Unique Labs, and Chrome extensions. (147)              | What I’m doing now                 | Shahriar Ahmed, Co-Founder of Unique Labs                      |
 | `/contact`                            | Contact Shahriar Ahmed \| Email & Profiles (41)                  | Contact Shahriar Ahmed (Shahriar Ahmed Tushar) in Rajshahi, Bangladesh, by email or through Google Scholar, ORCID, LinkedIn, GitHub, X and Telegram. (148)             | Contact Shahriar Ahmed             | Shahriar Ahmed, Co-Founder of Unique Labs                      |
-| `/privacy`                            | Privacy Policy \| Shahriar Ahmed (31)                            | Privacy policy of shahriarahmed.net, the website of Shahriar Ahmed: the Google tag it uses, what is stored in your browser, and how email you send is used. (155)      | Privacy Policy                     | Shahriar Ahmed, Co-Founder of Unique Labs                      |
+| `/privacy`                            | Privacy Policy \| Shahriar Ahmed (31)                            | Privacy policy of shahriarahmed.net, the website of Shahriar Ahmed: no cookies or tracking, what is stored in your browser, and how email you send is used. (155)      | Privacy Policy                     | Shahriar Ahmed, Co-Founder of Unique Labs                      |
 | `/dmca`                               | DMCA Policy \| Shahriar Ahmed (28)                               | Copyright and DMCA policy of shahriarahmed.net, the website of Shahriar Ahmed: how to report material that infringes your copyright, and how to counter-notice. (159)  | DMCA Policy                        | Shahriar Ahmed, Co-Founder of Unique Labs                      |
 | `/projects/x-mass-unfollow/privacy`   | UnfollowX Pro Privacy Policy \| Chrome Extension for X (53)      | Privacy policy of UnfollowX Pro (formerly X Mass Unfollow), the Chrome extension for X: what stays on your device, what is sent to X, ads, and each permission. (159)  | UnfollowX Pro Privacy Policy       | Shahriar Ahmed, Co-Founder of Unique Labs                      |
 
@@ -1361,9 +1361,8 @@ No paid links, private blog networks, link exchanges, or directory spam.
 
 **Changes in this round:**
 
-- **Google tag** (`AW-18494416712`): both scripts now load with
-  `strategy="lazyOnload"`, after the page is idle. Before, they loaded
-  `afterInteractive`, competing with hydration.
+- **Google Ads tag:** removed on 22 December 2026. The site loads nothing
+  from other domains.
 - **Scroll reveals:** `Reveal`, `RevealWords` and `SweepText` are now
   server components that render data attributes only. One page-wide
   observer (`components/fx/reveal-observer.tsx` and `lib/reveal.ts`) starts
@@ -1413,19 +1412,6 @@ about 150 ms under 4× throttling. It grows with DOM size.
 - **Fonts:** Inter through `next/font` (self-hosted, subset, preloaded).
   Bangla text uses the system's Bengali fonts, so no extra download.
 
-**Consent Mode v2 (your decision):**
-
-- The Google Ads tag sets third-party cookies (`googleads.g.doubleclick.net`).
-  That is what Lighthouse "Best Practices" flags, and it is relevant to
-  privacy law for EU/UK visitors.
-- **Options:**
-  - (a) Keep it as is; it is now lazy.
-  - (b) Add Consent Mode v2 with default `denied` and a consent banner.
-    This costs some UI, plus a little JS.
-  - (c) Load the tag only on pages where you measure conversions.
-- **[CONFIRM]** whether you run Google Ads campaigns that need it on
-  every page.
-
 **Security headers (`next.config.ts`):**
 
 ```ts
@@ -1453,12 +1439,11 @@ Suggested header, to add to `securityHeaders` once you have an endpoint
   key: "Content-Security-Policy-Report-Only",
   value: [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net",
-    "connect-src 'self' https://www.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://*.google-analytics.com",
-    "img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googletagmanager.com",
+    "script-src 'self' 'unsafe-inline'",
+    "connect-src 'self'",
+    "img-src 'self' data: blob:",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
-    "frame-src https://td.doubleclick.net https://www.googletagmanager.com",
     "report-uri https://YOUR-ENDPOINT",
   ].join("; "),
 },
@@ -1500,9 +1485,8 @@ rendering, which would give up static pages: not worth it here.
    - This was not automated, because it needs your key.
 
 4. **Analytics.**
-   - The Google tag is Google Ads (AW-). For behaviour data, add GA4 in
-     the same tag, or a privacy-friendly tool (Plausible, Umami, Vercel Web
-     Analytics).
+   - The site has none. For behaviour data, use a privacy-friendly tool
+     (Plausible, Umami, Vercel Web Analytics).
    - Update the Privacy Policy (`data/legal.ts`) whenever you add one.
 5. **Branded queries to track** (GSC → Performance → Queries, filter
    "contains"):
@@ -1542,7 +1526,7 @@ which Claude can make on request.
 | 5    | 21–27 Dec      | Send case-study details (stack, dates, verifiable figures) and add them to the product pages. Post 4 (Unique PDF)                                                                    | You → Code        | M      | Your facts | Product pages with real "results" sections           |
 | 6    | 28 Dec–3 Jan   | Rich Results Test + schema validator on key pages; fix anything flagged. Post 5                                                                                                      | You / Code        | S      | Week 1     | No errors                                            |
 | 7    | 4–10 Jan 2027  | Semantic Scholar / Lens / ResearchGate profiles. Post 6 (Twofold)                                                                                                                    | You               | S      | —          | Profiles link the site                               |
-| 8    | 11–17 Jan      | Decide on Consent Mode / the Google tag scope (M); implement. Post 7 (DFT)                                                                                                           | You → Code        | M      | Decision   | Best Practices ≥ 95 on PSI                           |
+| 8    | 11–17 Jan      | Post 7 (DFT)                                                                                                                                                                         | You               | M      | —          | Best Practices ≥ 95 on PSI                           |
 | 9    | 18–24 Jan      | Report-only CSP with an endpoint; review the reports. Post 8 (BCS bot, Bangla section)                                                                                               | You → Code        | S      | Endpoint   | No unexpected violations after 1 week                |
 | 10   | 25–31 Jan      | Enforce the reviewed CSP. HSTS preload submission (if all subdomains are HTTPS). Post 9                                                                                              | Code / You        | S      | Week 9     | Headers live; preload pending                        |
 | 11   | 1–7 Feb        | Cross-post build logs with canonical URLs (L3); Product Hunt / AlternativeTo listings. Post 10                                                                                       | You               | M      | Posts 4, 6 | Referring domains up in GSC                          |

@@ -1,4 +1,4 @@
-import { legalUpdated } from "@/data/legal";
+import { dmcaUpdated, privacyUpdated } from "@/data/legal";
 import { nowUpdated } from "@/data/now";
 import { pages, site } from "@/data/portfolio";
 import { productDetails } from "@/data/product-details";
@@ -22,8 +22,8 @@ const byHref = new Map<string, string>([
     "updatedAt" in page && page.updatedAt ? [[page.href, page.updatedAt]] : [],
   ),
   [pages.now.href, nowUpdated.dateTime],
-  [pages.privacy.href, legalUpdated.dateTime],
-  [pages.dmca.href, legalUpdated.dateTime],
+  [pages.privacy.href, privacyUpdated.dateTime],
+  [pages.dmca.href, dmcaUpdated.dateTime],
   [pages.unfollowXPrivacy.href, unfollowXPrivacyUpdated.dateTime],
   ...Object.entries(productDetails).flatMap(([slug, detail]): [string, string][] =>
     detail.updatedAt ? [[`/projects/${slug}`, detail.updatedAt]] : [],

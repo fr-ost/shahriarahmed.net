@@ -78,7 +78,6 @@ These were open before this task and are still open:
 - [ ] The spelling of XAICG.
 - [ ] Your Chrome Web Store developer page URL.
 - [ ] Whether you want a `/hire` page.
-- [ ] Google Consent Mode for the Google tag.
 - [ ] Facts for product case studies (users, ratings, launch dates).
 - [ ] The draft insight article from the earlier SEO work.
 

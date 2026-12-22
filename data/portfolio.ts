@@ -489,7 +489,7 @@ export const pages = {
     titleAccent: "Policy",
     description: "What information this website collects, and how it is used.",
     seoDescription:
-      "Privacy policy of shahriarahmed.net, the website of Shahriar Ahmed: the Google tag it uses, what is stored in your browser, and how email you send is used.",
+      "Privacy policy of shahriarahmed.net, the website of Shahriar Ahmed: no cookies or tracking, what is stored in your browser, and how email you send is used.",
   },
   dmca: {
     href: "/dmca",

@@ -13,7 +13,7 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   // A CSP that cannot break the page: it limits framing, plugins, the base
   // URL and form targets, but not scripts or styles (Next.js inlines its own
-  // scripts, and the Google tag loads from several Google hosts).
+  // scripts).
   {
     key: "Content-Security-Policy",
     value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
