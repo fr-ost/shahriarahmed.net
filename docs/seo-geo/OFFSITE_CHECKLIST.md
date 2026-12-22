@@ -105,19 +105,13 @@ in that repo if you ask.)
 
 ## 10. "Built by Shahriar Ahmed" on the product sites
 
-On each product site, add a small footer line, "Built by Shahriar Ahmed",
-linking to https://www.shahriarahmed.net/about. Checked on 22 December 2026:
+Done on 22 December 2026: all nine product sites link to
+https://www.shahriarahmed.net. ScoreX, XAICG, UniqueFarm, Twofold and Rowlio
+were the last five. Every page there says "Developed by Shahriar Ahmed" with
+the link, like Unique PDF and FrameShot. On Rowlio the name used to open
+Telegram; that link is still on its Contact page.
 
-No link to your site yet:
-
-- [ ] https://scorex.uniquelabs.org/
-- [ ] https://xaicg.uniquelabs.org/
-- [ ] https://farm.uniquelabs.org/
-- [ ] https://twofold.uniquelabs.org/
-- [ ] https://rowlio.uniquelabs.org/
-
-Already linked, to the right address: unfollowx.com, growxapp.org,
-pdf.uniquelabs.org and frameshot.uniquelabs.org.
+For a new product site, use the same line and link.
 
 Also put the site URL in the "website" field of your Chrome Web Store
 developer account.
