@@ -7,6 +7,7 @@ import { RevealObserver } from "@/components/fx/reveal-observer";
 import { SpotlightTracker } from "@/components/fx/spotlight-tracker";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { navigation, navigationCta, person, site, socials } from "@/data/portfolio";
+import { revealInitScript } from "@/lib/reveal-init";
 import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import "@/styles/globals.css";
 
@@ -135,6 +136,7 @@ gtag('config', '${GOOGLE_TAG_ID}');`}
           {children}
         </main>
         <Footer />
+        <script dangerouslySetInnerHTML={{ __html: revealInitScript }} />
       </body>
     </html>
   );

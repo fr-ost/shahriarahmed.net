@@ -6,6 +6,7 @@ export function Rings({ className }: { className?: string }) {
     <svg
       viewBox="-100 -100 200 200"
       aria-hidden
+      data-ambient=""
       className={cn(
         "absolute -right-44 top-1/2 size-[26rem] -translate-y-1/2 animate-spin-slower text-line-strong opacity-70 sm:-right-40 lg:-right-36",
         className,

@@ -10,15 +10,19 @@ import { useEffect } from "react";
  *
  *   [data-reveal], [data-reveal-group]  get `data-shown` once in view
  *   [data-sweep]                        gets `data-shown` once a third is in view
+ *   [data-ambient]                      has `data-live` while it is on screen, and
+ *                                       its looping animations are paused otherwise
  *
- * Only `data-shown` is ever written, an attribute React does not render, so
- * it never disagrees with what React expects in the DOM.
- * CSS does the animation (styles/globals.css), on the compositor. Content
+ * Only `data-shown` and `data-live` are ever written, attributes React does
+ * not render, so they never disagree with what React expects in the DOM.
+ * What is already on screen at load is shown earlier still, by a small inline
+ * script (lib/reveal-init.ts). CSS does the animation (styles/globals.css), on the compositor. Content
  * added later — after a client-side navigation or a filter — is picked up
  * by a MutationObserver.
  */
 const REVEAL = "[data-reveal]:not([data-shown]), [data-reveal-group]:not([data-shown])";
 const SWEEP = "[data-sweep]:not([data-shown])";
+const AMBIENT = "[data-ambient]";
 
 export function useRevealOnScroll() {
   useEffect(() => {
@@ -47,6 +51,10 @@ export function useRevealOnScroll() {
       { threshold: 0.35 },
     );
 
+    const ambient = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.toggleAttribute("data-live", entry.isIntersecting);
+    });
+
     const scan = () => {
       for (const element of document.querySelectorAll(REVEAL)) {
         if (!seen.has(element)) {
@@ -58,6 +66,12 @@ export function useRevealOnScroll() {
         if (!seen.has(element)) {
           seen.add(element);
           sweep.observe(element);
+        }
+      }
+      for (const element of document.querySelectorAll(AMBIENT)) {
+        if (!seen.has(element)) {
+          seen.add(element);
+          ambient.observe(element);
         }
       }
     };
@@ -78,6 +92,7 @@ export function useRevealOnScroll() {
       mutations.disconnect();
       reveal.disconnect();
       sweep.disconnect();
+      ambient.disconnect();
     };
   }, []);
 }

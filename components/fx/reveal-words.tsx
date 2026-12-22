@@ -34,6 +34,8 @@ export function RevealWords({ text, accent, className, delay = 0 }: RevealWordsP
       data-reveal-group=""
       className={className}
       style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
+      // The inline script (lib/reveal-init.ts) may add `data-shown` before React hydrates.
+      suppressHydrationWarning
     >
       {words.map((item, index) => (
         <Fragment key={`${item.word}-${index}`}>

@@ -21,11 +21,11 @@ function rise(delay: number): CSSProperties {
 export function PageHeader({ page, parents = [], children }: PageHeaderProps) {
   return (
     <header id="top" className="relative isolate overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
-      <Aurora fade className="opacity-80" />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_75%_85%_at_25%_0%,black,transparent_75%)]"
+        className="absolute inset-0 -z-10 bg-grid-fade [--grid-fade:75%_85%_at_25%_0%]"
       />
+      <Aurora fade className="opacity-80" />
 
       <div className="container-page">
         <Breadcrumbs
@@ -34,7 +34,7 @@ export function PageHeader({ page, parents = [], children }: PageHeaderProps) {
           style={rise(0)}
         />
 
-        <h1 className="mt-7 max-w-4xl text-[clamp(2.75rem,8.5vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg animate-focus-in">
+        <h1 className="mt-7 max-w-4xl text-[clamp(2.75rem,8.5vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg animate-settle">
           {page.title}
           {page.titleAccent ? (
             <>
@@ -43,10 +43,10 @@ export function PageHeader({ page, parents = [], children }: PageHeaderProps) {
             </>
           ) : null}
         </h1>
-        {/* Blurs in rather than fading, so it paints at once (often the
+        {/* Moves in rather than fading, so it paints at once (often the
             largest element on small screens). */}
         <p
-          className="mt-6 max-w-2xl text-lg leading-relaxed text-muted animate-focus-in sm:text-xl"
+          className="mt-6 max-w-2xl text-lg leading-relaxed text-muted animate-settle sm:text-xl"
           style={rise(120)}
         >
           {page.description}

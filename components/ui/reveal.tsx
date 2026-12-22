@@ -22,7 +22,8 @@ export function Reveal({ children, className, delay = 0, y = 18, as = "div" }: R
   const style = { "--reveal-delay": `${delay}s`, "--reveal-y": `${y}px` } as CSSProperties;
 
   return (
-    <Component data-reveal="" className={className} style={style}>
+    // The inline script may add `data-shown` before React hydrates.
+    <Component data-reveal="" className={className} style={style} suppressHydrationWarning>
       {children}
     </Component>
   );

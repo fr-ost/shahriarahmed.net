@@ -33,7 +33,7 @@ export function Chip({ children, tone = "default", className }: ChipProps) {
 /** Small status indicator, e.g. "Ongoing" or "Current". */
 export function StatusDot({ className }: { className?: string }) {
   return (
-    <span aria-hidden className={cn("relative inline-flex size-2", className)}>
+    <span aria-hidden data-ambient="" className={cn("relative inline-flex size-2", className)}>
       <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent-bright" />
       <span className="relative inline-flex size-2 rounded-full bg-accent-bright" />
     </span>

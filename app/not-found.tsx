@@ -13,7 +13,7 @@ export default function NotFound() {
     >
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_60%_60%_at_50%_45%,black,transparent_75%)]"
+        className="absolute inset-0 -z-10 bg-grid-fade [--grid-fade:60%_60%_at_50%_45%]"
       />
       <div className="container-page">
         <p className="eyebrow text-accent">Error 404</p>

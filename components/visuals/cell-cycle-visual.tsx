@@ -56,7 +56,7 @@ const exitEnd = polar(86, R + 56);
 
 export function CellCycleVisual({ className }: { className?: string }) {
   return (
-    <figure className={className}>
+    <figure data-ambient="" className={className}>
       <div className="relative mx-auto aspect-square w-full max-w-[26rem]">
         <svg
           viewBox="-200 -200 400 400"

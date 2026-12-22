@@ -45,27 +45,39 @@ const POINTER_REACH = 180;
 const BANDS = 4;
 /** How long after the last scroll event the network stays still. */
 const SCROLL_PAUSE = 160;
+/** How long the network drifts when it comes into view, and after the pointer moves. */
+const DRIFT_ON_VIEW = 6000;
+const DRIFT_ON_POINTER = 3000;
+/** The drift slows to a stop over the last part of that time. */
+const SETTLE = 1800;
 
 /**
  * A living molecular network: atoms drift and bond when they pass close to
  * each other, and bond to the pointer as it moves across. Colours follow the
  * theme (`--molecule-*` in styles/globals.css).
  *
- * It starts once the page is idle, pauses off screen, in background tabs
- * and while the page scrolls, runs at 30 fps at no more than 1.5× pixel
- * density (the drift is slow, so it looks the same), and draws a single
- * still frame for visitors who prefer reduced motion. Purely decorative.
+ * Redrawing a canvas this large is the most expensive thing on the page, so
+ * it never runs for its own sake: it drifts for a few seconds when it comes
+ * into view, slows to a stop, and wakes when the pointer moves across it.
+ * At rest there is no animation loop at all. Touch screens and visitors who
+ * prefer reduced motion get a single frame, shown as an image: even a still
+ * canvas makes scrolling heavier. It starts once the page is
+ * idle, pauses off screen, in background tabs and while the page scrolls,
+ * and runs at 30 fps at no more than 1.5× pixel density. Purely decorative.
  */
 export function MoleculeField({ className, density = 1, focus = WHOLE }: MoleculeFieldProps) {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = ref.current;
+    const field = fieldRef.current;
+    const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
+    if (!field || !canvas || !ctx) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const canDrift = () => finePointer && !reducedMotion.matches;
     const frameInterval = 1000 / 30;
     const maxPixelRatio = 1.5;
     const bands: number[][] = Array.from({ length: BANDS }, () => []);
@@ -80,7 +92,13 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
       return d <= inner ? 1 : d >= outer ? 0 : 1 - (d - inner) / (outer - inner);
     };
     let lastDraw = 0;
-    let stillUntil = 0;
+    let driftUntil = 0;
+    /** Time as the network sees it: slows down and stops with the drift. */
+    let clock = 0;
+    let resume: ReturnType<typeof setTimeout> | undefined;
+    /** The canvas in page coordinates, so the pointer needs no layout reads. */
+    let left = 0;
+    let top = 0;
     const pointer = { x: 0, y: 0, active: false };
     let width = 0;
     let height = 0;
@@ -89,9 +107,11 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
     let frame = 0;
     let inView = true;
     let ready = false;
+    let still = "";
+    let stillRequest = 0;
 
     const readColors = () => {
-      const style = getComputedStyle(canvas);
+      const style = getComputedStyle(field);
       const rgb = (name: string) => `rgb(${style.getPropertyValue(name).trim() || "18 163 134"})`;
       colors = {
         node: rgb("--molecule-node"),
@@ -115,9 +135,11 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
     };
 
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
+      const rect = field.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
+      left = rect.left + window.scrollX;
+      top = rect.top + window.scrollY;
       const dpr = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
@@ -132,16 +154,15 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
       while (atoms.length < count) atoms.push(spawn());
     };
 
-    /** `step` is the time since the last frame, in 60 fps frames. */
-    const draw = (time: number, step = 1) => {
+    /** `step` is how far the network moves on, in 60 fps frames. */
+    const draw = (step = 0) => {
       ctx.clearRect(0, 0, width, height);
       const reach = Math.max(90, Math.min(150, width / 8));
       const reachSquared = reach * reach;
-      const moving = !reducedMotion.matches;
 
       if (fades.length !== atoms.length) fades = new Float32Array(atoms.length);
       atoms.forEach((atom, index) => {
-        if (moving) {
+        if (step > 0) {
           atom.x += atom.vx * step;
           atom.y += atom.vy * step;
           if (atom.x < -12) atom.x = width + 12;
@@ -184,7 +205,7 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
       });
 
       // The pointer acts as one more atom: a soft glow that bonds to its neighbours.
-      const pointerFade = pointer.active && moving ? fadeAt(pointer.x, pointer.y) : 0;
+      const pointerFade = pointer.active ? fadeAt(pointer.x, pointer.y) : 0;
       if (pointerFade > 0) {
         const glow = ctx.createRadialGradient(
           pointer.x,
@@ -243,7 +264,7 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
       atoms.forEach((atom, index) => {
         const fade = fades[index];
         if (!atom.hub || fade < 0.05) return;
-        const pulse = 0.5 + 0.5 * Math.sin(time * 0.0016 + atom.phase);
+        const pulse = 0.5 + 0.5 * Math.sin(clock * 0.0016 + atom.phase);
         ctx.globalAlpha = (0.1 + pulse * 0.16) * fade;
         ctx.fillStyle = colors.glow;
         ctx.beginPath();
@@ -259,39 +280,91 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
     };
 
     const loop = (time: number) => {
+      const remaining = driftUntil - time;
+      if (remaining <= 0) {
+        stop();
+        return;
+      }
       frame = requestAnimationFrame(loop);
-      // Hold still while the page scrolls, and keep to the frame budget.
-      if (time < stillUntil || time - lastDraw < frameInterval - 1) return;
-      const step = lastDraw ? Math.min(time - lastDraw, 50) / (1000 / 60) : 1;
+      // Keep to the frame budget.
+      if (time - lastDraw < frameInterval - 1) return;
+      const elapsed =
+        (lastDraw ? Math.min(time - lastDraw, 50) : 16) * Math.min(1, remaining / SETTLE);
       lastDraw = time;
-      draw(time, step);
+      clock += elapsed;
+      draw(elapsed / (1000 / 60));
+    };
+    /** Swap the canvas for an image of what it shows. */
+    const showStill = () => {
+      const request = ++stillRequest;
+      canvas.toBlob(async (blob) => {
+        if (!blob || request !== stillRequest) return;
+        const url = URL.createObjectURL(blob);
+        const image = new Image();
+        image.src = url;
+        await image.decode().catch(() => {});
+        if (request !== stillRequest) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        URL.revokeObjectURL(still);
+        still = url;
+        field.style.backgroundImage = `url(${url})`;
+        canvas.hidden = true;
+        field.dataset.ready = "";
+      });
+    };
+    const hideStill = () => {
+      stillRequest++;
+      if (!still) return;
+      canvas.hidden = false;
+      field.style.backgroundImage = "";
+      URL.revokeObjectURL(still);
+      still = "";
     };
     const start = () => {
-      if (!ready || frame || reducedMotion.matches || !inView || document.hidden) return;
+      if (!ready || frame || !inView || !width || document.hidden || !canDrift()) return;
+      if (performance.now() >= driftUntil) return;
+      hideStill();
       frame = requestAnimationFrame(loop);
     };
     const stop = () => {
+      clearTimeout(resume);
       cancelAnimationFrame(frame);
       frame = 0;
       lastDraw = 0;
     };
+    const drift = (duration: number) => {
+      driftUntil = Math.max(driftUntil, performance.now() + duration);
+      start();
+    };
     const redraw = () => {
-      if (ready && !frame) draw(performance.now());
+      // No size yet, e.g. while a navigation puts the page back: the resize
+      // observer calls again once there is one.
+      if (!ready || frame || !width || !height) return;
+      draw();
+      if (!canDrift()) showStill();
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      pointer.x = x;
-      pointer.y = y;
-      pointer.active = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
+      if (!inView) return;
+      const wasActive = pointer.active;
+      pointer.x = event.pageX - left;
+      pointer.y = event.pageY - top;
+      pointer.active =
+        pointer.x >= 0 && pointer.y >= 0 && pointer.x <= width && pointer.y <= height;
+      if (pointer.active || wasActive) drift(DRIFT_ON_POINTER);
     };
     const onPointerLeave = () => {
+      if (!pointer.active) return;
       pointer.active = false;
+      drift(DRIFT_ON_POINTER);
     };
+    // Hold still while the page scrolls: no loop runs until it has stopped.
     const onScroll = () => {
-      stillUntil = performance.now() + SCROLL_PAUSE;
+      if (!inView || performance.now() > driftUntil) return;
+      stop();
+      resume = setTimeout(start, SCROLL_PAUSE);
     };
     const onVisibility = () => (document.hidden ? stop() : start());
     const onMotionChange = () => {
@@ -306,7 +379,7 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
     });
     const viewObserver = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      if (inView) start();
+      if (inView) drift(DRIFT_ON_VIEW);
       else stop();
     });
     const themeObserver = new MutationObserver(() => {
@@ -319,9 +392,10 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
       ready = true;
       resize();
       readColors();
-      draw(performance.now());
-      canvas.dataset.ready = "";
-      start();
+      redraw();
+      if (!canDrift()) return;
+      field.dataset.ready = "";
+      if (inView) drift(DRIFT_ON_VIEW);
     };
     // Safari has no requestIdleCallback; a short timeout does the same job.
     const hasIdle = typeof window.requestIdleCallback === "function";
@@ -329,16 +403,16 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
       ? window.requestIdleCallback(begin, { timeout: 1500 })
       : setTimeout(begin, 400);
 
-    resizeObserver.observe(canvas);
-    viewObserver.observe(canvas);
+    resizeObserver.observe(field);
+    viewObserver.observe(field);
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
     });
     document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("scroll", onScroll, { passive: true });
     reducedMotion.addEventListener("change", onMotionChange);
     if (finePointer) {
+      window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("pointermove", onPointerMove, { passive: true });
       document.documentElement.addEventListener("pointerleave", onPointerLeave);
     }
@@ -347,6 +421,7 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
       if (hasIdle) window.cancelIdleCallback(idle as number);
       else clearTimeout(idle);
       stop();
+      hideStill();
       resizeObserver.disconnect();
       viewObserver.disconnect();
       themeObserver.disconnect();
@@ -359,13 +434,15 @@ export function MoleculeField({ className, density = 1, focus = WHOLE }: Molecul
   }, [density, focus]);
 
   return (
-    <canvas
-      ref={ref}
+    <div
+      ref={fieldRef}
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-[1.6s] ease-smooth data-ready:opacity-100",
+        "pointer-events-none absolute inset-0 bg-[length:100%_100%] opacity-0 transition-opacity duration-[1.6s] ease-smooth data-ready:opacity-100",
         className,
       )}
-    />
+    >
+      <canvas ref={canvasRef} className="size-full" />
+    </div>
   );
 }

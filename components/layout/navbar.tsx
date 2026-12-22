@@ -10,8 +10,8 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type MouseEvent,
+  type RefObject,
 } from "react";
 import { Mark } from "@/components/icons/mark";
 import type { NavItem } from "@/lib/types";
@@ -27,18 +27,21 @@ interface NavbarProps {
   email: string;
 }
 
-function subscribeToScroll(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true });
-  return () => window.removeEventListener("scroll", onChange);
-}
+/**
+ * True once the marker at the top of the page has scrolled out of view. An
+ * observer rather than a scroll handler, so scrolling itself runs no script.
+ */
+function useScrolled(marker: RefObject<HTMLElement | null>) {
+  const [scrolled, setScrolled] = useState(false);
 
-/** True once the page has scrolled past the threshold. */
-function useScrolled(threshold = 24) {
-  return useSyncExternalStore(
-    subscribeToScroll,
-    () => window.scrollY > threshold,
-    () => false,
-  );
+  useEffect(() => {
+    if (!marker.current) return;
+    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    observer.observe(marker.current);
+    return () => observer.disconnect();
+  }, [marker]);
+
+  return scrolled;
 }
 
 /** Section id of a link to a homepage section ("/#about" → "about"). */
@@ -85,7 +88,8 @@ function prefersReducedMotion() {
 export function Navbar({ items, cta, name, title, email }: NavbarProps) {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const scrolled = useScrolled();
+  const markerRef = useRef<HTMLSpanElement>(null);
+  const scrolled = useScrolled(markerRef);
 
   const sectionIds = useMemo(() => items.flatMap((item) => sectionIdOf(item.href) ?? []), [items]);
   const activeSection = useActiveSection(sectionIds, onHome);
@@ -217,150 +221,161 @@ export function Navbar({ items, cta, name, title, email }: NavbarProps) {
   }
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 print:hidden">
-      <div
-        className={cn(
-          "relative z-10 mx-auto transition-[max-width,padding,margin] duration-500 ease-smooth",
-          scrolled || open
-            ? "mt-2.5 max-w-[68rem] px-2.5 sm:mt-3 sm:px-4"
-            : "mt-0 max-w-[76rem] px-0",
-        )}
-      >
-        <nav
-          aria-label="Primary"
+    <>
+      {/* Scrolls with the page: out of view means the page has moved (useScrolled). */}
+      <span
+        ref={markerRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 h-6 w-px"
+      />
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 print:hidden">
+        <div
           className={cn(
-            "flex items-center justify-between gap-4 rounded-full border transition-[height,background-color,border-color,box-shadow,padding] duration-500 ease-smooth",
+            "relative z-10 mx-auto transition-[max-width,padding,margin] duration-500 ease-smooth",
             scrolled || open
-              ? "h-14 border-line bg-bg/95 pl-4 pr-2 shadow-card sm:pl-5 lg:bg-bg/80 lg:backdrop-blur-xl lg:backdrop-saturate-150"
-              : "h-20 border-transparent bg-transparent px-[clamp(1rem,4vw,3rem)]",
+              ? "mt-2.5 max-w-[68rem] px-2.5 sm:mt-3 sm:px-4"
+              : "mt-0 max-w-[76rem] px-0",
           )}
         >
-          <Link href="/#top" className="group/brand flex items-center gap-2.5 rounded-full text-fg">
-            <Mark className="size-7 transition-transform duration-700 ease-smooth group-hover/brand:rotate-[60deg]" />
-            <span className="flex flex-col leading-none">
-              <span className="text-[0.9375rem] font-semibold tracking-tight">{name}</span>
-              <span
-                className={cn(
-                  "eyebrow overflow-hidden text-[0.625rem] text-faint transition-all duration-500 ease-smooth",
-                  scrolled ? "mt-0 max-h-0 opacity-0" : "mt-1.5 max-h-4 opacity-100",
-                )}
-              >
-                {title}
-              </span>
-            </span>
-          </Link>
-
-          <div ref={listRef} className="relative hidden items-center lg:flex">
-            <span
-              ref={indicatorRef}
-              aria-hidden
-              className="absolute inset-y-0 left-0 my-auto h-8 rounded-full bg-subtle opacity-0 ring-1 ring-line transition-[transform,width,opacity] duration-500 ease-smooth"
-            />
-            <ul className="flex items-center">
-              {items.map((item) => {
-                const isActive = activeHref === item.href;
-                return (
-                  <li key={item.href} data-nav-key={item.href} className="relative">
-                    <Link
-                      href={item.href}
-                      aria-current={isActive ? (onHome ? "true" : "page") : undefined}
-                      className={cn(
-                        "relative block rounded-full px-3.5 py-1.5 text-sm transition-colors duration-300 xl:px-4",
-                        isActive ? "text-fg" : "text-muted hover:text-fg",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div className="flex items-center gap-1">
+          <nav
+            aria-label="Primary"
+            className={cn(
+              "flex items-center justify-between gap-4 rounded-full border transition-[height,background-color,border-color,box-shadow,padding] duration-500 ease-smooth",
+              scrolled || open
+                ? "h-14 border-line bg-bg pl-4 pr-2 shadow-card sm:pl-5"
+                : "h-20 border-transparent bg-transparent px-[clamp(1rem,4vw,3rem)]",
+            )}
+          >
             <Link
-              href={cta.href}
-              aria-current={pathname === cta.href ? "page" : undefined}
-              className="group/cta mr-1.5 hidden h-9 items-center gap-1.5 rounded-full bg-fg pl-4 pr-3 text-sm font-medium text-bg shadow-card transition-[background-color,box-shadow] duration-300 hover:bg-fg/85 hover:shadow-float lg:inline-flex"
+              href="/#top"
+              className="group/brand flex items-center gap-2.5 rounded-full text-fg"
             >
-              {cta.label}
-              <ArrowRight
-                aria-hidden
-                className="size-3.5 transition-transform duration-300 ease-smooth group-hover/cta:translate-x-0.5"
-              />
-            </Link>
-            <ThemeToggle />
-            <button
-              ref={menuButtonRef}
-              type="button"
-              className="group/menu relative inline-flex size-11 items-center justify-center rounded-full text-fg transition-colors hover:bg-subtle lg:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen(!open)}
-            >
-              <span aria-hidden className="relative block h-3 w-[1.125rem]">
-                <span className="absolute left-0 top-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-500 ease-smooth group-aria-expanded/menu:translate-y-[5.25px] group-aria-expanded/menu:rotate-45" />
-                <span className="absolute bottom-0 left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-500 ease-smooth group-aria-expanded/menu:-translate-y-[5.25px] group-aria-expanded/menu:-rotate-45" />
+              <Mark className="size-7 transition-transform duration-700 ease-smooth group-hover/brand:rotate-[60deg]" />
+              <span className="flex flex-col leading-none">
+                <span className="text-[0.9375rem] font-semibold tracking-tight">{name}</span>
+                <span
+                  className={cn(
+                    "eyebrow overflow-hidden text-[0.625rem] text-faint transition-all duration-500 ease-smooth",
+                    scrolled ? "mt-0 max-h-0 opacity-0" : "mt-1.5 max-h-4 opacity-100",
+                  )}
+                >
+                  {title}
+                </span>
               </span>
-            </button>
-          </div>
-        </nav>
-      </div>
+            </Link>
 
-      {open ? (
-        <div
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation"
-          className="menu-in fixed inset-0 z-0 overflow-y-auto overscroll-contain bg-bg lg:hidden"
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-grid mask-fade-b opacity-60"
-          />
-          <div className="container-page relative flex min-h-full flex-col pb-10 pt-28">
-            <nav aria-label="Mobile">
-              <ul className="flex flex-col">
-                {[...items, cta].map((item, index) => (
-                  <li
-                    key={item.href}
-                    className="menu-item-in border-b border-line"
-                    style={{ animationDelay: `${60 + index * 45}ms` }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={(event) => onMenuLink(event, item.href)}
-                      aria-current={
-                        activeHref === item.href ? (onHome ? "true" : "page") : undefined
-                      }
-                      className="group/link flex items-baseline gap-4 py-4 text-fg"
-                    >
-                      <span className="eyebrow w-6 text-faint group-aria-[current]/link:text-accent">
-                        {pad2(index + 1)}
-                      </span>
-                      <span className="text-[2rem] font-semibold leading-none tracking-[-0.035em] transition-transform duration-500 ease-smooth group-hover/link:translate-x-1">
+            <div ref={listRef} className="relative hidden items-center lg:flex">
+              <span
+                ref={indicatorRef}
+                aria-hidden
+                className="absolute inset-y-0 left-0 my-auto h-8 rounded-full bg-subtle opacity-0 ring-1 ring-line transition-[transform,width,opacity] duration-500 ease-smooth"
+              />
+              <ul className="flex items-center">
+                {items.map((item) => {
+                  const isActive = activeHref === item.href;
+                  return (
+                    <li key={item.href} data-nav-key={item.href} className="relative">
+                      <Link
+                        href={item.href}
+                        aria-current={isActive ? (onHome ? "true" : "page") : undefined}
+                        className={cn(
+                          "relative block rounded-full px-3.5 py-1.5 text-sm transition-colors duration-300 xl:px-4",
+                          isActive ? "text-fg" : "text-muted hover:text-fg",
+                        )}
+                      >
                         {item.label}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
-            </nav>
+            </div>
 
-            <div className="menu-in mt-auto pt-12" style={{ animationDelay: "400ms" }}>
-              <p className="eyebrow text-faint">Get in touch</p>
-              <a
-                href={`mailto:${email}`}
-                className="mt-2 inline-block break-all text-xl font-medium tracking-[-0.02em] text-fg underline decoration-line-strong underline-offset-[6px] transition-colors hover:decoration-accent"
+            <div className="flex items-center gap-1">
+              <Link
+                href={cta.href}
+                aria-current={pathname === cta.href ? "page" : undefined}
+                className="group/cta mr-1.5 hidden h-9 items-center gap-1.5 rounded-full bg-fg pl-4 pr-3 text-sm font-medium text-bg shadow-card transition-[background-color,box-shadow] duration-300 hover:bg-fg/85 hover:shadow-float lg:inline-flex"
               >
-                {email}
-              </a>
+                {cta.label}
+                <ArrowRight
+                  aria-hidden
+                  className="size-3.5 transition-transform duration-300 ease-smooth group-hover/cta:translate-x-0.5"
+                />
+              </Link>
+              <ThemeToggle />
+              <button
+                ref={menuButtonRef}
+                type="button"
+                className="group/menu relative inline-flex size-11 items-center justify-center rounded-full text-fg transition-colors hover:bg-subtle lg:hidden"
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                aria-label={open ? "Close menu" : "Open menu"}
+                onClick={() => setOpen(!open)}
+              >
+                <span aria-hidden className="relative block h-3 w-[1.125rem]">
+                  <span className="absolute left-0 top-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-500 ease-smooth group-aria-expanded/menu:translate-y-[5.25px] group-aria-expanded/menu:rotate-45" />
+                  <span className="absolute bottom-0 left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-500 ease-smooth group-aria-expanded/menu:-translate-y-[5.25px] group-aria-expanded/menu:-rotate-45" />
+                </span>
+              </button>
+            </div>
+          </nav>
+        </div>
+
+        {open ? (
+          <div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className="menu-in fixed inset-0 z-0 overflow-y-auto overscroll-contain bg-bg lg:hidden"
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-grid mask-fade-b opacity-60"
+            />
+            <div className="container-page relative flex min-h-full flex-col pb-10 pt-28">
+              <nav aria-label="Mobile">
+                <ul className="flex flex-col">
+                  {[...items, cta].map((item, index) => (
+                    <li
+                      key={item.href}
+                      className="menu-item-in border-b border-line"
+                      style={{ animationDelay: `${60 + index * 45}ms` }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={(event) => onMenuLink(event, item.href)}
+                        aria-current={
+                          activeHref === item.href ? (onHome ? "true" : "page") : undefined
+                        }
+                        className="group/link flex items-baseline gap-4 py-4 text-fg"
+                      >
+                        <span className="eyebrow w-6 text-faint group-aria-[current]/link:text-accent">
+                          {pad2(index + 1)}
+                        </span>
+                        <span className="text-[2rem] font-semibold leading-none tracking-[-0.035em] transition-transform duration-500 ease-smooth group-hover/link:translate-x-1">
+                          {item.label}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="menu-in mt-auto pt-12" style={{ animationDelay: "400ms" }}>
+                <p className="eyebrow text-faint">Get in touch</p>
+                <a
+                  href={`mailto:${email}`}
+                  className="mt-2 inline-block break-all text-xl font-medium tracking-[-0.02em] text-fg underline decoration-line-strong underline-offset-[6px] transition-colors hover:decoration-accent"
+                >
+                  {email}
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      ) : null}
-    </header>
+        ) : null}
+      </header>
+    </>
   );
 }

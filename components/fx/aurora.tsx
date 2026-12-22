@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 interface AuroraProps {
   className?: string;
-  /** Fade out towards the bottom edge, so a section can end without a seam. */
+  /** Fade into the page colour towards the bottom edge, so a section can end without a seam. */
   fade?: boolean;
 }
 
@@ -17,7 +17,9 @@ export function Aurora({ className, fade = false }: AuroraProps) {
       aria-hidden
       className={cn(
         "pointer-events-none absolute inset-0 -z-10 overflow-hidden",
-        fade && "[mask-image:linear-gradient(to_bottom,black_45%,transparent)]",
+        // Painted over with the page colour rather than masked, which is slow at this size.
+        fade &&
+          "after:absolute after:inset-0 after:bg-[linear-gradient(to_bottom,transparent_45%,var(--bg))] after:content-['']",
         className,
       )}
     >

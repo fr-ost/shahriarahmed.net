@@ -26,8 +26,10 @@ function schedule() {
 
 /**
  * One segment of a timeline rail that fills with colour as the visitor
- * scrolls past it, so the timeline draws itself. All segments share one
- * scroll handler that runs at most once per frame.
+ * scrolls past it, so the timeline draws itself. CSS ties the fill to the
+ * scroll position where that is supported (see `.rail` in
+ * styles/globals.css); elsewhere all segments share one scroll handler that
+ * runs at most once per frame.
  */
 export function RailSegment({ className }: { className?: string }) {
   const railRef = useRef<HTMLSpanElement>(null);
@@ -36,7 +38,7 @@ export function RailSegment({ className }: { className?: string }) {
   useEffect(() => {
     const rail = railRef.current;
     const fill = fillRef.current;
-    if (!rail || !fill) return;
+    if (!rail || !fill || CSS.supports("animation-timeline", "scroll()")) return;
     const segment = { rail, fill };
     if (segments.size === 0) {
       window.addEventListener("scroll", schedule, { passive: true });
@@ -54,10 +56,10 @@ export function RailSegment({ className }: { className?: string }) {
   }, []);
 
   return (
-    <span ref={railRef} aria-hidden className={cn("absolute w-px bg-line-strong", className)}>
+    <span ref={railRef} aria-hidden className={cn("rail absolute w-px bg-line-strong", className)}>
       <span
         ref={fillRef}
-        className="absolute inset-0 origin-top bg-[linear-gradient(to_bottom,var(--accent-bright),#38bdf8)]"
+        className="rail-fill absolute inset-0 origin-top bg-[linear-gradient(to_bottom,var(--accent-bright),#38bdf8)]"
         style={{ transform: "scaleY(0)" }}
       />
     </span>

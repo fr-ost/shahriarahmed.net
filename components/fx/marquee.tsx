@@ -16,7 +16,7 @@ interface MarqueeProps {
 /**
  * An endless ticker. The list is announced once; the copy that makes the
  * loop seamless is hidden from assistive technology. It pauses on hover and
- * becomes a static, wrapped list for visitors who prefer reduced motion.
+ * off screen, and becomes a static, wrapped list for visitors who prefer reduced motion.
  */
 export function Marquee({
   items,
@@ -43,6 +43,7 @@ export function Marquee({
   return (
     <div
       className={cn("marquee", className)}
+      data-ambient=""
       data-reverse={reverse ? "" : undefined}
       style={{ "--marquee-duration": `${duration}s` } as CSSProperties}
     >

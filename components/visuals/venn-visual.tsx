@@ -62,7 +62,7 @@ function layerStyle(field: Field) {
 
 export function VennVisual({ name, className }: { name: string; className?: string }) {
   return (
-    <figure className={className}>
+    <figure data-ambient="" className={className}>
       <div className="relative mx-auto aspect-square w-full max-w-[30rem]">
         <div
           aria-hidden

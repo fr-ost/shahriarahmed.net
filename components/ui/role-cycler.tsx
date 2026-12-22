@@ -1,7 +1,7 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
@@ -21,18 +21,31 @@ export function RoleCycler({ roles, interval = 2600 }: RoleCyclerProps) {
   const [{ index, previous }, setRole] = useState({ index: 0, previous: -1 });
   const [paused, setPaused] = useState(false);
   const reduceMotion = usePrefersReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useRef(true);
   const running = !paused && !reduceMotion && roles.length > 1;
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      inView.current = entry.isIntersecting;
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => {
+      // Nothing to animate while it is scrolled away or in a background tab.
+      if (!inView.current || document.hidden) return;
       setRole((role) => ({ index: (role.index + 1) % roles.length, previous: role.index }));
     }, interval);
     return () => window.clearInterval(id);
   }, [running, interval, roles.length]);
 
   return (
-    <span className="inline-flex items-center gap-3">
+    <span ref={ref} className="inline-flex items-center gap-3">
       <span className="sr-only">{roles.join(", ")}</span>
       <span aria-hidden className="relative inline-grid overflow-hidden py-[0.08em]">
         {previous >= 0 ? (

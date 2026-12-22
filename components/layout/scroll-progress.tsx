@@ -3,15 +3,17 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Hairline reading-progress indicator along the top edge of the viewport,
- * updated at most once per frame while the page scrolls.
+ * Hairline reading-progress indicator along the top edge of the viewport.
+ * CSS ties it to the scroll position where that is supported (see
+ * `.scroll-progress` in styles/globals.css); elsewhere a scroll handler
+ * updates it at most once per frame.
  */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const bar = ref.current;
-    if (!bar) return;
+    if (!bar || CSS.supports("animation-timeline", "scroll()")) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -35,7 +37,7 @@ export function ScrollProgress() {
     <div
       ref={ref}
       aria-hidden
-      className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-accent-bright print:hidden"
+      className="scroll-progress fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-accent-bright print:hidden"
       style={{ transform: "scaleX(0)" }}
     />
   );

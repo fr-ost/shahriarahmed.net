@@ -67,12 +67,12 @@ export function Hero({ cvLink }: { cvLink: CvLink }) {
       aria-labelledby="hero-title"
       className="relative isolate flex flex-col overflow-hidden pt-28 sm:pt-32 lg:min-h-[100svh]"
     >
-      {/* Background: drifting aurora, a fading lab grid and a live molecular network */}
-      <Aurora fade />
+      {/* Background: a fading lab grid, a still aurora and a molecular network */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-grid opacity-80 [mask-image:radial-gradient(ellipse_70%_65%_at_50%_35%,black,transparent_78%)]"
+        className="absolute inset-0 -z-10 bg-grid-fade opacity-80 [--grid-fade-end:78%] [--grid-fade:70%_65%_at_50%_35%]"
       />
+      <Aurora fade />
       <MoleculeField className="-z-10" focus={networkFocus} />
 
       <div className="container-page grid flex-1 grid-cols-1 items-center gap-14 pb-10 lg:grid-cols-12 lg:gap-8 lg:pb-6">
@@ -97,10 +97,10 @@ export function Hero({ cvLink }: { cvLink: CvLink }) {
             id="hero-title"
             className="mt-8 text-[clamp(3.75rem,15vw,9.25rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-fg"
           >
-            <span className="block animate-focus-in" style={rise(80)}>
-              {person.givenName}
-            </span>{" "}
-            <span className="block text-gradient animate-name">{person.familyName}</span>
+            <span className="block animate-settle">{person.givenName}</span>{" "}
+            <span className="block text-gradient animate-settle" style={rise(80)}>
+              {person.familyName}
+            </span>
           </h1>
 
           <p
@@ -112,8 +112,8 @@ export function Hero({ cvLink }: { cvLink: CvLink }) {
           </p>
 
           <p
-            className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl animate-focus-in"
-            style={rise(340)}
+            className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl animate-settle"
+            style={rise(160)}
           >
             {hero.description}
           </p>
@@ -178,7 +178,7 @@ export function Hero({ cvLink }: { cvLink: CvLink }) {
           {/* Soft glow behind the portrait */}
           <div
             aria-hidden
-            className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] opacity-70 blur-2xl"
+            className="absolute -inset-16 -z-10 rounded-full bg-[radial-gradient(closest-side,var(--glow),color-mix(in_srgb,var(--glow)_45%,transparent)_55%,transparent)] opacity-70"
           />
 
           <Tilt max={6}>

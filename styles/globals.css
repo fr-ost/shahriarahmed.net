@@ -120,8 +120,9 @@
 
   --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   /* Visible from the first frame (no opacity change) so the hero heading
-     counts as the Largest Contentful Paint immediately. */
-  --animate-focus-in: focus-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+     counts as the Largest Contentful Paint immediately. Movement only: an
+     animated blur on text this large made the first second stutter. */
+  --animate-settle: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade: fade 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-spin-slow: rotate-cw 160s linear infinite;
   --animate-spin-slower: rotate-cw 240s linear infinite;
@@ -130,9 +131,11 @@
   --animate-orbit-a: rotate-cw 26s linear infinite;
   --animate-orbit-b: rotate-ccw 32s linear infinite;
   --animate-orbit-c: rotate-cw 38s linear infinite;
-  --animate-pulse-ring: pulse-ring 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-scroll-dot: scroll-dot 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  /* These end where they began and then rest. While any animation runs, the
+     browser redraws the whole screen on every frame, however small it is. */
+  --animate-pulse-ring: pulse-ring 3.6s cubic-bezier(0.22, 1, 0.36, 1) 4;
+  --animate-float: float 7s ease-in-out 2;
+  --animate-scroll-dot: scroll-dot 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6;
   --animate-spin-ring: rotate-cw 12s linear infinite;
 
   @keyframes rise {
@@ -146,13 +149,11 @@
     }
   }
 
-  @keyframes focus-in {
+  @keyframes settle {
     from {
-      filter: blur(10px);
-      transform: translate3d(0, 0.08em, 0);
+      transform: translate3d(0, 14px, 0);
     }
     to {
-      filter: blur(0);
       transform: none;
     }
   }
@@ -191,17 +192,19 @@
   @keyframes scroll-dot {
     0% {
       transform: translateY(0);
-      opacity: 0;
-    }
-    20% {
       opacity: 1;
     }
-    80% {
+    60% {
       transform: translateY(12px);
       opacity: 0;
     }
-    100% {
+    61% {
+      transform: translateY(0);
       opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
     }
   }
 
@@ -308,6 +311,20 @@
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+/* The same grid fading out from a point (--grid-fade: size and position). It
+   is painted over with the page colour rather than masked: a mask this large
+   is slow to draw. Put it under anything that should not fade with it. */
+@utility bg-grid-fade {
+  background-image:
+    radial-gradient(ellipse var(--grid-fade), transparent, var(--bg) var(--grid-fade-end, 75%)),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    56px 56px,
+    56px 56px;
 }
 
 @utility bg-grid-panel {
@@ -483,11 +500,20 @@
   background: radial-gradient(closest-side, var(--aurora-3), transparent);
 }
 
+/* Looping animations (tickers, orbits, status dots) only run on screen: the
+   page's observer sets data-live (lib/reveal.ts). */
+[data-ambient]:not([data-live]),
+[data-ambient]:not([data-live]) * {
+  animation-play-state: paused !important;
+}
+
 /* Reveal on scroll (components/ui/reveal.tsx, lib/reveal.ts): one observer
-   adds data-shown, and a CSS transition does the rest, on the compositor. */
+   adds data-shown, and a CSS transition does the rest, on the compositor.
+   2D transforms here: a 3D one would give every waiting element its own
+   layer in memory. */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, var(--reveal-y, 18px), 0);
+  transform: translateY(var(--reveal-y, 18px));
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
@@ -500,13 +526,52 @@
 
 /* Heading words rise one after another (components/fx/reveal-words.tsx). */
 [data-reveal-word] {
-  transform: translate3d(0, 108%, 0);
+  transform: translateY(108%);
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)
     calc(var(--reveal-delay, 0s) + var(--i, 0) * 0.07s);
 }
 
 [data-shown] [data-reveal-word] {
   transform: none;
+}
+
+/* Progress bar and timeline rails follow the scroll position without any
+   script, where the browser supports it (components/layout/scroll-progress.tsx
+   and components/fx/rail-segment.tsx cover the rest). */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  /* From when the rail's top passes 85% of the viewport until its bottom passes 55%. */
+  .rail {
+    view-timeline: --rail block;
+    view-timeline-inset: 55% 15%;
+  }
+
+  .rail-fill {
+    animation: grow-y linear both;
+    animation-timeline: --rail;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 /* Role cycler (components/ui/role-cycler.tsx). */
@@ -701,11 +766,6 @@
     transparent 62%,
     var(--accent-bright)
   );
-}
-
-/* The surname in the hero sharpens into view. */
-.animate-name {
-  animation: focus-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
 }
 
 /* ── Motion preferences ────────────────────────────────────────────────── */
