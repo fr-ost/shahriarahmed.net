@@ -43,6 +43,12 @@ try {
   const response = await page.goto(`${base}/cv`, { waitUntil: "networkidle" });
   if (!response?.ok()) throw new Error(`GET ${base}/cv returned ${response?.status()}`);
   await page.evaluate(() => document.fonts.ready);
+  // Links to this site must open the live site from the PDF, not `base`.
+  await page.evaluate(() => {
+    const { origin } = new URL(document.querySelector('link[rel="canonical"]').href);
+    for (const link of document.querySelectorAll('a[href^="/"]'))
+      link.href = origin + link.getAttribute("href");
+  });
   const pdf = await page.pdf({
     format: "A4",
     printBackground: false,

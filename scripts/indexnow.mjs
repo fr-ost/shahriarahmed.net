@@ -10,10 +10,10 @@
  *                                         (used by .github/workflows/indexnow.yml)
  *
  * The key is the name of the 32-character hex .txt file in public/, which
- * the site serves at https://shahriarahmed.net/<key>.txt. Keep that one file
- * as the only copy of the key. Run this only after the host switch in
- * docs/seo-geo/HOST_SWITCH.md, when the bare domain answers 200: IndexNow
- * checks the key file on the bare domain.
+ * the site serves at https://www.shahriarahmed.net/<key>.txt. Keep that one
+ * file as the only copy of the key. IndexNow checks the key file on the same
+ * host as the pages, so HOST must be the one that answers without a redirect
+ * (docs/seo-geo/HOST_SWITCH.md).
  *
  * Uses built-in Node only (Node 18 or later).
  */
@@ -21,7 +21,7 @@
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const HOST = "shahriarahmed.net";
+const HOST = "www.shahriarahmed.net";
 const ORIGIN = `https://${HOST}`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 
@@ -56,9 +56,9 @@ if (keyBody !== key) {
   console.error(
     `${keyLocation} answered ${keyResponse.status}${keyResponse.headers.get("location") ? ` (redirect to ${keyResponse.headers.get("location")})` : ""}, not 200 with the key.`,
   );
-  console.error("Deploy the key file and finish docs/seo-geo/HOST_SWITCH.md first.");
+  console.error("Deploy the key file first, and check the host with: npm run check:host");
   if (soft) {
-    console.log("::warning::IndexNow skipped: the key file is not live on the bare domain yet.");
+    console.log(`::warning::IndexNow skipped: the key file is not live on ${HOST} yet.`);
     process.exit(0);
   }
   if (!dryRun) process.exit(1);

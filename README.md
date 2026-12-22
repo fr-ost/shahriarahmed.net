@@ -12,7 +12,7 @@ _A fully static personal site for research, Unique Labs, projects, and a printab
 
 <br/>
 
-<a href="https://shahriarahmed.net"><img alt="Live site: shahriarahmed.net" src="https://img.shields.io/badge/shahriarahmed.net-6C2BD9?style=for-the-badge"/></a>
+<a href="https://www.shahriarahmed.net"><img alt="Live site: shahriarahmed.net" src="https://img.shields.io/badge/shahriarahmed.net-6C2BD9?style=for-the-badge"/></a>
 <a href="https://www.uniquelabs.org"><img alt="Unique Labs" src="https://img.shields.io/badge/Unique_Labs-FF2E93?style=for-the-badge"/></a>
 <a href="https://github.com/fr-ost"><img alt="GitHub: fr-ost" src="https://img.shields.io/badge/fr--ost-B45309?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
 
@@ -30,7 +30,7 @@ _A fully static personal site for research, Unique Labs, projects, and a printab
 
 ## ✨ Overview
 
-Personal website of **Shahriar Ahmed**, Co-Founder & COO of [Unique Labs](https://www.uniquelabs.org) and Biochemistry & Molecular Biology researcher at the University of Rajshahi. It is live at [shahriarahmed.net](https://shahriarahmed.net).
+Personal website of **Shahriar Ahmed**, Co-Founder & COO of [Unique Labs](https://www.uniquelabs.org) and Biochemistry & Molecular Biology researcher at the University of Rajshahi. It is live at [shahriarahmed.net](https://www.shahriarahmed.net).
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS v4, and [Lucide](https://lucide.dev) icons. The site is fully static: every route is prerendered at build time. Text, links, and facts live in data files. Components only render what is there.
 
@@ -79,7 +79,7 @@ npm run dev        # http://localhost:3000
 | `npm run icons`      | Regenerate the favicon and app icons from `scripts/generate-icons.mjs`                                                      |
 | `npm run cv:pdf`     | Print `/cv` to `public/Shahriar-Ahmed-CV.pdf` (see [The CV](#the-cv))                                                       |
 | `npm run seo:check`  | Check titles, canonicals, JSON-LD, dashes and llms files of a running build, e.g. `npm run seo:check http://localhost:3000` |
-| `npm run check:host` | Check that www redirects to the bare domain (see `docs/seo-geo/HOST_SWITCH.md`)                                             |
+| `npm run check:host` | Check that www answers and the bare domain redirects to it (see `docs/seo-geo/HOST_SWITCH.md`)                              |
 | `npm run indexnow`   | Send the live sitemap's URLs to IndexNow; `-- --changed-days 2` sends only recent changes, `-- --dry-run` sends nothing     |
 
 No environment variables are required to build or run the site.
@@ -90,12 +90,11 @@ No environment variables are required to build or run the site.
 
 Set these in the host (Vercel → Project → Settings → Environment Variables), then redeploy. Names only — never commit values. `.env*` is gitignored.
 
-| Variable                   | Required | What it does                                                                                                                                                                                                                                                                |
-| -------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`     | No       | Overrides the canonical site URL. Default is `https://shahriarahmed.net`. Set `https://www.shahriarahmed.net` only if `www` is the host Vercel serves without redirecting. Every canonical link, the sitemap, `robots.txt`, structured data, and `llms.txt` use this value. |
-| `GOOGLE_SITE_VERIFICATION` | No       | The code from Google Search Console's "HTML tag" method. Adds that `<meta>` verification tag to every page.                                                                                                                                                                 |
-| `BING_SITE_VERIFICATION`   | No       | The code from Bing Webmaster Tools. Adds that `<meta>` verification tag to every page.                                                                                                                                                                                      |
-| `CV_URL`                   | No       | Base URL for `npm run cv:pdf` only. Default is `http://localhost:3000`. The first argument overrides it.                                                                                                                                                                    |
+| Variable                   | Required | What it does                                                                                                |
+| -------------------------- | -------- | ----------------------------------------------------------------------------------------------------------- |
+| `GOOGLE_SITE_VERIFICATION` | No       | The code from Google Search Console's "HTML tag" method. Adds that `<meta>` verification tag to every page. |
+| `BING_SITE_VERIFICATION`   | No       | The code from Bing Webmaster Tools. Adds that `<meta>` verification tag to every page.                      |
+| `CV_URL`                   | No       | Base URL for `npm run cv:pdf` only. Default is `http://localhost:3000`. The first argument overrides it.    |
 
 ## ✏️ Editing content
 
@@ -223,7 +222,7 @@ These are intentionally left empty rather than invented:
 <br/>
 
 - **Titles and descriptions.** Every page has its own title, description, and canonical URL (`seoTitle` and `seoDescription` in `pages`; the homepage uses `site.title` and `site.description`). Keep titles to 60 characters or fewer, with " | " as the separator, and descriptions between 120 and 160 characters. Do not use em or en dashes in any copy: use a comma, colon or period, and "to" for ranges (2021 to 2026). Write counts with the helpers in the data (for example `extensionsInWords` and `partnerStats`), not by hand. Run `npm run seo:check http://localhost:3000` against a local build to check all of this.
-- **IndexNow.** The key is the 32-character hex `.txt` file in `public/`; keep it as the only copy. After each production deploy, `.github/workflows/indexnow.yml` sends the pages whose `updatedAt` is in the last two days. It skips with a warning until the bare domain serves the key file (after the host switch).
+- **IndexNow.** The key is the 32-character hex `.txt` file in `public/`; keep it as the only copy. After each production deploy, `.github/workflows/indexnow.yml` sends the pages whose `updatedAt` is in the last two days. It skips with a warning if the key file is not live.
 - **Search engine verification.** Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` (the `msvalidate.01` value) in Vercel to add the verification meta tags. Leave them unset to add nothing.
 - **Structured data.** Every page describes itself and points to the same person, website, and company (`lib/json-ld.ts`), including the alternative name `person.fullName`, the profile links, the ORCID iD, the University of Rajshahi and Unique Labs, plus a breadcrumb.
 - **UnfollowX Pro.** Its privacy page describes the extension as a `SoftwareApplication` whose canonical page is its own website, www.unfollowx.com.
@@ -237,8 +236,8 @@ These are intentionally left empty rather than invented:
 
 The site already does the on-page work. Titles and headings lead with "Shahriar Ahmed", the homepage is a `ProfilePage` about you, and the structured data lists the name variants (Shahriar, Shahriar Ahmed Tushar) and links every profile. What moves rankings from there:
 
-1. **Google Search Console.** Verify the domain (a DNS record in Vercel, or `GOOGLE_SITE_VERIFICATION`). Submit `https://shahriarahmed.net/sitemap.xml` (Sitemaps) and use URL Inspection → Request indexing for `/`, `/about`, `/contact`, and `/unique-labs`. Do the same in Bing Webmaster Tools. Bing can import from Search Console. `BING_SITE_VERIFICATION` covers Bing's HTML-tag method.
-2. **Link back from every profile.** Put `https://shahriarahmed.net` on Google Scholar (homepage field), ORCID (websites), LinkedIn (contact info), GitHub, X, Instagram, Facebook, and Telegram, using the same name, "Shahriar Ahmed", on each. On publications, the name is Shahriar Ahmed Tushar. Links from these profiles are what tie the name to this site.
+1. **Google Search Console.** Verify the domain (a DNS record in Vercel, or `GOOGLE_SITE_VERIFICATION`). Submit `https://www.shahriarahmed.net/sitemap.xml` (Sitemaps) and use URL Inspection → Request indexing for `/`, `/about`, `/contact`, and `/unique-labs`. Do the same in Bing Webmaster Tools. Bing can import from Search Console. `BING_SITE_VERIFICATION` covers Bing's HTML-tag method.
+2. **Link back from every profile.** Put `https://www.shahriarahmed.net` on Google Scholar (homepage field), ORCID (websites), LinkedIn (contact info), GitHub, X, Instagram, Facebook, and Telegram, using the same name, "Shahriar Ahmed", on each. On publications, the name is Shahriar Ahmed Tushar. Links from these profiles are what tie the name to this site.
 3. **Use the address.** Email signature, papers' author pages, conference bios, and Unique Labs' channels.
 
 [`vercel.json`](vercel.json) pins the framework (Next.js), build command, and output directory, so deployments work even if the project's dashboard settings are wrong. Without it, a project whose **Framework Preset** was saved as **Other** (for example because it was imported while the repository was still empty) is built as a plain static site from `public/`, and every page returns Vercel's `404: NOT_FOUND`.
@@ -316,7 +315,7 @@ public/               Portrait, manifest icons, extension icons and covers, the 
 1. Push this repository to GitHub.
 2. In Vercel, choose **Add New… → Project** and import the repository.
 3. Click **Deploy**.
-4. Under **Project → Settings → Domains**, add `shahriarahmed.net` as the **primary** domain and `www.shahriarahmed.net` **redirecting (308) to it**, then add the DNS records Vercel shows at your domain registrar. The apex must be the address Vercel serves without redirecting, because every canonical link, the sitemap, and the structured data use it (see [`docs/SEO.md`](docs/SEO.md), section B). To use `www` instead, set `NEXT_PUBLIC_SITE_URL` to `https://www.shahriarahmed.net`.
+4. Under **Project → Settings → Domains**, add `www.shahriarahmed.net` as the **primary** domain and `shahriarahmed.net` **redirecting (308) to it**, then add the DNS records Vercel shows at your domain registrar. `www` must be the address Vercel serves without redirecting, because every canonical link, the sitemap, and the structured data use it. It is `site.url` in `data/portfolio.ts` (see [`docs/seo-geo/HOST_SWITCH.md`](docs/seo-geo/HOST_SWITCH.md)).
 
 No environment variables are required. `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` are optional and are described under [Configuration](#configuration).
 
@@ -332,7 +331,7 @@ Fonts are licensed under the SIL Open Font License 1.1 (see `assets/fonts/`). Br
 
 Built by **[Shahriar Ahmed](https://github.com/fr-ost)**, Co-Founder & COO of **[Unique Labs](https://www.uniquelabs.org)**.
 
-[shahriarahmed.net](https://shahriarahmed.net) · [GitHub](https://github.com/fr-ost) · [Unique Labs](https://www.uniquelabs.org)
+[shahriarahmed.net](https://www.shahriarahmed.net) · [GitHub](https://github.com/fr-ost) · [Unique Labs](https://www.uniquelabs.org)
 
 <div align="center">
 

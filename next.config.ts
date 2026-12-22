@@ -8,8 +8,8 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
   },
-  // HTTPS only, for this host and its subdomains (www). Vercel sends a
-  // shorter HSTS header by default; this one replaces it.
+  // HTTPS only, for this host and its subdomains. Vercel sends a shorter
+  // HSTS header by default; this one replaces it.
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   // A CSP that cannot break the page: it limits framing, plugins, the base
   // URL and form targets, but not scripts or styles (Next.js inlines its own

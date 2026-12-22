@@ -56,11 +56,12 @@ export const site = {
    * The site's one address. Every absolute URL comes from it: metadataBase,
    * canonical links, the sitemap, robots.txt, structured data, the llms
    * files and share images. It must be the host Vercel serves without a
-   * redirect (Vercel → Settings → Domains → primary domain): see
-   * docs/seo-geo/HOST_SWITCH.md. Fixed on purpose, so no setting can split
-   * the site across two hosts.
+   * redirect (Vercel → Settings → Domains → primary domain), which is www:
+   * see docs/seo-geo/HOST_SWITCH.md. Fixed on purpose, so no setting can
+   * split the site across two hosts.
    */
-  url: "https://shahriarahmed.net",
+  url: "https://www.shahriarahmed.net",
+  /** The short name for people to read. It redirects to `url`. */
   domain: "shahriarahmed.net",
   /** When the homepage content last changed (YYYY-MM-DD); see lib/lastmod.ts. */
   updatedAt: "2026-12-22",

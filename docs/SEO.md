@@ -35,10 +35,9 @@ Where things live:
 The site was already technically sound (server-rendered, unique titles,
 rich structured data, Lighthouse SEO 100). The two critical problems were
 outside the content. First, the domain set-up: Vercel redirects the apex to
-`www`, while every canonical link points at the apex. Second, product icons
-were broken because the Vercel image quota had run out (HTTP 402). The
-image problem is now fixed in code. The host problem needs one setting in
-Vercel (section B).
+`www`, while every canonical link pointed at the apex. Second, product icons
+were broken because the Vercel image quota had run out (HTTP 402). Both are
+now fixed in code (section B covers the host).
 
 On top of that, this change adds:
 
@@ -59,7 +58,7 @@ writing.
 
 | #   | Fix                                                                                                                         | Impact      | Effort | Status                  |
 | --- | --------------------------------------------------------------------------------------------------------------------------- | ----------- | ------ | ----------------------- |
-| 1   | Make the apex `shahriarahmed.net` the primary domain in Vercel, with `www` 308-redirecting to it (B)                        | Critical    | 5 min  | **You**                 |
+| 1   | One address: `www.shahriarahmed.net` in the code and in Vercel, with the bare domain 308-redirecting to it (B)              | Critical    | S      | **Done**                |
 | 2   | Stop the 402 images: `images.unoptimized`, with icons pre-sized to WebP (C)                                                 | Critical    | S      | **Done**                |
 | 3   | Verify Search Console (Domain property) and Bing, then submit the sitemap (N)                                               | High        | S      | **You**                 |
 | 4   | robots.txt without `Host`; sitemap with real `lastmod` and no `changefreq`/`priority` (H)                                   | Medium      | S      | **Done**                |
@@ -74,29 +73,14 @@ writing.
 
 ## B. Host and canonical fix
 
-**The problem:** `https://shahriarahmed.net` answers with a 308 redirect to
-`https://www.shahriarahmed.net/`, but every canonical, `og:url`, sitemap
-`<loc>`, robots `Sitemap:` line, JSON-LD `@id` and llms.txt link uses the
-apex. Google is told "the canonical is X" by a page that X redirects away
-from.
+**Done on 22 December 2026.** The site's address is
+`https://www.shahriarahmed.net`, in the code and in Vercel. Before that,
+every canonical, `og:url`, sitemap `<loc>`, robots `Sitemap:` line, JSON-LD
+`@id` and llms.txt link named the bare domain, which redirects to www.
+Google was told "the canonical is X" by a page that X redirects away from.
 
-Every one of those URLs comes from `site.url` in `data/portfolio.ts`:
-
-```ts
-// data/portfolio.ts
-export const site = {
-  /**
-   * The site's address, used in canonical links, the sitemap, robots.txt,
-   * structured data and llms.txt. It must be the host Vercel serves without
-   * redirecting (Project → Settings → Domains → the primary domain).
-   * NEXT_PUBLIC_SITE_URL overrides it, e.g. "https://www.shahriarahmed.net".
-   */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://shahriarahmed.net").replace(/\/$/, ""),
-  // …
-};
-```
-
-It flows into:
+Every one of those URLs comes from `site.url` in `data/portfolio.ts`, which
+is fixed on purpose (no environment variable changes it). It flows into:
 
 - `app/layout.tsx`: `metadataBase: new URL(site.url)`, so every canonical
   and `og:url`;
@@ -105,63 +89,39 @@ It flows into:
 - `lib/json-ld.ts`: every `@id` and `url`;
 - `app/llms.txt/route.ts` and `app/blog/rss.xml/route.ts`.
 
-So there is exactly one switch.
+Do **not** add a redirect between the two hosts in `next.config.ts`. Vercel's
+domain redirect already does it, and two layers of redirects can loop.
+`docs/seo-geo/HOST_SWITCH.md` explains the set-up and how to change it.
 
-### Option A: apex is primary (recommended, no code change)
+### Verification checklist
 
-1. Vercel → your project → **Settings → Domains**.
-2. On `shahriarahmed.net`, choose **Edit**. Connect it to **Production**
-   with **no redirect**.
-3. On `www.shahriarahmed.net`, choose **Edit**, then **Redirect to**
-   `shahriarahmed.net` with status **308 Permanent Redirect**.
-4. Save. Vercel may label these controls slightly differently. **[CONFIRM]**
-
-Why A: the apex is already in every URL that Google, ORCID, LinkedIn, the
-sitemap and the structured data know. It is shorter, and it needs no
-redeploy.
-
-### Option B: keep www as primary
-
-1. Vercel → **Settings → Environment Variables** → add
-   `NEXT_PUBLIC_SITE_URL` = `https://www.shahriarahmed.net` for
-   **Production**.
-2. Redeploy. Every URL listed above switches to `www`. No file needs to
-   change.
-3. Update the website field on every profile (section L) to the `www`
-   address.
-
-Do **not** add a redirect in `next.config.ts` as well. Vercel's domain
-redirect already does it, and two layers of redirects can loop.
-
-### Verification checklist (after either option)
+`npm run check:host` does the first two for you.
 
 ```bash
-# Primary host: 200, no redirect
-curl -sI https://shahriarahmed.net/ | head -1                      # HTTP/2 200
-# The other host: one 308 hop to the primary, path kept
-curl -sI https://www.shahriarahmed.net/research | grep -iE "^(HTTP|location)"
+# www: 200, no redirect
+curl -sI https://www.shahriarahmed.net/ | head -1                  # HTTP/2 200
+# The bare domain: one 308 hop to www, path kept
+curl -sI https://shahriarahmed.net/research | grep -iE "^(HTTP|location)"
 #   HTTP/2 308
-#   location: https://shahriarahmed.net/research
-# HTTP → HTTPS (not checked in the audit)
-curl -sI http://shahriarahmed.net/ | grep -iE "^(HTTP|location)"   # 308 → https://
-# Canonical, sitemap and robots all on the primary host
-curl -s https://shahriarahmed.net/about | grep -o '<link rel="canonical"[^>]*>'
-curl -s https://shahriarahmed.net/robots.txt
-curl -s https://shahriarahmed.net/sitemap.xml | grep -c "<loc>https://shahriarahmed.net"
+#   location: https://www.shahriarahmed.net/research
+# Canonical, sitemap and robots all on www
+curl -s https://www.shahriarahmed.net/about | grep -o '<link rel="canonical"[^>]*>'
+curl -s https://www.shahriarahmed.net/robots.txt
+curl -s https://www.shahriarahmed.net/sitemap.xml | grep -c "<loc>https://www.shahriarahmed.net"
 # Security headers
-curl -sI https://shahriarahmed.net/ | grep -iE "strict-transport|content-security"
+curl -sI https://www.shahriarahmed.net/ | grep -iE "strict-transport|content-security"
 ```
 
 Then, in Google Search Console:
 
 1. Use **URL Inspection** on `/`, `/about` and `/research`. "User-declared
-   canonical" and "Google-selected canonical" should both be the primary
-   host.
+   canonical" and "Google-selected canonical" should both be the www
+   address.
 2. Under **Sitemaps**, remove any old sitemap and submit
-   `https://shahriarahmed.net/sitemap.xml`.
-3. Over the next 2–4 weeks, watch **Pages → "Page with redirect"** and
-   **"Alternate page with proper canonical tag"**. Both should shrink to the
-   redirecting host's URLs only.
+   `https://www.shahriarahmed.net/sitemap.xml`.
+3. Over the next 2 to 4 weeks, watch **Pages → "Page with redirect"** and
+   **"Alternate page with proper canonical tag"**. Both should shrink to
+   bare-domain URLs only.
 
 ---
 
@@ -223,7 +183,7 @@ does. The one exception is the published paper's own title and abstract,
 which stay exactly as published.
 
 For every page, Rajshahi is the city, the canonical is
-`https://shahriarahmed.net{URL}`, and `og:title`/`og:description` equal
+`https://www.shahriarahmed.net{URL}`, and `og:title`/`og:description` equal
 the title and description. The table was generated from the built site.
 
 | URL                                   | Title (chars)                                                    | Meta description (chars)                                                                                                                                               | H1                                 | og:image alt                                                   |
@@ -306,7 +266,7 @@ The `<meta name="keywords">` tag was removed, because Google ignores it.
 
 Every page outputs one `@graph`. All entities point at the same `@id`s:
 
-- `https://shahriarahmed.net/#person`
+- `https://www.shahriarahmed.net/#person`
 - `…/#website`
 - `…/unique-labs#organization`
 
@@ -368,45 +328,45 @@ reach those services from the build environment.)
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://shahriarahmed.net/#website",
-      "url": "https://shahriarahmed.net",
+      "@id": "https://www.shahriarahmed.net/#website",
+      "url": "https://www.shahriarahmed.net",
       "name": "Shahriar Ahmed",
       "alternateName": ["Shahriar Ahmed Tushar", "Shahriar", "shahriarahmed.net"],
       "description": "Shahriar Ahmed (Shahriar Ahmed Tushar): Biochemistry & Molecular Biology researcher at the University of Rajshahi, Bangladesh, and co-founder of Unique Labs.",
       "inLanguage": "en",
       "publisher": {
-        "@id": "https://shahriarahmed.net/#person"
+        "@id": "https://www.shahriarahmed.net/#person"
       }
     },
     {
       "@type": "ProfilePage",
-      "@id": "https://shahriarahmed.net/#profile",
-      "url": "https://shahriarahmed.net",
+      "@id": "https://www.shahriarahmed.net/#profile",
+      "url": "https://www.shahriarahmed.net",
       "name": "Shahriar Ahmed — Researcher & Co-Founder of Unique Labs",
       "description": "Shahriar Ahmed (Shahriar Ahmed Tushar): Biochemistry & Molecular Biology researcher at the University of Rajshahi, Bangladesh, and co-founder of Unique Labs.",
       "inLanguage": "en",
       "dateModified": "2026-11-22T17:07:08+00:00",
       "mainEntity": {
-        "@id": "https://shahriarahmed.net/#person"
+        "@id": "https://www.shahriarahmed.net/#person"
       },
       "about": {
-        "@id": "https://shahriarahmed.net/#person"
+        "@id": "https://www.shahriarahmed.net/#person"
       },
       "isPartOf": {
-        "@id": "https://shahriarahmed.net/#website"
+        "@id": "https://www.shahriarahmed.net/#website"
       }
     },
     {
       "@type": "Person",
-      "@id": "https://shahriarahmed.net/#person",
+      "@id": "https://www.shahriarahmed.net/#person",
       "name": "Shahriar Ahmed",
       "alternateName": ["Shahriar Ahmed Tushar", "Shahriar"],
       "givenName": "Shahriar",
       "familyName": "Ahmed",
-      "url": "https://shahriarahmed.net/",
+      "url": "https://www.shahriarahmed.net/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://shahriarahmed.net/images/shahriar-ahmed.webp",
+        "url": "https://www.shahriarahmed.net/images/shahriar-ahmed.webp",
         "caption": "Portrait of Shahriar Ahmed, Co-Founder of Unique Labs"
       },
       "email": "mailto:shahriar.bmb@gmail.com",
@@ -414,7 +374,7 @@ reach those services from the build environment.)
       "description": "Shahriar Ahmed (Shahriar Ahmed Tushar): Biochemistry & Molecular Biology researcher at the University of Rajshahi, Bangladesh, and co-founder of Unique Labs.",
       "worksFor": {
         "@type": "Organization",
-        "@id": "https://shahriarahmed.net/unique-labs#organization",
+        "@id": "https://www.shahriarahmed.net/unique-labs#organization",
         "name": "Unique Labs"
       },
       "hasOccupation": [
@@ -515,7 +475,7 @@ reach those services from the build environment.)
     },
     {
       "@type": "Organization",
-      "@id": "https://shahriarahmed.net/unique-labs#organization",
+      "@id": "https://www.shahriarahmed.net/unique-labs#organization",
       "name": "Unique Labs",
       "url": "https://www.uniquelabs.org/",
       "alternateName": "Unique Tech",
@@ -523,7 +483,7 @@ reach those services from the build environment.)
       "description": "Unique Labs, co-founded by Shahriar Ahmed, offers KOC and consultancy services, digital marketing, and blockchain development for brands and Web3 projects.",
       "slogan": "Building at the intersection of technology, AI, and experimentation.",
       "founder": {
-        "@id": "https://shahriarahmed.net/#person"
+        "@id": "https://www.shahriarahmed.net/#person"
       },
       "knowsAbout": [
         "KOC & Consultancy",
@@ -572,7 +532,7 @@ reach those services from the build environment.)
           "name": "Md. Shakirul Hasan Sium"
         },
         {
-          "@id": "https://shahriarahmed.net/#person"
+          "@id": "https://www.shahriarahmed.net/#person"
         },
         {
           "@type": "Person",
@@ -619,69 +579,69 @@ reach those services from the build environment.)
   "@graph": [
     {
       "@type": "ItemPage",
-      "@id": "https://shahriarahmed.net/projects/unique-pdf#webpage",
-      "url": "https://shahriarahmed.net/projects/unique-pdf",
+      "@id": "https://www.shahriarahmed.net/projects/unique-pdf#webpage",
+      "url": "https://www.shahriarahmed.net/projects/unique-pdf",
       "name": "Unique PDF — Chrome Extension by Shahriar Ahmed",
       "description": "Unique PDF, a free Chrome extension by Shahriar Ahmed at Unique Labs: 20 PDF tools and AI chat with any PDF. Everything runs in your browser; no uploads.",
       "inLanguage": "en",
       "dateModified": "2026-11-22T17:07:08+00:00",
       "isPartOf": {
-        "@id": "https://shahriarahmed.net/#website"
+        "@id": "https://www.shahriarahmed.net/#website"
       },
       "about": {
-        "@id": "https://shahriarahmed.net/projects/unique-pdf#software"
+        "@id": "https://www.shahriarahmed.net/projects/unique-pdf#software"
       },
       "mainEntity": {
-        "@id": "https://shahriarahmed.net/projects/unique-pdf#software"
+        "@id": "https://www.shahriarahmed.net/projects/unique-pdf#software"
       },
       "breadcrumb": {
-        "@id": "https://shahriarahmed.net/projects/unique-pdf#breadcrumb"
+        "@id": "https://www.shahriarahmed.net/projects/unique-pdf#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://shahriarahmed.net/projects/unique-pdf#breadcrumb",
+      "@id": "https://www.shahriarahmed.net/projects/unique-pdf#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://shahriarahmed.net"
+          "item": "https://www.shahriarahmed.net"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Projects",
-          "item": "https://shahriarahmed.net/projects"
+          "item": "https://www.shahriarahmed.net/projects"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Unique PDF",
-          "item": "https://shahriarahmed.net/projects/unique-pdf"
+          "item": "https://www.shahriarahmed.net/projects/unique-pdf"
         }
       ]
     },
     {
       "@type": "WebSite",
-      "@id": "https://shahriarahmed.net/#website",
-      "url": "https://shahriarahmed.net",
+      "@id": "https://www.shahriarahmed.net/#website",
+      "url": "https://www.shahriarahmed.net",
       "name": "Shahriar Ahmed"
     },
     {
       "@type": "Person",
-      "@id": "https://shahriarahmed.net/#person",
+      "@id": "https://www.shahriarahmed.net/#person",
       "name": "Shahriar Ahmed",
       "alternateName": ["Shahriar Ahmed Tushar", "Shahriar"],
-      "url": "https://shahriarahmed.net/"
+      "url": "https://www.shahriarahmed.net/"
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://shahriarahmed.net/projects/unique-pdf#software",
+      "@id": "https://www.shahriarahmed.net/projects/unique-pdf#software",
       "name": "Unique PDF",
       "description": "20 PDF tools in one Chrome extension — merge, split, compress, edit, sign and protect, plus Unique AI to chat with any PDF. Everything runs in your browser: nothing is uploaded.",
       "url": "https://pdf.uniquelabs.org/",
-      "image": "https://shahriarahmed.net/images/products/unique-pdf.webp",
+      "image": "https://www.shahriarahmed.net/images/products/unique-pdf.webp",
       "applicationCategory": "BrowserApplication",
       "applicationSubCategory": "Chrome extension",
       "operatingSystem": "Chrome",
@@ -704,14 +664,14 @@ reach those services from the build environment.)
         "Private by design"
       ],
       "author": {
-        "@id": "https://shahriarahmed.net/#person"
+        "@id": "https://www.shahriarahmed.net/#person"
       },
       "creator": {
-        "@id": "https://shahriarahmed.net/#person"
+        "@id": "https://www.shahriarahmed.net/#person"
       },
       "publisher": {
         "@type": "Organization",
-        "@id": "https://shahriarahmed.net/unique-labs#organization",
+        "@id": "https://www.shahriarahmed.net/unique-labs#organization",
         "name": "Unique Labs"
       }
     }
@@ -727,78 +687,78 @@ reach those services from the build environment.)
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#webpage",
-      "url": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper",
+      "@id": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#webpage",
+      "url": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper",
       "name": "Mcl-1 Azo–Hydrazone Paper Explained — Shahriar Ahmed",
       "description": "A plain-language guide by co-author Shahriar Ahmed Tushar to a 2026 Journal of Molecular Structure paper: an azo–hydrazone compound, its optics and Mcl-1.",
       "inLanguage": "en",
       "dateModified": "2026-11-22T17:07:08+00:00",
       "isPartOf": {
-        "@id": "https://shahriarahmed.net/#website"
+        "@id": "https://www.shahriarahmed.net/#website"
       },
       "about": {
         "@id": "https://doi.org/10.1016/j.molstruc.2026.146299"
       },
       "mainEntity": {
-        "@id": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#article"
+        "@id": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#article"
       },
       "breadcrumb": {
-        "@id": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#breadcrumb"
+        "@id": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#breadcrumb",
+      "@id": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://shahriarahmed.net"
+          "item": "https://www.shahriarahmed.net"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Research",
-          "item": "https://shahriarahmed.net/research"
+          "item": "https://www.shahriarahmed.net/research"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Mcl-1 paper, explained",
-          "item": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper"
+          "item": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper"
         }
       ]
     },
     {
       "@type": "WebSite",
-      "@id": "https://shahriarahmed.net/#website",
-      "url": "https://shahriarahmed.net",
+      "@id": "https://www.shahriarahmed.net/#website",
+      "url": "https://www.shahriarahmed.net",
       "name": "Shahriar Ahmed"
     },
     {
       "@type": "Person",
-      "@id": "https://shahriarahmed.net/#person",
+      "@id": "https://www.shahriarahmed.net/#person",
       "name": "Shahriar Ahmed",
       "alternateName": ["Shahriar Ahmed Tushar", "Shahriar"],
-      "url": "https://shahriarahmed.net/"
+      "url": "https://www.shahriarahmed.net/"
     },
     {
       "@type": "TechArticle",
-      "@id": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#article",
+      "@id": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#article",
       "headline": "Mcl-1 Azo–Hydrazone Paper Explained — Shahriar Ahmed",
       "description": "A plain-language guide by co-author Shahriar Ahmed Tushar to a 2026 Journal of Molecular Structure paper: an azo–hydrazone compound, its optics and Mcl-1.",
-      "url": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper",
+      "url": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper",
       "inLanguage": "en",
       "datePublished": "2026-11-22",
       "author": {
-        "@id": "https://shahriarahmed.net/#person"
+        "@id": "https://www.shahriarahmed.net/#person"
       },
       "publisher": {
-        "@id": "https://shahriarahmed.net/#person"
+        "@id": "https://www.shahriarahmed.net/#person"
       },
       "mainEntityOfPage": {
-        "@id": "https://shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#webpage"
+        "@id": "https://www.shahriarahmed.net/research/mcl-1-azo-hydrazone-paper#webpage"
       },
       "about": [
         {
@@ -855,7 +815,7 @@ reach those services from the build environment.)
             "name": "Md. Shakirul Hasan Sium"
           },
           {
-            "@id": "https://shahriarahmed.net/#person"
+            "@id": "https://www.shahriarahmed.net/#person"
           },
           {
             "@type": "Person",
@@ -892,48 +852,55 @@ reach those services from the build environment.)
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://shahriarahmed.net/blog/koc-marketing-web3#webpage",
-      "url": "https://shahriarahmed.net/blog/koc-marketing-web3",
+      "@id": "https://www.shahriarahmed.net/blog/koc-marketing-web3#webpage",
+      "url": "https://www.shahriarahmed.net/blog/koc-marketing-web3",
       "name": "What is KOC marketing in Web3 — Shahriar Ahmed",
       "description": "…",
       "inLanguage": "en",
-      "isPartOf": { "@id": "https://shahriarahmed.net/#website" },
-      "about": { "@id": "https://shahriarahmed.net/#person" },
-      "mainEntity": { "@id": "https://shahriarahmed.net/blog/koc-marketing-web3#post" },
-      "breadcrumb": { "@id": "https://shahriarahmed.net/blog/koc-marketing-web3#breadcrumb" }
+      "isPartOf": { "@id": "https://www.shahriarahmed.net/#website" },
+      "about": { "@id": "https://www.shahriarahmed.net/#person" },
+      "mainEntity": { "@id": "https://www.shahriarahmed.net/blog/koc-marketing-web3#post" },
+      "breadcrumb": { "@id": "https://www.shahriarahmed.net/blog/koc-marketing-web3#breadcrumb" }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://shahriarahmed.net/blog/koc-marketing-web3#breadcrumb",
+      "@id": "https://www.shahriarahmed.net/blog/koc-marketing-web3#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shahriarahmed.net" },
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.shahriarahmed.net"
+        },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Blog",
-          "item": "https://shahriarahmed.net/blog"
+          "item": "https://www.shahriarahmed.net/blog"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "What is KOC marketing in Web3",
-          "item": "https://shahriarahmed.net/blog/koc-marketing-web3"
+          "item": "https://www.shahriarahmed.net/blog/koc-marketing-web3"
         }
       ]
     },
     {
       "@type": "BlogPosting",
-      "@id": "https://shahriarahmed.net/blog/koc-marketing-web3#post",
+      "@id": "https://www.shahriarahmed.net/blog/koc-marketing-web3#post",
       "headline": "What is KOC marketing in Web3 (and how it differs from KOL)",
       "description": "…",
-      "url": "https://shahriarahmed.net/blog/koc-marketing-web3",
+      "url": "https://www.shahriarahmed.net/blog/koc-marketing-web3",
       "inLanguage": "en",
       "datePublished": "2026-11-30",
       "dateModified": "2026-11-30",
-      "author": { "@id": "https://shahriarahmed.net/#person" },
-      "publisher": { "@id": "https://shahriarahmed.net/#person" },
-      "mainEntityOfPage": { "@id": "https://shahriarahmed.net/blog/koc-marketing-web3#webpage" },
-      "isPartOf": { "@id": "https://shahriarahmed.net/blog#blog" },
+      "author": { "@id": "https://www.shahriarahmed.net/#person" },
+      "publisher": { "@id": "https://www.shahriarahmed.net/#person" },
+      "mainEntityOfPage": {
+        "@id": "https://www.shahriarahmed.net/blog/koc-marketing-web3#webpage"
+      },
+      "isPartOf": { "@id": "https://www.shahriarahmed.net/blog#blog" },
       "keywords": "Web3, Marketing"
     }
   ]
@@ -1013,7 +980,7 @@ Use them as written on every profile. They are first person on purpose.
 
 Use the same name ("Shahriar Ahmed", with "Tushar" where there is a
 full-name field), the same headshot (`public/images/shahriar-ahmed.webp`),
-Rajshahi, Bangladesh, and a link to `https://shahriarahmed.net` everywhere.
+Rajshahi, Bangladesh, and a link to `https://www.shahriarahmed.net` everywhere.
 
 | Profile                                               | What to change                                                                                                                                                                                                                                                                                                                       |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -1423,10 +1390,10 @@ about 150 ms under 4× throttling. It grows with DOM size.
 The enforced CSP covers framing, plugins, `<base>` and forms. That gives
 real protection with no risk of blocking a script.
 
-**HSTS preload:** once the header is live on the apex (and on every
-subdomain you use, over HTTPS), you can submit the domain at
-hstspreload.org. Preloading is hard to undo. Make sure every subdomain
-will always support HTTPS. **[CONFIRM]**
+**HSTS preload:** hstspreload.org reads the header on the bare domain. There
+Vercel's redirect answers, with a two-year HSTS header but without
+`includeSubDomains` or `preload`, so the domain does not qualify. Nothing is
+lost: browsers still use HTTPS only.
 
 **A full script policy should start as report-only**, with a reporting
 endpoint, so you can see what it would block before enforcing it.
@@ -1463,7 +1430,7 @@ rendering, which would give up static pages: not worth it here.
    - For a URL-prefix property instead: set `GOOGLE_SITE_VERIFICATION` in
      Vercel to the token. The site renders the meta tag
      (`app/layout.tsx`).
-   - Submit `https://shahriarahmed.net/sitemap.xml`.
+   - Submit `https://www.shahriarahmed.net/sitemap.xml`.
    - Use URL Inspection on every page in section D, and request indexing
      for the new pages.
    - Watch **Pages → "Page with redirect"** and **"Alternate page with
@@ -1479,7 +1446,7 @@ rendering, which would give up static pages: not worth it here.
 
      ```bash
      curl -s -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" \
-       -d '{"host":"shahriarahmed.net","key":"<key>","urlList":["https://shahriarahmed.net/","https://shahriarahmed.net/projects/unique-pdf"]}'
+       -d '{"host":"shahriarahmed.net","key":"<key>","urlList":["https://www.shahriarahmed.net/","https://www.shahriarahmed.net/projects/unique-pdf"]}'
      ```
 
    - This was not automated, because it needs your key.
@@ -1601,7 +1568,7 @@ Shahriar Ahmed?" and "What is Unique Labs?" correctly, and cite this site.
 **What only you can do (biggest GEO wins left):**
 
 - On www.uniquelabs.org/team/shahriar-ahmed, add a short bio and a link to
-  https://shahriarahmed.net (and `sameAs` in that page's Person JSON-LD).
+  https://www.shahriarahmed.net (and `sameAs` in that page's Person JSON-LD).
   Assistants trust a company page that points at the person's own site.
 - Add the same one-line bio on LinkedIn, X (@0x_nation), ORCID and Google
   Scholar, naming Unique Labs and the University of Rajshahi.

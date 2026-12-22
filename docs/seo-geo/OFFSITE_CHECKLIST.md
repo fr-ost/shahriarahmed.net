@@ -1,49 +1,41 @@
 # Offsite checklist
 
-Things only you can do, outside this repo. Do them in order. The first
-one matters most: until it is done, search engines see two copies of the
-site.
+Things only you can do, outside this repo. Do them in order. Step 1 is
+done.
 
-## 1. Switch the host first
+## 1. One address (done on 22 December 2026)
 
-Follow `docs/seo-geo/HOST_SWITCH.md`: make `shahriarahmed.net` the primary
-domain in Vercel and redirect `www` to it with a 308. Then run:
-
-```
-npm run check:host
-```
-
-It passes when www answers 308 to the bare domain and the bare domain
-answers 200. Do everything below after it passes.
+The site's address is `https://www.shahriarahmed.net`, in the code and in
+Vercel, and the bare domain redirects to it. There is nothing to do here.
+`npm run check:host` checks it, and `HOST_SWITCH.md` explains it.
 
 ## 2. Google Search Console
 
 1. Open the **Domain** property for `shahriarahmed.net`. The domain's DNS
    already has a `google-site-verification` record (checked 22 December
    2026), so it is probably verified. If it is not there, add it again.
-2. Submit `https://shahriarahmed.net/sitemap.xml` under Sitemaps.
+2. Submit `https://www.shahriarahmed.net/sitemap.xml` under Sitemaps.
 3. Use URL Inspection, then Request indexing, for:
-   - `https://shahriarahmed.net/`
-   - `https://shahriarahmed.net/about`
-   - `https://shahriarahmed.net/research`
-   - `https://shahriarahmed.net/experience`
-   - `https://shahriarahmed.net/cv`
-   - `https://shahriarahmed.net/works`
-   - `https://shahriarahmed.net/projects/bcs-newspaper-brief`
-   - `https://shahriarahmed.net/projects/hisab`
+   - `https://www.shahriarahmed.net/`
+   - `https://www.shahriarahmed.net/about`
+   - `https://www.shahriarahmed.net/research`
+   - `https://www.shahriarahmed.net/experience`
+   - `https://www.shahriarahmed.net/cv`
+   - `https://www.shahriarahmed.net/works`
+   - `https://www.shahriarahmed.net/projects/bcs-newspaper-brief`
+   - `https://www.shahriarahmed.net/projects/hisab`
 4. Over the next weeks, watch the **Pages** report. "Page with redirect"
-   for www URLs is expected and goes away over time.
+   for bare-domain URLs (without www) is expected.
 
 ## 3. Bing Webmaster Tools
 
 1. Sign in and import the site from Search Console (one click), or set
    `BING_SITE_VERIFICATION` (the `msvalidate.01` value) in Vercel.
-2. Submit `https://shahriarahmed.net/sitemap.xml`.
-3. Run `npm run indexnow` once. It sends every URL in the live sitemap to
-   IndexNow, which Bing and others use.
+2. Submit `https://www.shahriarahmed.net/sitemap.xml`.
 
-After that, `.github/workflows/indexnow.yml` sends the pages that changed
-after each production deploy. Until step 1 is done it only logs a warning.
+IndexNow, which Bing and others use, needs nothing from you:
+`.github/workflows/indexnow.yml` sends the pages that changed after each
+production deploy. `npm run indexnow` sends every page by hand.
 
 ## 4. Put the site in every profile
 
@@ -54,7 +46,7 @@ Use the same name, the same photo and the same one-line bio everywhere.
 - **Bio:** Biochemistry and Molecular Biology researcher at the
   University of Rajshahi, Bangladesh, and Co-Founder and COO of Unique
   Labs.
-- **Website:** https://shahriarahmed.net
+- **Website:** https://www.shahriarahmed.net
 
 Profiles the site already links to:
 
@@ -104,15 +96,15 @@ to `laterProfiles`.
 ## 9. Use one Person @id on uniquelabs.org
 
 In the uniquelabs.org repo, the team page `/team/shahriar-ahmed` should
-use `https://shahriarahmed.net/#person` as the Person `@id`. Both sites
+use `https://www.shahriarahmed.net/#person` as the Person `@id`. Both sites
 then describe the same person node, which helps search engines join them.
-Keep the team page's `sameAs` link to https://shahriarahmed.net. (I can
-make this change in that repo if you ask.)
+Its website link (`src/content/team.ts`) should also use the www address.
+(I can make both changes in that repo if you ask.)
 
 ## 10. "Built by Shahriar Ahmed" on the product sites
 
 On each product site, add a small footer line, "Built by Shahriar Ahmed",
-linking to https://shahriarahmed.net/about. Checked on 22 December 2026:
+linking to https://www.shahriarahmed.net/about. Checked on 22 December 2026:
 
 No link to your site yet:
 
@@ -122,15 +114,14 @@ No link to your site yet:
 - [ ] https://twofold.uniquelabs.org/
 - [ ] https://rowlio.uniquelabs.org/
 
-Already linked, to the www address (change it to the address you keep in
-step 1): unfollowx.com, growxapp.org, pdf.uniquelabs.org and
-frameshot.uniquelabs.org.
+Already linked, to the right address: unfollowx.com, growxapp.org,
+pdf.uniquelabs.org and frameshot.uniquelabs.org.
 
 Also put the site URL in the "website" field of your Chrome Web Store
 developer account.
 
 On GitHub, fill in the "Website" field of each project's repository with
-its page here, for example https://shahriarahmed.net/projects/hisab for
+its page here, for example https://www.shahriarahmed.net/projects/hisab for
 EXPENSE-TRACKER. The same goes for SOLHUNTER, TGCLEANER, SF-SCRAPPER and
 PDFCONVERTER.
 

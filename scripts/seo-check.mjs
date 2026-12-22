@@ -3,7 +3,7 @@
  * SEO and GEO checks against a running copy of the site.
  *
  *   node scripts/seo-check.mjs http://localhost:3000
- *   node scripts/seo-check.mjs https://shahriarahmed.net
+ *   node scripts/seo-check.mjs https://www.shahriarahmed.net
  *
  * Reads /sitemap.xml and checks every page in it, plus /robots.txt,
  * /llms.txt, /llms-full.txt and a made-up URL (which must be a 404).
@@ -24,7 +24,7 @@
 
 import { readFileSync } from "node:fs";
 
-const CANONICAL_ORIGIN = (process.env.CANONICAL_ORIGIN || "https://shahriarahmed.net").replace(
+const CANONICAL_ORIGIN = (process.env.CANONICAL_ORIGIN || "https://www.shahriarahmed.net").replace(
   /\/$/,
   "",
 );

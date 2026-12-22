@@ -171,6 +171,10 @@ Asked for: "do maximum seo and geo", and all works added.
 **Search check** (not on Google itself): the site did not come up for
 "Shahriar Ahmed" or "Shahriar Ahmed Tushar". Nobody else in the results
 uses the full name, so that one is realistic. The short name is shared
-with a cricketer and many others. The main thing in the way is still step
-1 of `OFFSITE_CHECKLIST.md`: every page names the bare domain as its
-address, and the bare domain redirects to www.
+with a cricketer and many others.
+
+**One address.** The site's address is now `https://www.shahriarahmed.net`
+in the code, which is the address Vercel serves. Until then every page named
+the bare domain, and the bare domain redirects to www. This replaces the
+choice in Phase 1 above and step 2 of "What you do next": no Vercel change is
+needed. See `HOST_SWITCH.md`.

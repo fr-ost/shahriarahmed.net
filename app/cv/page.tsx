@@ -293,7 +293,7 @@ export default function CvPage() {
           </CvSection>
 
           <footer className="mt-10 border-t border-line pt-4 text-xs text-faint print:mt-8">
-            Current version: {site.url.replace(/^https?:\/\//, "")}
+            Current version: {site.domain}
             {page.href}
             {updated ? (
               <>

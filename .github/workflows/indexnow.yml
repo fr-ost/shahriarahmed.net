@@ -1,8 +1,7 @@
 # After each successful production deploy on Vercel, tell IndexNow which
 # pages changed in the last two days (their sitemap lastmod). Pages whose
-# content did not change are not sent. Until the key file is live on the
-# bare domain (docs/seo-geo/HOST_SWITCH.md), it warns and skips. See
-# scripts/indexnow.mjs.
+# content did not change are not sent. If the key file is not live on
+# www.shahriarahmed.net, it warns and skips. See scripts/indexnow.mjs.
 name: IndexNow
 
 on: deployment_status
