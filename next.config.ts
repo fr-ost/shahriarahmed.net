@@ -40,6 +40,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // The Prattohik app's privacy and contact pages, which its Google Play
+  // listing links to. Plain HTML files in /public/prattohik.
+  async rewrites() {
+    return [
+      { source: "/prattohik/privacy", destination: "/prattohik/privacy.html" },
+      { source: "/prattohik/contact", destination: "/prattohik/contact.html" },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
