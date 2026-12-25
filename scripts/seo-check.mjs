@@ -107,6 +107,28 @@ function ldSummary(node, types, nodeIds) {
   Object.values(node).forEach((value) => ldSummary(value, types, nodeIds));
 }
 
+const FULL_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+
+/**
+ * Dates Google wants as a full date and time with a time zone: those of pages
+ * and articles. The paper (ScholarlyArticle) and the code repositories keep
+ * the plain day their source gives.
+ */
+function badDates(node, out = []) {
+  if (Array.isArray(node)) node.forEach((item) => badDates(item, out));
+  else if (node && typeof node === "object") {
+    const type = [node["@type"]].flat().join(" ");
+    if (!/ScholarlyArticle|SoftwareSourceCode/.test(type)) {
+      for (const key of ["datePublished", "dateModified"]) {
+        if (key in node && !FULL_DATE_TIME.test(node[key]))
+          out.push(`${type} ${key} "${node[key]}"`);
+      }
+    }
+    Object.values(node).forEach((value) => badDates(value, out));
+  }
+  return out;
+}
+
 function dashSnippets(text) {
   const out = [];
   const re = /[\u2013\u2014]/g;
@@ -157,6 +179,7 @@ async function checkPage(sitemapUrl) {
   const types = new Set();
   const nodeIds = new Set();
   const ldStrings = [];
+  const ldDates = [];
   let ldBlocks = 0;
   let ldErrors = 0;
   for (const match of html.matchAll(
@@ -167,6 +190,7 @@ async function checkPage(sitemapUrl) {
       const data = JSON.parse(match[1]);
       ldSummary(data, types, nodeIds);
       strings(data, ldStrings);
+      badDates(data, ldDates);
     } catch {
       ldErrors += 1;
     }
@@ -194,6 +218,7 @@ async function checkPage(sitemapUrl) {
     fail(path, `canonical ${canonical} is not ${expected[0]}`);
   if (h1 > 1) fail(path, `${h1} H1 elements`);
   if (ldErrors) fail(path, "JSON-LD does not parse");
+  for (const date of ldDates) fail(path, `JSON-LD date without time and time zone: ${date}`);
   if (/noindex/i.test(robots ?? "")) fail(path, "noindex page in the sitemap");
 
   const fields = {

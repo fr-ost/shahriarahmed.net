@@ -1079,7 +1079,9 @@ ignore a lastmod that moves on every change. Now a page's date changes
 only when someone changes it with the page's content.
 
 - The same date feeds `dateModified` in the JSON-LD and the visible "Last
-  updated" lines.
+  updated" lines. In the JSON-LD it is written as a full date and time
+  (`2026-12-22T00:00:00Z`): Search Console reported the bare day as an
+  invalid datetime on 25 December 2026. `npm run seo:check` now checks this.
 - `VERCEL_DEEP_CLONE` is no longer needed.
 
 **`llms.txt`:**

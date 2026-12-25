@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { PageHeader } from "@/components/ui/page-header";
 import { pages, person, publications } from "@/data/portfolio";
-import { absolute, buildPageJsonLd, dateModified, ids } from "@/lib/json-ld";
+import { absolute, buildPageJsonLd, dateModified, dateTime, ids } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -108,7 +108,7 @@ export default function PaperExplainerPage() {
     description: page.seoDescription,
     url,
     inLanguage: "en",
-    datePublished: explainerPublished,
+    datePublished: dateTime(explainerPublished),
     ...dateModified(page.href),
     author: { "@id": ids.person },
     publisher: { "@id": ids.person },

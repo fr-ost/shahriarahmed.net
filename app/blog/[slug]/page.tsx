@@ -7,7 +7,7 @@ import { Markdown } from "@/components/ui/markdown";
 import { PageHeader } from "@/components/ui/page-header";
 import { pages, person } from "@/data/portfolio";
 import { formatPostDate, posts, sortedPosts, type Post } from "@/data/posts";
-import { absolute, buildPageJsonLd, ids } from "@/lib/json-ld";
+import { absolute, buildPageJsonLd, dateTime, ids } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import type { PageMeta } from "@/lib/types";
 
@@ -74,8 +74,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               description: post.description,
               url,
               inLanguage: "en",
-              datePublished: post.published,
-              dateModified: post.updated ?? post.published,
+              datePublished: dateTime(post.published),
+              dateModified: dateTime(post.updated ?? post.published),
               author: { "@id": ids.person },
               publisher: { "@id": ids.person },
               mainEntityOfPage: { "@id": `${url}#webpage` },

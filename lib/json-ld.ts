@@ -73,10 +73,18 @@ const institutionSameAs: Record<string, string> = {
   "University of Rajshahi": "https://en.wikipedia.org/wiki/University_of_Rajshahi",
 };
 
+/**
+ * "2026-12-22" → "2026-12-22T00:00:00Z". Google wants a full date and time
+ * with a time zone here; Search Console reports a bare date as an "Invalid
+ * datetime value". The site only records days, so this is the start of the
+ * day in UTC, the zone formatUpdated() shows.
+ */
+export const dateTime = (day: string) => (day.includes("T") ? day : `${day}T00:00:00Z`);
+
 /** `dateModified` from the page's `updatedAt` (see lib/lastmod.ts). */
 export function dateModified(href: string) {
   const date = pageUpdatedAt(href);
-  return date ? { dateModified: date } : {};
+  return date ? { dateModified: dateTime(date) } : {};
 }
 
 /** Absolute URL of a page of this site. */
