@@ -23,7 +23,10 @@ function pageFor(post: Post): PageMeta {
     title: post.title,
     description: post.description,
     seoTitle:
-      `${post.title} | ${person.name}`.length <= 60 ? `${post.title} | ${person.name}` : post.title,
+      post.seoTitle ??
+      (`${post.title} | ${person.name}`.length <= 60
+        ? `${post.title} | ${person.name}`
+        : post.title),
     seoDescription: post.description,
   };
 }
