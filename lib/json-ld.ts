@@ -62,10 +62,13 @@ export const alternateNames = [
 /**
  * The person's pages in research databases, found by the paper's DOI and the
  * ORCID iD. For machines only: they repeat what Scholar and ORCID show.
+ * SciProfiles is listed on the ORCID record, and BDResNET shows the ORCID iD.
  */
 const researchDatabases = [
   "https://www.semanticscholar.org/author/2430392126",
   "https://openalex.org/A5124903136",
+  "https://sciprofiles.com/profile/shahriar-bmb",
+  "https://bdresnet.green.edu.bd/researchers/shahriar-ahmed-tushar",
 ];
 
 /** Wikipedia pages that identify institutions unambiguously. */

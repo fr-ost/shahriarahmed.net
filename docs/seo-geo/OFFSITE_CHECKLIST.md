@@ -69,9 +69,12 @@ Profiles the site already links to:
 
 ## 5. Claim BDResNET
 
-Create or claim your BDResNET researcher profile, add the paper, and put
-the site URL in it. Then add the profile URL to `laterProfiles` in
-`data/portfolio.ts` (see `CONTENT_TODO.md`, item 2).
+The profile exists, with your ORCID iD and the paper, but it is unclaimed:
+https://bdresnet.green.edu.bd/researchers/shahriar-ahmed-tushar. The site
+already names it in the Person `sameAs`. Claim it and put the site URL in
+it. To also show it as a link on the site, add the address to
+`laterProfiles` in `data/portfolio.ts`, and remove it from
+`researchDatabases` in `lib/json-ld.ts`.
 
 ## 6. Academia.edu
 
@@ -95,13 +98,11 @@ to `laterProfiles`.
 
 ## 9. Use one Person @id on uniquelabs.org
 
-In the uniquelabs.org repo, the team page `/team/shahriar-ahmed` should
-use `https://www.shahriarahmed.net/#person` as the Person `@id`. Both sites
-then describe the same person node, which helps search engines join them.
-Until then they are joined by links in both directions: the team page links
-to https://www.shahriarahmed.net (the www address since 22 December 2026),
-and this site lists the team page in its `sameAs`. (I can change the `@id`
-in that repo if you ask.)
+The team page `/team/shahriar-ahmed` on uniquelabs.org uses
+`https://www.shahriarahmed.net/#person` as the Person `@id`, so both sites
+describe the same person. It is set as `personId` in that repo's
+`src/content/team.ts`. If the id ever changes here (`ids.person` in
+`lib/json-ld.ts`), change it there too.
 
 ## 10. "Built by Shahriar Ahmed" on the product sites
 
