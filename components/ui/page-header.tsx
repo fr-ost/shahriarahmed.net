@@ -17,6 +17,19 @@ function rise(delay: number): CSSProperties {
   return { animationDelay: `${delay}ms` };
 }
 
+/** Keeps a name such as "Mcl-1" on one line in the large title. */
+function keepNamesTogether(title: string): ReactNode {
+  return title.split(/(\S+-\d\S*)/).map((part, index) =>
+    index % 2 ? (
+      <span key={index} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** Title block of a standalone page, with breadcrumb navigation. */
 export function PageHeader({ page, parents = [], children }: PageHeaderProps) {
   return (
@@ -35,7 +48,7 @@ export function PageHeader({ page, parents = [], children }: PageHeaderProps) {
         />
 
         <h1 className="mt-7 max-w-4xl text-[clamp(2.75rem,8.5vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg animate-settle">
-          {page.title}
+          {keepNamesTogether(page.title)}
           {page.titleAccent ? (
             <>
               {" "}
