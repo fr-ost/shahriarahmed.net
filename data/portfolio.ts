@@ -429,9 +429,9 @@ export const pages = {
     titleAccent: "Privacy Policy",
     seoTitle: "UnfollowX Pro Privacy Policy | Chrome Extension for X",
     seoDescription:
-      "Privacy policy of UnfollowX Pro (formerly X Mass Unfollow), the Chrome extension for X: what stays on your device, what is sent to X, ads, and each permission.",
+      "Privacy policy of UnfollowX Pro (formerly X Mass Unfollow), the Chrome extension for X: what stays on your device, anonymous statistics, ads and permissions.",
     description:
-      "How UnfollowX Pro (formerly X Mass Unfollow) handles your data. This policy applies to version 7.0.0.",
+      "How UnfollowX Pro (formerly X Mass Unfollow) handles your data. This policy applies to version 7.4.0 and later.",
   },
   researchPaper: {
     href: "/research/mcl-1-azo-hydrazone-paper",

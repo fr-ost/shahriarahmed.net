@@ -57,7 +57,7 @@ What I can say from the current version is how UnfollowX Pro behaves. It finds a
 
 I wanted each tool to keep as much as possible on your device. A few examples, from each product's own page and privacy policy:
 
-- **UnfollowX Pro** sends requests only to X itself: the same requests X's website makes when you use it. Its settings, whitelist, last scan, unfollow history and daily counter stay in its own storage on your device. You can delete all of it from the dashboard, or by removing the extension.
+- **UnfollowX Pro** keeps your lists, whitelist, scans and history in its own storage on your device. They are not sent to me or to the ad network. It does send anonymous usage statistics, which you can turn off in its settings. You can delete all of it from the dashboard, or by removing the extension.
 - **Unique PDF** works in your browser, and nothing is uploaded.
 - **FrameShot** is local-first, so your captures stay on your device.
 - **XAICG** writes drafts privately on your own computer. It needs no sign-up and no API key.
