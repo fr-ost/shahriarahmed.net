@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import {
-  ExperienceAside,
+  EducationList,
   ExperienceTabs,
   ExperienceTimeline,
 } from "@/components/sections/experience";
-import { KeepExploring } from "@/components/sections/explore";
-import { LastUpdated } from "@/components/ui/last-updated";
 import { JsonLd } from "@/components/seo/json-ld";
+import { LastUpdated } from "@/components/ui/last-updated";
+import { NextPage } from "@/components/ui/next-page";
 import { PageHeader } from "@/components/ui/page-header";
+import { Section } from "@/components/ui/section";
 import { experience, pages } from "@/data/portfolio";
 import { buildPageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -23,18 +24,14 @@ export default function ExperiencePage() {
       <PageHeader page={page}>
         <ExperienceTabs active="experience" />
       </PageHeader>
-      <div className="container-page pb-24 sm:pb-28">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-8">
-            <ExperienceTimeline entries={experience} />
-          </div>
-          <div className="lg:col-span-4">
-            <ExperienceAside />
-          </div>
-        </div>
-        <LastUpdated href={page.href} className="mt-16" />
-      </div>
-      <KeepExploring current={page.href} />
+      <Section id="roles" title="Roles">
+        <ExperienceTimeline entries={experience} />
+      </Section>
+      <Section id="education" title="Education" split>
+        <EducationList />
+        <LastUpdated href={page.href} className="mt-10" />
+      </Section>
+      <NextPage page={pages.web3} />
     </>
   );
 }

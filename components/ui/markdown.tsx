@@ -1,45 +1,24 @@
-import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { SmartLink } from "./smart-link";
+import { cn } from "@/lib/utils";
 
 /**
  * Renders the small Markdown subset used in product descriptions:
  * paragraphs, ### headings, - and 1. lists, **bold** and [links](url).
  * Server-only, no dependency, and no HTML is injected.
  */
-const linkClass =
-  "font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent";
-
 function inline(text: string): ReactNode[] {
   const parts: ReactNode[] = [];
   const pattern = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
   for (const match of text.matchAll(pattern)) {
     if (match.index > last) parts.push(text.slice(last, match.index));
-    if (match[1])
-      parts.push(
-        <strong key={match.index} className="font-semibold text-fg">
-          {match[1]}
-        </strong>,
-      );
-    else if (match[3].startsWith("/"))
-      parts.push(
-        <Link key={match.index} href={match[3]} className={linkClass}>
-          {match[2]}
-        </Link>,
-      );
+    if (match[1]) parts.push(<strong key={match.index}>{match[1]}</strong>);
     else
       parts.push(
-        <a
-          key={match.index}
-          href={match[3]}
-          className={linkClass}
-          {...(/^https?:/.test(match[3]) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
+        <SmartLink key={match.index} href={match[3]} className="link">
           {match[2]}
-          {/^https?:/.test(match[3]) ? (
-            <span className="sr-only"> (opens in a new tab)</span>
-          ) : null}
-        </a>,
+        </SmartLink>,
       );
     last = match.index + match[0].length;
   }
@@ -79,38 +58,28 @@ function parse(markdown: string): Block[] {
 
 export function Markdown({
   text,
-  headingLevel = "h3",
+  headingLevel: Heading = "h3",
+  className,
 }: {
   text: string;
   /** Every heading renders at this level, whatever its number of #. */
   headingLevel?: "h2" | "h3" | "h4";
+  className?: string;
 }) {
-  const Heading = headingLevel;
   return (
-    <div className="space-y-4 leading-relaxed text-muted">
-      {parse(text).map((block, index) => (
-        <Fragment key={index}>
-          {block.kind === "heading" ? (
-            <Heading className="pt-4 text-xl font-semibold tracking-tight text-fg">
-              {block.text}
-            </Heading>
-          ) : block.kind === "paragraph" ? (
-            <p>{inline(block.text)}</p>
-          ) : block.ordered ? (
-            <ol className="list-decimal space-y-2 pl-6 marker:text-faint">
-              {block.items.map((item, i) => (
-                <li key={i}>{inline(item)}</li>
-              ))}
-            </ol>
-          ) : (
-            <ul className="list-disc space-y-2 pl-6 marker:text-accent">
-              {block.items.map((item, i) => (
-                <li key={i}>{inline(item)}</li>
-              ))}
-            </ul>
-          )}
-        </Fragment>
-      ))}
+    <div className={cn("prose", className)}>
+      {parse(text).map((block, index) => {
+        if (block.kind === "heading") return <Heading key={index}>{block.text}</Heading>;
+        if (block.kind === "paragraph") return <p key={index}>{inline(block.text)}</p>;
+        const List = block.ordered ? "ol" : "ul";
+        return (
+          <List key={index}>
+            {block.items.map((item, i) => (
+              <li key={i}>{inline(item)}</li>
+            ))}
+          </List>
+        );
+      })}
     </div>
   );
 }

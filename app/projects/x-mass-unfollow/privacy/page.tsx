@@ -29,13 +29,11 @@ export default function UnfollowXPrivacyPage() {
         })}
       />
       <PageHeader page={page} parents={parents}>
-        <ButtonLink href={unfollowX.website} variant="secondary" size="sm" className="mt-8">
+        <ButtonLink href={unfollowX.website} variant="line" size="s" className="mt-8">
           {prettyUrl(unfollowX.website)}
         </ButtonLink>
       </PageHeader>
-      <div className="container-page pb-24 sm:pb-28">
-        <LegalDocument sections={unfollowXPrivacy} updated={unfollowXPrivacyUpdated} />
-      </div>
+      <LegalDocument sections={unfollowXPrivacy} updated={unfollowXPrivacyUpdated} />
     </>
   );
 }

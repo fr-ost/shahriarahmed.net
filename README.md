@@ -32,33 +32,33 @@ _A fully static personal site for research, Unique Labs, projects, and a printab
 
 Personal website of **Shahriar Ahmed**, Co-Founder & COO of [Unique Labs](https://www.uniquelabs.org) and Biochemistry & Molecular Biology researcher at the University of Rajshahi. It is live at [shahriarahmed.net](https://www.shahriarahmed.net).
 
-Built with Next.js (App Router), TypeScript, Tailwind CSS v4, and [Lucide](https://lucide.dev) icons. The site is fully static: every route is prerendered at build time. Text, links, and facts live in data files. Components only render what is there.
+Built with Next.js (App Router), TypeScript and Tailwind CSS v4. The site is fully static: every route is prerendered at build time. Text, links, and facts live in data files. Components only render what is there.
 
 The SEO plan — host set-up, structured data, content calendar, backlinks, measurement, and a 90-day roadmap — is in **[`docs/SEO.md`](docs/SEO.md)**. Most of that on-site work is already in this repository. The file marks what is done and what is still an action in Vercel, Search Console, or elsewhere.
 
 ## 🚀 Features
 
-- **Homepage tour.** Hero, a ticker of focus areas and skills, an About statement with key facts, a Work grid (research, Unique Labs, experience, UnfollowX Pro, GrowX, and the Telegram bot), the latest publication, and a contact panel. Each part links to its page.
+- **Homepage tour.** A large name and portrait, an About statement with key facts, the latest paper with a drawing of its compound, Unique Labs and its Chrome extensions, personal projects, the newest articles, and a contact panel. Each part links to its page.
 - **Content that stays honest.** Any field set to `null` (or an empty array) is treated as "not provided yet" and is not shown. There are no "Coming soon" placeholders. Replace the `null` with real content and it appears. Only add verified information.
 - **Light and dark.** The theme follows the visitor's system setting until they choose one. The choice is remembered. An inline script applies it before first paint, so there is no flash.
-- **Motion, with a still fallback.** A molecular network in the hero, word-by-word headings, cards lit by the cursor, a tilting portrait, a self-drawing timeline, and a ticker. Everything holds still for visitors who prefer reduced motion, and content is fully visible without JavaScript.
+- **Fast on any phone.** Pages are finished HTML with their styles inside, two small font files and one script of about 1 KB. Nothing waits for JavaScript, nothing loops, and pages are prepared before a link is clicked. [Design](#-design) explains the rules that keep it so.
 - **Search-ready pages.** Each page has its own title, description, and canonical URL, plus JSON-LD, a sitemap, `robots.txt`, `/llms.txt`, and build-time Open Graph and Twitter images.
 - **A CV and a blog that switch themselves on.** `/cv` prints on A4. "Download CV" appears when `public/Shahriar-Ahmed-CV.pdf` exists. The blog, its footer link, the sitemap entry, `llms.txt`, and `/blog/rss.xml` appear with the first post. Until then, `/blog` and its feed return 404.
 - **UnfollowX Pro.** The old product page redirects permanently to [www.unfollowx.com](https://www.unfollowx.com/). The privacy policy stays on this site, at the address the Chrome Web Store listing may use.
 
 ## 🧰 Tech stack
 
-| Piece     | In this repo                                                                  |
-| --------- | ----------------------------------------------------------------------------- |
-| Framework | Next.js 16, App Router, React 19                                              |
-| Language  | TypeScript                                                                    |
-| Styling   | Tailwind CSS v4, design tokens in `styles/globals.css`                        |
-| Icons     | `lucide-react`, plus brand icons from [Simple Icons](https://simpleicons.org) |
-| Runtime   | Node.js 20.9 or newer                                                         |
-| Host      | Vercel (`vercel.json` pins the framework, build, and output)                  |
-| Fonts     | Inter via `next/font` (SF Pro on Apple devices, which cannot be embedded)     |
+| Piece     | In this repo                                                                          |
+| --------- | ------------------------------------------------------------------------------------- |
+| Framework | Next.js 16, App Router, React 19                                                      |
+| Language  | TypeScript                                                                            |
+| Styling   | Tailwind CSS v4, design tokens in `styles/globals.css`                                |
+| Icons     | Drawn in `components/icons`; brand icons from [Simple Icons](https://simpleicons.org) |
+| Runtime   | Node.js 20.9 or newer                                                                 |
+| Host      | Vercel (`vercel.json` pins the framework, build, and output)                          |
+| Fonts     | [Anek Latin](https://github.com/EkType/Anek) through `next/font`, 38 KB in two files  |
 
-There is no animation library. Images are pre-sized WebP served as-is (`images.unoptimized` in `next.config.ts`), so an image-optimisation quota cannot take the pictures down.
+There is no icon or animation library and no client component. Pictures are sized and compressed beforehand and served as they are (`images.unoptimized` in `next.config.ts`), so an image-optimisation quota cannot take them down.
 
 ## 🏁 Getting started
 
@@ -69,18 +69,19 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-| Script               | What it does                                                                                                                |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`        | Next.js dev server at `http://localhost:3000`                                                                               |
-| `npm run lint`       | ESLint                                                                                                                      |
-| `npm run typecheck`  | TypeScript (`next typegen` and `tsc --noEmit`)                                                                              |
-| `npm run build`      | Production build. This also type-checks.                                                                                    |
-| `npm run start`      | Serve the production build                                                                                                  |
-| `npm run icons`      | Regenerate the favicon and app icons from `scripts/generate-icons.mjs`                                                      |
-| `npm run cv:pdf`     | Print `/cv` to `public/Shahriar-Ahmed-CV.pdf` (see [The CV](#the-cv))                                                       |
-| `npm run seo:check`  | Check titles, canonicals, JSON-LD, dashes and llms files of a running build, e.g. `npm run seo:check http://localhost:3000` |
-| `npm run check:host` | Check that www answers and the bare domain redirects to it (see `docs/seo-geo/HOST_SWITCH.md`)                              |
-| `npm run indexnow`   | Send the live sitemap's URLs to IndexNow; `-- --changed-days 2` sends only recent changes, `-- --dry-run` sends nothing     |
+| Script               | What it does                                                                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`        | Next.js dev server at `http://localhost:3000`                                                                                                 |
+| `npm run lint`       | ESLint                                                                                                                                        |
+| `npm run typecheck`  | TypeScript (`next typegen` and `tsc --noEmit`)                                                                                                |
+| `npm run build`      | Production build. It also type-checks, then takes the framework's scripts out of the pages that do not need them (`scripts/static-pages.mjs`) |
+| `npm run start`      | Serve the production build                                                                                                                    |
+| `npm run icons`      | Regenerate the favicon and app icons from `scripts/generate-icons.mjs`                                                                        |
+| `npm run images`     | Make the smaller, modern copies of the portrait and product covers, and the share image's picture (see [Images](#images))                     |
+| `npm run cv:pdf`     | Print `/cv` to `public/Shahriar-Ahmed-CV.pdf` (see [The CV](#the-cv))                                                                         |
+| `npm run seo:check`  | Check titles, canonicals, JSON-LD, dashes and llms files of a running build, e.g. `npm run seo:check http://localhost:3000`                   |
+| `npm run check:host` | Check that www answers and the bare domain redirects to it (see `docs/seo-geo/HOST_SWITCH.md`)                                                |
+| `npm run indexnow`   | Send the live sitemap's URLs to IndexNow; `-- --changed-days 2` sends only recent changes, `-- --dry-run` sends nothing                       |
 
 No environment variables are required to build or run the site.
 
@@ -104,13 +105,13 @@ All text, links, and facts live in **[`data/portfolio.ts`](data/portfolio.ts)**,
 | ------------------------------------------------------------- | --------------------------------------------------------- |
 | Name, title, email                                            | `person` (`fullName` is used for search engines)          |
 | Social links                                                  | `socials`, `socialGroups`                                 |
-| Hero text, rotating roles                                     | `hero`                                                    |
-| About text, profile card                                      | `about`                                                   |
+| Hero text and buttons                                         | `hero`                                                    |
+| About text, highlights, FAQ                                   | `about`                                                   |
 | Unique Labs                                                   | `uniqueLabs` (mission, services, products, website, …)    |
 | Research placeholder                                          | `currentResearch` (shown until the research is published) |
 | Publications                                                  | `publications` (add new papers to the top of the list)    |
 | Achievements                                                  | `achievements` (the page appears once the list has items) |
-| Projects and filters                                          | `projects` (apps, links, key facts), `projectCategories`  |
+| Projects                                                      | `projects` (apps, links, key facts), `archivedProjects`   |
 | Experience, education                                         | `experience`, `education`                                 |
 | Web3 experience                                               | `web3Experience`                                          |
 | Skills                                                        | `skillGroups`                                             |
@@ -176,7 +177,7 @@ npm run build                    # picks up the new PDF
 
 ### The blog
 
-Add posts to `data/posts.ts`. Until the first post exists, `/blog` and its feed return 404 and nothing links to them. With the first post, the blog appears in the footer, the sitemap, `llms.txt`, and `/blog/rss.xml`. Ideas and outlines for the first 12 posts are in [`docs/SEO.md`](docs/SEO.md) (section J).
+Add posts to `data/posts.ts`. Until the first post exists, `/blog` and its feed return 404 and nothing links to them. With the first post, the blog appears in the footer, the sitemap, `llms.txt`, and `/blog/rss.xml`, and the newest three posts appear on the homepage. Ideas and outlines for the first 12 posts are in [`docs/SEO.md`](docs/SEO.md) (section J).
 
 ### Social links
 
@@ -184,16 +185,22 @@ Links appear in the Contact section, grouped by their `group` (`research`, `prof
 
 ### Projects
 
-The Chrome extensions come from the Unique Labs website. **[`data/products.ts`](data/products.ts)** copies the names, taglines, summaries, store links, and product websites from `src/content/products.ts` in the `fr-ost/www.uniquelabs.org` repository, and the logos from its `public/images/products/` (saved here in `public/images/products/` as 96 px WebP, with the covers in `covers/`). Each extension also has its own page, `/projects/{slug}`, with the short answer, audience, description, features, FAQs and screenshots from the company website, in `data/product-details.ts` (screenshots in `public/images/products/screenshots/`). The company's services (`service-pages.ts`), journey (`milestones.ts`), partner count and Tier 1 partners (`partnerships.ts`), leadership (`team.ts`) and facts (`company.ts`, the /press page) are in **[`data/unique-labs.ts`](data/unique-labs.ts)**. When something is added or changed there, update these files to match.
+The Chrome extensions come from the Unique Labs website. **[`data/products.ts`](data/products.ts)** copies the names, taglines, summaries, store links, and product websites from `src/content/products.ts` in the `fr-ost/www.uniquelabs.org` repository, and the logos from its `public/images/products/` (saved here in `public/images/products/` as 96 px WebP, without the empty margin around some of them, and with the covers in `covers/`; then run `npm run images`). Each extension also has its own page, `/projects/{slug}`, with the short answer, audience, description, features, FAQs and screenshots from the company website, in `data/product-details.ts` (screenshots in `public/images/products/screenshots/`). The company's services (`service-pages.ts`), journey (`milestones.ts`), partner count and Tier 1 partners (`partnerships.ts`), leadership (`team.ts`) and facts (`company.ts`, the /press page) are in **[`data/unique-labs.ts`](data/unique-labs.ts)**. When something is added or changed there, update these files to match.
 
 My own projects are in **[`data/personal-projects.ts`](data/personal-projects.ts)**, with facts from each repository's README. A project added there gets a page at `/projects/{slug}`, and shows up on the homepage, `/projects`, `/works`, the CV, the sitemap and the `llms` files by itself. Its images go in `public/images/products/` (a 96 px icon, a 1400 × 560 cover in `covers/`, 1280 × 800 screenshots in `screenshots/`). Use made-up data in screenshots, never real accounts. Say "source code on GitHub" rather than "open source" unless the repository has a licence.
 
-- An item can carry a `tagline` (used on the homepage) and a `status` such as "Beta" or "Private" (shown as a small label).
-- A project can link to its live site (`links.website`), list key facts (`details`), and group several apps under one card (`items`, each with its own link). The Chrome extensions and Telegram bots work this way.
+- An item can carry a `tagline` and a `status` such as "Beta" or "Private" (shown before the tagline).
+- A project can link to its live site (`links.website`), list key facts (`details`), and group several apps under one heading (`items`, each with its own link). The Chrome extensions and the Telegram bot work this way.
 - An item can also link to its own website (`page`, shown as "Product page" before the store link), as the extensions do.
-- Cards with items show how many they contain (`itemNoun`, for example "02 extensions") instead of a status.
-- A card marked `wide` spans the full width. When the number of the other visible cards is odd, their first one does too.
-- Discontinued projects go in `archivedProjects`: a name, what it was (`kind`), one short sentence, and an icon. They are shown as small boxes under "Archived projects (discontinued)", with a link only if their code is public (`sourceCode`).
+- Discontinued projects go in `archivedProjects`: a name, what it was (`kind`), one short sentence, and an icon. They are listed under "Archived projects (discontinued)", with a link only if their code is public (`sourceCode`).
+
+### Images
+
+Every picture is made in the right sizes before it is committed, so the browser downloads only what it shows:
+
+- **Portrait.** `assets/portrait/shahriar-ahmed-cutout.webp` is the portrait without its background. `npm run images` makes the sizes in `public/images/portrait/` from it, and the picture of the share image (`assets/og/picture.jpg`). `public/images/shahriar-ahmed.webp` is the full photo that the structured data and image search use, so keep it at that address.
+- **Product covers.** Save a cover as `public/images/products/covers/{slug}.webp` (1400 × 560), then run `npm run images` for its two AVIF copies. Without them the page shows the WebP.
+- **After replacing a picture**, run `npm run images -- --all`. Browsers keep `/images` for a day, so give a replaced picture a new name if it must show at once.
 
 ### UnfollowX Pro
 
@@ -246,7 +253,7 @@ The site already does the on-page work. Titles and headings lead with "Shahriar 
 
 ```
 app/                  Routes and metadata files
-  layout.tsx          Fonts, SEO metadata, theme script, navbar/footer
+  layout.tsx          Fonts, SEO metadata, the site's script, header and footer
   page.tsx            Home page (composes the sections, JSON-LD)
   about/, contact/, unique-labs/, research/, projects/, experience/ (+ web3/),
   achievements/, privacy/, dmca/, cv/, now/
@@ -263,13 +270,11 @@ app/                  Routes and metadata files
   robots.ts, sitemap.ts, manifest.ts
   icon.svg, favicon.ico, apple-icon.png
 components/
-  layout/             Navbar (scroll-spy, mobile menu), footer, theme toggle, scroll progress
+  layout/             Header with the phone menu, and the footer
   sections/           Homepage sections and the content blocks of the other pages
-  fx/                 Motion and light: aurora, molecule network, cursor spotlight, tilt,
-                      ticker, word reveals, timeline rail, scroll cue
-  ui/                 Buttons, page and section headings, reveal animation, chips, …
-  visuals/            SVG visuals (cell cycle, Unique Labs diagram)
-  icons/              Brand icons and the site mark
+  ui/                 Buttons, page headers, sections, lists, pictures, …
+  visuals/            The wells, the portrait on its plate, the paper's compound (SVG)
+  icons/              Icons, brand icons and the site mark
 data/portfolio.ts     All site content
 data/legal.ts         Privacy Policy and DMCA text
 data/products.ts      Unique Labs' Chrome extensions (from www.uniquelabs.org)
@@ -281,10 +286,12 @@ data/works.ts         The list of every work, for /works
 data/now.ts           The /now page
 data/posts.ts         Blog posts
 docs/SEO.md           SEO plan and checklist
-lib/                  Types, page metadata and structured data, theme, CV lookup, utilities
-styles/globals.css    Design tokens (light/dark), Tailwind theme, base styles
-assets/               Fonts and portrait used only by the share image
-scripts/              generate-icons.mjs (favicon and app icons), cv-pdf.mjs (the CV PDF)
+lib/                  Types, page metadata and structured data, brand colours, the site's
+                      script, CV lookup, utilities
+styles/globals.css    Colours (light/dark), type, layout and every component's styles
+assets/               Fonts, the portrait cut-out and the share image's picture
+scripts/              static-pages.mjs (second half of the build), generate-images.mjs,
+                      generate-icons.mjs, cv-pdf.mjs (the CV PDF), seo-check.mjs, …
 public/               Portrait, manifest icons, extension icons and covers, the CV PDF
 ```
 
@@ -295,18 +302,18 @@ public/               Portrait, manifest icons, extension icons and covers, the 
 
 <br/>
 
-- **Colours and theme.** Tokens are CSS variables in `styles/globals.css` (`:root` for light, `[data-theme="dark"]` for dark), including the aurora, gradient-text, spotlight, and molecule colours. The theme follows the visitor's system setting until they choose one with the toggle, which is remembered. An inline script applies it before first paint, so there is no flash.
-- **Typography.** Apple's system font (SF Pro) on iPhone, iPad, and Mac. SF Pro cannot be embedded on the web, so other devices use Inter, an open-source typeface in the same style (self-hosted through `next/font`; also used for the share image).
-- **Motion.** A molecular network in the hero that bonds to the pointer, word-by-word headings, a statement that brightens as it scrolls into view, cards lit by the cursor, a tilting portrait with a gradient ring that turns on hover, a self-drawing experience timeline, and a ticker. Everything holds still for visitors who prefer reduced motion, and content is fully visible without JavaScript.
-- **Performance.** There is no animation library. The rule is that a page at rest does no work, because while any animation runs the browser redraws the whole screen on every frame, however small the animation is.
-  - **Reveals.** The reveal components render data attributes on the server, and one page-wide observer (`lib/reveal.ts`) starts their CSS transitions. What is already on screen at load is shown by a small inline script (`lib/reveal-init.ts`), so the first screen never waits for JavaScript.
-  - **Looping animations.** Tickers, orbits, and rings (`data-ambient`) only run on screen. Status dots, the floating cards, and the scroll cue play a few times and then rest.
-  - **Molecular network.** It drifts for a few seconds, slows to a stop, and wakes when the pointer moves across the hero. On touch screens and with reduced motion it is a single still image. It pauses off screen and while the page scrolls, and runs at 30 fps at up to 1.5× pixel density.
-  - **Scrolling.** CSS moves the reading-progress bar and the timeline rails (scroll-driven animations), and an observer switches the navbar, so no script runs on each frame. Browsers without scroll-driven animations use one passive handler each for the bar and the rails, at most once per frame. The only other scroll handler pauses the molecular network, and only with a mouse.
-  - **Blur and masks.** No blur is animated, the navbar is solid, and the large backgrounds fade by painting the page colour over them (`bg-grid-fade`, `Aurora`) instead of using CSS masks.
-  - **Images.** Pre-sized WebP served as-is (`images.unoptimized`, so no image-optimisation quota can run out). Browsers keep `/images` for a day, so give a replaced image a new file name if it must show at once.
-  - **Loading.** Pages load nothing from other domains: no analytics, ads, or trackers. There are no page transitions, so navigation is immediate.
-- **Icons.** Edit the mark in `scripts/generate-icons.mjs` and run `npm run icons` to regenerate the favicon and app icons.
+- **The idea.** A lab bench. In an MTT assay, a plate of round wells turns from pale yellow to deep violet, and that is where the colours and the rows of dots come from. The marigold disc behind the portrait is one large well. The wells are the one bold thing: everything around them stays quiet.
+- **Colours and theme.** CSS variables at the top of `styles/globals.css`, for the light theme, the dark theme and the three grounds a section can have (`tone="soft"`, `"ink"` or `"sun"`). Everything in a section follows its ground, so nothing needs its own dark version. `lib/brand.ts` holds the colours of the wells, for the pages, the icons and the share image. The theme follows the visitor's system setting until they choose one, which is remembered, and it is set before first paint, so there is no flash.
+- **Typography.** Anek Latin, an open-source typeface from Mumbai: a wide bold for headings and a normal width for everything else. The files in `assets/fonts` hold only the characters the site uses, so check the result when you add an unusual symbol. Bangla text uses the reader's own Bengali font.
+- **Motion.** The plate behind the portrait develops its colour once, when the page opens. Between pages, browsers that can do so fade, and move a product's cover to its place on the next page. Nothing loops, nothing hides until a script runs, and both effects are off for visitors who prefer reduced motion.
+- **Performance.** The rule is that a page does nothing it was not asked to do.
+  - **No client components.** Links are plain links, and the phone menu is a native popover. The theme button, copy buttons and the mark on the current page share one small inline script (`lib/site-script.ts`).
+  - **No framework scripts.** `scripts/static-pages.mjs` runs after `next build` and removes React and the Next.js runtime from pages without a client component. If you add one ("use client"), its page keeps its scripts by itself, and the build log says so. The same happens if a Next.js upgrade changes the pages in a way the script does not know.
+  - **Styles inside the page** (`inlineCss` in `next.config.ts`), so the first screen does not wait for a second file.
+  - **Prepared pages.** Chrome and Edge fetch a page when its link is pointed at and draw it when the link is pressed (`speculationRules` in `lib/site-script.ts`).
+  - **No blur, no masks, no scroll handlers.** Scrolling costs the browser nothing.
+  - **Nothing from other domains:** no analytics, ads or trackers.
+- **Icons.** The mark is in `lib/brand.ts`. Run `npm run icons` after changing it to regenerate the favicon and app icons.
 
 </details>
 

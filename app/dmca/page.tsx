@@ -16,9 +16,7 @@ export default function DmcaPage() {
     <>
       <JsonLd data={buildPageJsonLd({ page })} />
       <PageHeader page={page} />
-      <div className="container-page pb-24 sm:pb-28">
-        <LegalDocument sections={dmcaPolicy} updated={dmcaUpdated} />
-      </div>
+      <LegalDocument sections={dmcaPolicy} updated={dmcaUpdated} />
     </>
   );
 }

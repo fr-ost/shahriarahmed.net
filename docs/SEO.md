@@ -211,7 +211,7 @@ the title and description. The table was generated from the built site.
 | `/contact`                            | Contact Shahriar Ahmed \| Email & Profiles (41)                  | Contact Shahriar Ahmed (Shahriar Ahmed Tushar) in Rajshahi, Bangladesh, by email or through Google Scholar, ORCID, LinkedIn, GitHub, X and Telegram. (148)             | Contact Shahriar Ahmed             | Shahriar Ahmed, Co-Founder of Unique Labs                      |
 | `/privacy`                            | Privacy Policy \| Shahriar Ahmed (31)                            | Privacy policy of shahriarahmed.net, the website of Shahriar Ahmed: no cookies or tracking, what is stored in your browser, and how email you send is used. (155)      | Privacy Policy                     | Shahriar Ahmed, Co-Founder of Unique Labs                      |
 | `/dmca`                               | DMCA Policy \| Shahriar Ahmed (28)                               | Copyright and DMCA policy of shahriarahmed.net, the website of Shahriar Ahmed: how to report material that infringes your copyright, and how to counter-notice. (159)  | DMCA Policy                        | Shahriar Ahmed, Co-Founder of Unique Labs                      |
-| `/projects/x-mass-unfollow/privacy`   | UnfollowX Pro Privacy Policy \| Chrome Extension for X (53)      | Privacy policy of UnfollowX Pro (formerly X Mass Unfollow), the Chrome extension for X: what stays on your device, anonymous statistics, ads and permissions. (157)  | UnfollowX Pro Privacy Policy       | Shahriar Ahmed, Co-Founder of Unique Labs                      |
+| `/projects/x-mass-unfollow/privacy`   | UnfollowX Pro Privacy Policy \| Chrome Extension for X (53)      | Privacy policy of UnfollowX Pro (formerly X Mass Unfollow), the Chrome extension for X: what stays on your device, anonymous statistics, ads and permissions. (157)    | UnfollowX Pro Privacy Policy       | Shahriar Ahmed, Co-Founder of Unique Labs                      |
 
 ### As Next.js metadata
 
@@ -1328,58 +1328,45 @@ No paid links, private blog networks, link exchanges, or directory spam.
 
 ## M. Performance (Done, with measurements)
 
-**Changes in this round:**
+**The redesign of 31 December 2026** made every page finished HTML:
 
-- **Google Ads tag:** removed on 22 December 2026. The site loads nothing
-  from other domains.
-- **Scroll reveals:** `Reveal`, `RevealWords` and `SweepText` are now
-  server components that render data attributes only. One page-wide
-  observer (`components/fx/reveal-observer.tsx` and `lib/reveal.ts`) starts
-  their CSS transitions, and a MutationObserver picks up content added
-  later. The reveal wrappers (about 45 uses in the code) no longer
-  hydrate as client components. In dev mode there were no hydration warnings on any page, in
-  light or dark.
-- **Images:** pre-sized WebP and no 402 errors (C). These were the console
-  errors that cost the Best Practices score.
-- **Already in place:** no animation library (CSS only); the hero canvas
-  starts after load; no page transitions; heavy GPU effects are limited on
-  phones.
+- **No framework scripts.** The site has no client components, so
+  `scripts/static-pages.mjs` takes React and the Next.js runtime out of the
+  pages after `next build` (README, Design). What is left is one inline
+  script of about 1 KB for the theme, the copy buttons and the menu.
+- **Styles inside the page** (`experimental.inlineCss`), so the first screen
+  does not wait for a second file.
+- **Two small fonts:** Anek Latin, 38 KB together, preloaded. Bangla text
+  uses the reader's own Bengali font.
+- **Smaller pictures:** AVIF copies of the portrait and the product covers
+  (`npm run images`), still served as they are (C).
+- **Prepared pages:** Chrome and Edge fetch a page when its link is pointed
+  at and draw it when the link is pressed (speculation rules).
+- **Nothing that costs while reading:** no animation after the page opens,
+  no blur, no scroll handlers, nothing from other domains. The Google Ads
+  tag was removed on 22 December 2026.
 
-**Lighthouse 12, local production build, emulated mobile (Moto G, 4× CPU
-throttling):**
+**Lighthouse 12, emulated mobile (Moto G, 4× CPU slowdown), local production
+builds of the old and the new version measured in turn on the same machine:**
 
-| Page              | Performance | TBT                        | LCP   | CLS |
-| ----------------- | ----------- | -------------------------- | ----- | --- |
-| / (3 runs)        | 89–94       | 69–260 ms (median ~150 ms) | 3.1 s | 0   |
-| /about            | 96          | 57 ms                      | 2.8 s | 0   |
-| /projects/growx   | 95          | 61 ms                      | 3.0 s | 0   |
-| /research/mcl-1-… | 96          | 58 ms                      | 2.7 s | 0   |
-| / (desktop)       | 100         | 19 ms                      | 0.8 s | 0   |
+| Page              | Score    | Downloaded   | Requests | LCP         | TBT         | CLS |
+| ----------------- | -------- | ------------ | -------- | ----------- | ----------- | --- |
+| / (median of 3)   | 90 → 100 | 427 → 86 KB  | 28 → 6   | 3.1 → 1.5 s | 194 → 4 ms  | 0   |
+| /about            | 96 → 100 | 343 → 82 KB  | 19 → 6   | 2.8 → 1.5 s | 87 → 3 ms   | 0   |
+| /projects/growx   | 92 → 100 | 569 → 209 KB | 30 → 10  | 3.2 → 1.7 s | 135 → 44 ms | 0   |
+| /research/mcl-1-… | 96 → 100 | 315 → 61 KB  | 19 → 5   | 2.7 → 1.4 s | 107 → 0 ms  | 0   |
 
-These runs use `next start` on the build machine, without Vercel's CDN, so
-LCP here is slower than on the live site. Compare with your PageSpeed
-Insights runs after deploying. The audit's
-600 ms TBT was measured on the live site before these changes.
+Accessibility, Best Practices and SEO are 100 on all four. These runs use
+`next start` without Vercel's CDN; compare with PageSpeed Insights on the
+live site.
 
-On the homepage, the remaining blocking time is one React hydration task,
-about 150 ms under 4× throttling. It grows with DOM size.
+**To keep it this way:**
 
-**Next, if field data (CrUX) shows TBT or INP problems:**
-
-1. Shrink the homepage DOM: fewer duplicate marquee items, and fewer
-   per-word spans in long statements.
-2. Keep moving small widgets to CSS: the role cycler is already CSS. The
-   theme toggle and copy buttons are tiny.
-
-**Already the case, nothing to do:**
-
-- **Legacy JS:** Next.js 16 already targets modern browsers. The ~14 KiB
-  that Lighthouse flags is Next's own small polyfill set; a
-  `browserslist` entry does not remove it.
-- **CSS:** Tailwind v4 only emits classes that are used. It is one
-  stylesheet, cached across pages.
-- **Fonts:** Inter through `next/font` (self-hosted, subset, preloaded).
-  Bangla text uses the system's Bengali fonts, so no extra download.
+1. Read the last lines of the build log. They name any page that kept the
+   framework's scripts, and why.
+2. A new cover needs `npm run images` (README, Images).
+3. Check a new typeface character: the font files hold only the characters
+   the site uses.
 
 **Security headers (`next.config.ts`):**
 
@@ -1512,14 +1499,14 @@ and the service, journey and product text as published there, in
 `data/unique-labs.ts` and `data/product-details.ts`. The summaries and FAQ
 answers written for this site only restate those facts.
 
-| From the company site                                       | Where it appears here                                                                                                           |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 8 services (`service-pages.ts`), 4 of them core             | /unique-labs panel (each links to its page on uniquelabs.org), home card (core 4), ticker, /experience/web3 aside, CV, llms.txt |
-| Journey 2019–2026 (`milestones.ts`)                         | /unique-labs "From airdrop hunters to a company"; llms-full.txt                                                                 |
-| 243 partners, 38 Tier 1, as of Nov 2026 (`partnerships.ts`) | /unique-labs (Tier 1 names and roles, link to the full list), /experience/web3, About, CV, FAQ, llms files                      |
-| Leadership (`team.ts`)                                      | /unique-labs "The team" (links to each profile); Organization `founder` and `employee`                                          |
-| HQ, email, LinkedIn, mission (`company.ts`, /press)         | /unique-labs panel and FAQ; Organization `address`, `email`, `sameAs`                                                           |
-| Per product: "What is…", audience, FAQs, screenshots        | Each /projects/{slug} page; SoftwareApplication `screenshot` and `audience`; FAQPage; sitemap images                            |
+| From the company site                                       | Where it appears here                                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 8 services (`service-pages.ts`), 4 of them core             | /unique-labs panel (each links to its page on uniquelabs.org), home page (core 4), /experience/web3 aside, CV, llms.txt |
+| Journey 2019–2026 (`milestones.ts`)                         | /unique-labs "From airdrop hunters to a company"; llms-full.txt                                                         |
+| 243 partners, 38 Tier 1, as of Nov 2026 (`partnerships.ts`) | /unique-labs (Tier 1 names and roles, link to the full list), /experience/web3, About, CV, FAQ, llms files              |
+| Leadership (`team.ts`)                                      | /unique-labs "The team" (links to each profile); Organization `founder` and `employee`                                  |
+| HQ, email, LinkedIn, mission (`company.ts`, /press)         | /unique-labs panel and FAQ; Organization `address`, `email`, `sameAs`                                                   |
+| Per product: "What is…", audience, FAQs, screenshots        | Each /projects/{slug} page; SoftwareApplication `screenshot` and `audience`; FAQPage; sitemap images                    |
 
 Not imported, on purpose:
 

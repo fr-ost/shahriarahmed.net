@@ -5,21 +5,30 @@ import {
   LeadershipList,
   PartnersOverview,
 } from "@/components/sections/company";
-import { KeepExploring } from "@/components/sections/explore";
-import { FounderCard, UniqueLabs } from "@/components/sections/unique-labs";
+import {
+  ExtensionShelf,
+  extensionsCapital,
+  Founder,
+  Services,
+} from "@/components/sections/unique-labs";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BlockHeading } from "@/components/ui/block-heading";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, TextLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq";
-import { ProseBlock } from "@/components/ui/prose-block";
-import { pages, uniqueLabsStory } from "@/data/portfolio";
+import { Facts } from "@/components/ui/facts";
+import { LastUpdated } from "@/components/ui/last-updated";
+import { NextPage } from "@/components/ui/next-page";
+import { keepNamesTogether } from "@/components/ui/names";
+import { PageHeader } from "@/components/ui/page-header";
+import { ProseSection } from "@/components/ui/prose-section";
+import { Section } from "@/components/ui/section";
+import { pages, person, uniqueLabs, uniqueLabsStory } from "@/data/portfolio";
 import { companyFacts, uniqueLabsFaq, uniqueLabsInBrief } from "@/data/unique-labs";
 import { buildPageJsonLd, faqNode, ids, organizationNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbTrail } from "@/lib/pages";
+import { mailto, prettyUrl } from "@/lib/utils";
 
 const page = pages.uniqueLabs;
+const email = uniqueLabs.contactEmail ?? person.email;
 
 export const metadata: Metadata = pageMetadata(page);
 
@@ -35,69 +44,107 @@ export default function UniqueLabsPage() {
           nodes: [organizationNode({ full: true }), faqNode(uniqueLabsFaq, page.href)],
         })}
       />
-      <div id="top" className="pt-28 sm:pt-32">
-        <div className="container-page">
-          <Breadcrumbs trail={breadcrumbTrail(page)} />
+      <PageHeader page={page} tone="ink">
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={mailto(email, `Hello ${uniqueLabs.name}`)}>
+            Contact {uniqueLabs.name}
+          </ButtonLink>
+          {uniqueLabs.website ? (
+            <ButtonLink href={uniqueLabs.website} variant="line">
+              Visit uniquelabs.org
+            </ButtonLink>
+          ) : null}
         </div>
-        <UniqueLabs as="h1" />
+      </PageHeader>
 
-        <div className="container-page pt-12">
-          {/* Answer first: a summary that reads well on its own, e.g. when quoted. */}
-          <section
-            aria-labelledby="in-brief-title"
-            className="rounded-3xl border border-line bg-elevated p-6 shadow-card sm:p-8"
-          >
-            <h2 id="in-brief-title" className="eyebrow text-accent">
-              In brief
-            </h2>
-            <p className="mt-3 text-lg leading-relaxed text-fg">{uniqueLabsInBrief}</p>
-          </section>
-          <CompanyStats className="mt-6" />
-        </div>
+      {/* Answer first: a summary that reads well on its own, e.g. when quoted. */}
+      <Section id="in-brief" title="In brief" split>
+        <p className="statement">{keepNamesTogether(uniqueLabsInBrief)}</p>
+        <CompanyStats className="mt-14" />
+        <Facts
+          className="mt-14"
+          items={[
+            ...(uniqueLabs.mission ? [{ label: "Mission", value: uniqueLabs.mission }] : []),
+            {
+              label: "Founded",
+              value: `${uniqueLabs.founded}, as ${uniqueLabs.formerName}`,
+            },
+            {
+              label: "Headquarters",
+              value: `${companyFacts.headquarters.city}, ${companyFacts.headquarters.country}`,
+            },
+            { label: "Focus areas", value: uniqueLabs.focusAreas.join(", ") },
+            {
+              label: "Contact",
+              value: <TextLink href={`mailto:${email}`}>{email}</TextLink>,
+            },
+            ...(uniqueLabs.linkedin
+              ? [
+                  {
+                    label: "LinkedIn",
+                    value: <TextLink href={uniqueLabs.linkedin}>{uniqueLabs.name}</TextLink>,
+                  },
+                ]
+              : []),
+            ...(uniqueLabs.website
+              ? [
+                  {
+                    label: "Website",
+                    value: (
+                      <TextLink href={uniqueLabs.website}>{prettyUrl(uniqueLabs.website)}</TextLink>
+                    ),
+                  },
+                ]
+              : []),
+          ]}
+        />
+      </Section>
 
-        <div className="container-page pt-24 sm:pt-32">
-          <ProseBlock id="story-title" copy={uniqueLabsStory} />
-        </div>
+      <Section id="services" title="What Unique Labs does">
+        <Services items={uniqueLabs.whatWeBuild} />
+      </Section>
 
-        <section aria-labelledby="journey-title" className="container-page pt-24 sm:pt-32">
-          <BlockHeading
-            id="journey-title"
-            eyebrow="Journey"
-            title="From airdrop hunters to a company"
-            description="How Unique Labs grew, year by year, as told on the company website."
-            aside={
-              <ButtonLink href={companyFacts.pages.journey} variant="secondary">
-                Journey on uniquelabs.org
-              </ButtonLink>
-            }
-          />
-          <Journey />
-        </section>
+      <Section
+        id="products"
+        tone="soft"
+        title={`${extensionsCapital} Chrome extensions, all developed by ${person.name}`}
+      >
+        <ExtensionShelf />
+      </Section>
 
-        <section aria-labelledby="partners-title" className="container-page pt-24 sm:pt-32">
-          <BlockHeading id="partners-title" eyebrow="Partners" title="Who we have worked with" />
-          <PartnersOverview />
-        </section>
+      <ProseSection id="story" copy={uniqueLabsStory} />
 
-        <section aria-labelledby="leadership-title" className="container-page pt-24 sm:pt-32">
-          <BlockHeading id="leadership-title" eyebrow="Leadership" title="The team" />
-          <LeadershipList />
-        </section>
+      <Section
+        id="journey"
+        title="From airdrop hunters to a company"
+        intro={
+          <>
+            How Unique Labs grew, year by year, as told on the company website.{" "}
+            <TextLink href={companyFacts.pages.journey}>Journey on uniquelabs.org</TextLink>
+          </>
+        }
+        split
+      >
+        <Journey />
+      </Section>
 
-        <section aria-labelledby="founder-title" className="container-page pt-24 sm:pt-32">
-          <BlockHeading id="founder-title" eyebrow="Founder" title="Co-founded by Shahriar Ahmed" />
-          <FounderCard />
-        </section>
+      <Section id="partners" title="Who we have worked with">
+        <PartnersOverview />
+      </Section>
 
-        <section
-          aria-labelledby="faq-title"
-          className="container-page pb-24 pt-24 sm:pb-28 sm:pt-32"
-        >
-          <BlockHeading id="faq-title" eyebrow="FAQ" title="Questions about Unique Labs" />
-          <FaqList items={uniqueLabsFaq} />
-        </section>
-      </div>
-      <KeepExploring current={page.href} />
+      <Section id="leadership" title="The team" split>
+        <LeadershipList />
+      </Section>
+
+      <Section id="founder" title={`Co-founded by ${person.name}`} tone="soft" split>
+        <Founder />
+      </Section>
+
+      <Section id="faq" title="Questions about Unique Labs" split>
+        <FaqList items={uniqueLabsFaq} />
+        <LastUpdated href={page.href} className="mt-10" />
+      </Section>
+      <NextPage page={pages.web3} />
     </>
   );
 }

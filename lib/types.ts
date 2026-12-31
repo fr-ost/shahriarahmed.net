@@ -6,29 +6,6 @@
  * later from `data/portfolio.ts`.
  */
 
-export type IconKey =
-  | "microscope"
-  | "flask"
-  | "building"
-  | "paper"
-  | "pin"
-  | "chart"
-  | "automation"
-  | "bot"
-  | "code"
-  | "briefcase"
-  | "award"
-  | "blocks"
-  | "puzzle"
-  | "handshake"
-  | "megaphone"
-  | "workflow"
-  | "sparkles"
-  | "rocket"
-  | "compass"
-  | "globe"
-  | "users";
-
 export interface Link {
   label: string;
   href: string;
@@ -76,10 +53,7 @@ export interface NavItem {
 /** A standalone page: used for its header, metadata and links to it. */
 export interface PageMeta {
   href: string;
-  eyebrow: string;
   title: string;
-  /** Optional part of the title rendered in the accent colour. */
-  titleAccent?: string;
   description: string;
   /** Title in search results, when it should differ from the page heading. */
   seoTitle?: string;
@@ -87,9 +61,8 @@ export interface PageMeta {
   seoDescription?: string;
   /** Short name for links and breadcrumbs, e.g. "Web3 Experience". */
   label: string;
-  /** One line shown on the cards that link to the page. */
+  /** One line shown beside links to the page. */
   summary?: string;
-  icon?: IconKey;
   /**
    * When the page's content last changed, YYYY-MM-DD (see lib/lastmod.ts).
    * Change it whenever the page changes; never use the build time.
@@ -100,13 +73,7 @@ export interface PageMeta {
 export interface SectionMeta {
   /** Anchor id used in the URL, e.g. `#research`. */
   id: string;
-  /** Small running number shown above the heading, e.g. "02". */
-  index: string;
-  eyebrow: string;
   title: string;
-  /** Optional part of the title rendered in the accent colour. */
-  titleAccent?: string;
-  description?: string;
 }
 
 export interface LabeledValue {
@@ -161,8 +128,6 @@ export interface Achievement {
   dateTime: string;
   description: string | null;
 }
-
-export type ProjectCategory = "AI" | "Web" | "Automation" | "Research" | "Tools";
 
 /** One app in a project that groups several, e.g. a single bot or extension. */
 export interface ProjectItem {
@@ -240,7 +205,6 @@ export interface Project {
   id: string;
   name: string;
   description: string;
-  categories: ProjectCategory[];
   technologies: string[];
   /**
    * e.g. "Live", "In development", "Completed". When `null`, projects with
@@ -251,10 +215,6 @@ export interface Project {
   details?: LabeledValue[];
   /** Individual apps in this project, each with its own link. */
   items?: ProjectItem[];
-  /** Singular noun for `items`, e.g. "bot" (shown as "03 bots"). */
-  itemNoun?: string;
-  /** Give the card on /projects the full width of the grid. */
-  wide?: boolean;
   links: {
     github: string | null;
     demo: string | null;
@@ -263,7 +223,6 @@ export interface Project {
     /** Optional link within the site, e.g. "/research". */
     internal?: Link | null;
   };
-  icon: IconKey;
 }
 
 /** A discontinued project: shown small, under "Archived projects". */
@@ -274,7 +233,6 @@ export interface ArchivedProject {
   kind: string;
   /** One short sentence. */
   description: string;
-  icon: IconKey;
   /** Its public repository, if there is one. */
   sourceCode?: string;
 }
@@ -332,7 +290,6 @@ export interface SkillGroup {
   id: string;
   title: string;
   description: string;
-  icon: IconKey;
   skills: string[];
 }
 
@@ -346,7 +303,6 @@ export interface UniqueLabsProduct {
 export interface UniqueLabsService {
   title: string;
   description: string;
-  icon: IconKey;
   /** The service's page on the company website. */
   href?: string;
   /** One of the company's four core services (shown on the home page). */
@@ -440,7 +396,6 @@ export interface BrowserExtension {
 
 /** Running text for a page section, with an optional list of terms. */
 export interface ProseCopy {
-  eyebrow: string;
   title: string;
   /** Paragraphs; the Markdown subset of components/ui/markdown.tsx. */
   paragraphs: string[];

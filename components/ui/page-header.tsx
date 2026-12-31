@@ -1,75 +1,68 @@
-import type { CSSProperties, ReactNode } from "react";
-import { Aurora } from "@/components/fx/aurora";
+import type { ReactNode } from "react";
+import { Wells } from "@/components/visuals/wells";
 import { breadcrumbTrail } from "@/lib/pages";
 import type { PageMeta } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import { Breadcrumbs } from "./breadcrumbs";
+import { keepNamesTogether } from "./names";
+import { AppIcon } from "./picture";
 
 interface PageHeaderProps {
-  page: PageMeta;
+  page: Pick<PageMeta, "href" | "label" | "title" | "description">;
   /** Pages between Home and this one in the breadcrumb. */
   parents?: PageMeta[];
-  /** Extra content under the description, e.g. tabs. */
+  /** Ground: lilac, violet ink or marigold. Plain when left out. */
+  tone?: "soft" | "ink" | "sun";
+  /** A picture in place of the plate of wells; `null` for none. */
+  art?: ReactNode;
+  /** An app's icon, shown above its name. */
+  icon?: string;
+  /** Extra content under the description, e.g. buttons. */
   children?: ReactNode;
+  className?: string;
 }
 
-/** Staggered CSS entrance, as in the hero: runs on first paint. */
-function rise(delay: number): CSSProperties {
-  return { animationDelay: `${delay}ms` };
-}
+/**
+ * Every page has its own plate: how far the reaction is ahead in each row
+ * comes from the letters of the address, so it is always the same.
+ */
+function Plate({ seed }: { seed: string }) {
+  let hash = 7;
+  for (const letter of seed) hash = (hash * 31 + letter.charCodeAt(0)) >>> 0;
+  const ahead = Array.from({ length: 12 }, (_, row) => (hash >>> (row * 2)) % 4);
 
-/** Keeps a name such as "Mcl-1" on one line in the large title. */
-function keepNamesTogether(title: string): ReactNode {
-  return title.split(/(\S+-\d\S*)/).map((part, index) =>
-    index % 2 ? (
-      <span key={index} className="whitespace-nowrap">
-        {part}
-      </span>
-    ) : (
-      part
-    ),
+  return (
+    <div className="plate">
+      <Wells cols={10} rows={12} step={(col, row) => col - 3 + ahead[row]} />
+    </div>
   );
 }
 
-/** Title block of a standalone page, with breadcrumb navigation. */
-export function PageHeader({ page, parents = [], children }: PageHeaderProps) {
+/** Title block of a page, with breadcrumb navigation. */
+export function PageHeader({
+  page,
+  parents = [],
+  tone,
+  art,
+  icon,
+  children,
+  className,
+}: PageHeaderProps) {
   return (
-    <header id="top" className="relative isolate overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-grid-fade [--grid-fade:75%_85%_at_25%_0%]"
-      />
-      <Aurora fade className="opacity-80" />
-
-      <div className="container-page">
-        <Breadcrumbs
-          trail={breadcrumbTrail(page, parents)}
-          className="animate-rise"
-          style={rise(0)}
-        />
-
-        <h1 className="mt-7 max-w-4xl text-[clamp(2.75rem,8.5vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg animate-settle">
-          {keepNamesTogether(page.title)}
-          {page.titleAccent ? (
-            <>
-              {" "}
-              <span className="text-gradient">{page.titleAccent}</span>
-            </>
-          ) : null}
-        </h1>
-        {/* Moves in rather than fading, so it paints at once (often the
-            largest element on small screens). */}
-        <p
-          className="mt-6 max-w-2xl text-lg leading-relaxed text-muted animate-settle sm:text-xl"
-          style={rise(120)}
-        >
-          {page.description}
-        </p>
-        {children ? (
-          <div className="animate-rise" style={rise(200)}>
-            {children}
-          </div>
-        ) : null}
+    <header id="top" className={cn("page-header", tone && `on-${tone}`, className)}>
+      <div className="wrap page-header-in">
+        <div className={art === null ? undefined : "page-header-text"}>
+          <Breadcrumbs trail={breadcrumbTrail(page, parents)} />
+          {icon ? <AppIcon src={icon} size={72} className="mt-7" /> : null}
+          <h1 className={cn("display-2", icon ? "mt-5" : "mt-6 lg:mt-8")}>
+            {keepNamesTogether(page.title)}
+          </h1>
+          <p className="lead mt-5 max-w-2xl">{keepNamesTogether(page.description)}</p>
+          {children}
+        </div>
+        {art}
       </div>
+      {art === undefined ? <Plate seed={page.href} /> : null}
     </header>
   );
 }

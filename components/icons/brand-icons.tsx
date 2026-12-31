@@ -1,9 +1,8 @@
 import type { SVGProps } from "react";
 
 /*
- * Brand marks (Lucide no longer ships brand icons). Paths are the official
- * glyphs as published by Simple Icons (CC0). Sized and coloured like Lucide
- * icons: `currentColor` fill and a `size` prop.
+ * Brand marks: the official glyphs, as published by Simple Icons (CC0). They
+ * take the colour of the text around them, and a `size`.
  */
 
 type BrandIconProps = SVGProps<SVGSVGElement> & { size?: number };

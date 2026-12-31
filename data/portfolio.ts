@@ -24,7 +24,6 @@ import type {
   PageMeta,
   PersonalProject,
   Project,
-  ProjectCategory,
   ProseCopy,
   Publication,
   SectionMeta,
@@ -64,7 +63,7 @@ export const site = {
   /** The short name for people to read. It redirects to `url`. */
   domain: "shahriarahmed.net",
   /** When the homepage content last changed (YYYY-MM-DD); see lib/lastmod.ts. */
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-31",
   /** Homepage title in search results (about 60 characters at most). */
   title: "Shahriar Ahmed Tushar | Researcher, Unique Labs Co-Founder",
   /** Homepage description in search results (about 160 characters at most). */
@@ -270,43 +269,12 @@ export const navigationCta: NavItem = { label: "Contact", href: "/contact" };
 /* ── Homepage section headings ──────────────────────────────────────────── */
 
 export const sections = {
-  about: {
-    id: "about",
-    index: "01",
-    eyebrow: "About",
-    title: "About",
-    titleAccent: "Me",
-  },
-  work: {
-    id: "work",
-    index: "02",
-    eyebrow: "Work",
-    title: "Research, ventures",
-    titleAccent: "& products",
-    description: "What I am working on. Each one links to more.",
-  },
-  publications: {
-    id: "publications",
-    index: "03",
-    eyebrow: "Publications",
-    title: "Publications",
-    description: "Published scientific work",
-  },
-  contact: {
-    id: "contact",
-    index: "04",
-    eyebrow: "Contact",
-    title: "Let’s",
-    titleAccent: "Connect",
-  },
-  uniqueLabs: {
-    id: "unique-labs",
-    index: "",
-    eyebrow: "Company",
-    title: "Unique",
-    titleAccent: "Labs",
-    description: "Building at the intersection of technology, AI, and experimentation.",
-  },
+  about: { id: "about", title: "About me" },
+  publications: { id: "publications", title: "Published research" },
+  uniqueLabs: { id: "unique-labs", title: "Unique Labs" },
+  work: { id: "work", title: "Tools of my own" },
+  writing: { id: "writing", title: "Recent articles" },
+  contact: { id: "contact", title: "Let’s connect" },
 } satisfies Record<string, SectionMeta>;
 
 /* ── Separate pages ─────────────────────────────────────────────────────── */
@@ -318,9 +286,7 @@ export const pages = {
     href: "/about",
     updatedAt: "2026-12-22",
     label: "About",
-    eyebrow: "About",
-    title: "About",
-    titleAccent: "Shahriar Ahmed",
+    title: "About Shahriar Ahmed",
     seoTitle: "About Shahriar Ahmed Tushar | Researcher and Founder",
     seoDescription:
       "Shahriar Ahmed (Shahriar Ahmed Tushar) is a biochemistry researcher from Rajshahi, Bangladesh, and Co-Founder & COO of Unique Labs. Background, skills, FAQ.",
@@ -331,9 +297,7 @@ export const pages = {
     href: "/contact",
     updatedAt: "2026-11-06",
     label: "Contact",
-    eyebrow: "Contact",
-    title: "Contact",
-    titleAccent: "Shahriar Ahmed",
+    title: "Contact Shahriar Ahmed",
     seoTitle: "Contact Shahriar Ahmed | Email & Profiles",
     seoDescription:
       "Contact Shahriar Ahmed (Shahriar Ahmed Tushar) in Rajshahi, Bangladesh, by email or through Google Scholar, ORCID, LinkedIn, GitHub, X and Telegram.",
@@ -344,89 +308,69 @@ export const pages = {
     href: "/unique-labs",
     updatedAt: "2026-12-21",
     label: "Unique Labs",
-    eyebrow: "Company",
-    title: "Unique",
-    titleAccent: "Labs",
+    title: "Unique Labs",
     seoTitle: "Unique Labs by Shahriar Ahmed | Web3 Growth & Software",
     seoDescription: `Unique Labs, the Dhaka Web3 growth and software company co-founded by Shahriar Ahmed, who developed its ${extensions.length} Chrome extensions. KOC & KOL marketing, ${partnerStats.total} partners.`,
     description: `Unique Labs, co-founded by Shahriar Ahmed, runs KOC and KOL campaigns, consultancy, digital marketing and blockchain development, and makes ${extensionsInWords} Chrome extensions, all developed by Shahriar.`,
-    icon: "building",
   },
   research: {
     href: "/research",
     updatedAt: "2026-12-26",
     label: "Research",
-    eyebrow: "Research",
-    title: "Research by",
-    titleAccent: "Shahriar Ahmed Tushar",
+    title: "Research by Shahriar Ahmed Tushar",
     seoTitle: "Research and Publications | Shahriar Ahmed Tushar",
     seoDescription:
       "Research by Shahriar Ahmed Tushar in Biochemistry & Molecular Biology at the University of Rajshahi: cancer biology and a Journal of Molecular Structure paper.",
     description: "Exploring molecular mechanisms through experimental biology.",
     summary: "Current Master’s research in cancer biology, and published work.",
-    icon: "microscope",
   },
   projects: {
     href: "/projects",
     updatedAt: "2026-12-26",
     label: "Projects",
-    eyebrow: "Projects",
-    title: "Projects by",
-    titleAccent: "Shahriar Ahmed Tushar",
+    title: "Projects by Shahriar Ahmed Tushar",
     seoTitle: "Projects by Shahriar Ahmed | Extensions, Apps & Bots",
     seoDescription: `Projects by Shahriar Ahmed: all ${extensionsInWords} Unique Labs Chrome extensions, ${personalProjectsInWords} personal projects such as Hisab and SolHunter, and a BCS Telegram bot.`,
     description: `All ${extensionsInWords} Unique Labs Chrome extensions, ${personalProjectsInWords} personal projects, a daily Telegram bot and archived work, all by Shahriar Ahmed.`,
     summary: `${extensionsInWords[0].toUpperCase()}${extensionsInWords.slice(1)} Chrome extensions I developed at Unique Labs, ${personalProjectsInWords} personal projects, and a Telegram bot.`,
-    icon: "code",
   },
   works: {
     href: "/works",
     updatedAt: "2026-12-22",
     label: "All works",
-    eyebrow: "Works",
-    title: "All works by",
-    titleAccent: "Shahriar Ahmed",
+    title: "All works by Shahriar Ahmed",
     seoTitle: "All Works by Shahriar Ahmed | Research, Apps & Extensions",
     seoDescription:
       "Every work of Shahriar Ahmed (Shahriar Ahmed Tushar) in one list: a research paper, Chrome extensions, personal projects, a Telegram bot and websites.",
     description:
       "Everything I have published or built, in one list: research, Chrome extensions, personal projects, a Telegram bot and websites.",
     summary: "Research, extensions, projects, a bot and websites in one list.",
-    icon: "compass",
   },
   experience: {
     href: "/experience",
     updatedAt: "2026-12-26",
     label: "Experience",
-    eyebrow: "Experience",
-    title: "Experience of",
-    titleAccent: "Shahriar Ahmed Tushar",
+    title: "Experience of Shahriar Ahmed Tushar",
     description: "Entrepreneurship, research and technology in one timeline.",
     seoTitle: "Experience | Shahriar Ahmed Tushar, Unique Labs",
     seoDescription:
       "Experience of Shahriar Ahmed: Co-Founder & COO of Unique Labs since 2019; Master’s student in Biochemistry & Molecular Biology at the University of Rajshahi.",
     summary: "Unique Labs, graduate research, conferences, and publications.",
-    icon: "briefcase",
   },
   web3: {
     href: "/experience/web3",
     updatedAt: "2026-12-21",
     label: "Web3 Experience",
-    eyebrow: "Experience",
-    title: "Web3",
-    titleAccent: "Experience",
+    title: "Web3 Experience",
     description: "Web3 work through Unique Labs: KOC and KOL campaigns, launches, and development.",
     seoDescription: `Web3 experience of Shahriar Ahmed, Co-Founder & COO of Unique Labs: KOC and KOL marketing, token launches and community work with ${partnerStats.total} Web3 partners.`,
     summary: "Web3 work through Unique Labs.",
-    icon: "blocks",
   },
   // The address predates the rename; the Chrome Web Store listing may link to it.
   unfollowXPrivacy: {
     href: "/projects/x-mass-unfollow/privacy",
     label: "UnfollowX Pro Privacy Policy",
-    eyebrow: "UnfollowX Pro",
-    title: "UnfollowX Pro",
-    titleAccent: "Privacy Policy",
+    title: "UnfollowX Pro Privacy Policy",
     seoTitle: "UnfollowX Pro Privacy Policy | Chrome Extension for X",
     seoDescription:
       "Privacy policy of UnfollowX Pro (formerly X Mass Unfollow), the Chrome extension for X: what stays on your device, anonymous statistics, ads and permissions.",
@@ -437,9 +381,7 @@ export const pages = {
     href: "/research/mcl-1-azo-hydrazone-paper",
     updatedAt: "2026-12-22",
     label: "Mcl-1 paper, explained",
-    eyebrow: "Research explainer",
-    title: "Our Mcl-1 paper,",
-    titleAccent: "in plain language",
+    title: "Our Mcl-1 paper, in plain language",
     description:
       "What our 2026 Journal of Molecular Structure paper did and found: an azo-hydrazone compound with a strong optical response, and its predicted grip on the cancer protein Mcl-1.",
     seoTitle: "Mcl-1 Azo-Hydrazone Paper Explained | Shahriar Ahmed",
@@ -450,9 +392,7 @@ export const pages = {
     href: "/projects/bcs-newspaper-brief",
     updatedAt: "2026-12-22",
     label: "Newspaper Brief Daily for BCS",
-    eyebrow: "Telegram bot",
-    title: "Newspaper Brief",
-    titleAccent: "Daily for BCS",
+    title: "Newspaper Brief Daily for BCS",
     description:
       "A Telegram bot with daily current affairs for BCS exam preparation: notes in Bangla, three MCQs and a PDF, every day at 8 AM Bangladesh time.",
     seoTitle: "BCS Current Affairs Telegram Bot | Shahriar Ahmed",
@@ -463,9 +403,7 @@ export const pages = {
     href: "/cv",
     updatedAt: "2026-12-22",
     label: "CV",
-    eyebrow: "Curriculum vitae",
-    title: "Curriculum",
-    titleAccent: "Vitae",
+    title: "Curriculum Vitae",
     description:
       "Education, research, publications, experience and skills of Shahriar Ahmed Tushar, on one page and as a PDF.",
     seoTitle: "CV | Shahriar Ahmed Tushar, Biochemistry & Unique Labs",
@@ -475,9 +413,7 @@ export const pages = {
   now: {
     href: "/now",
     label: "Now",
-    eyebrow: "Now",
-    title: "What I’m doing",
-    titleAccent: "now",
+    title: "What I’m doing now",
     description: "What I am working on at the moment: research, Unique Labs and side projects.",
     seoTitle: "Now | What Shahriar Ahmed Is Working On",
     seoDescription:
@@ -486,34 +422,27 @@ export const pages = {
   blog: {
     href: "/blog",
     label: "Blog",
-    eyebrow: "Writing",
-    title: "Notes &",
-    titleAccent: "articles",
+    title: "Notes & articles",
     description:
       "Writing on biochemistry and research methods, building Chrome extensions, and Web3 marketing.",
     seoTitle: "Blog | Shahriar Ahmed on Research, Extensions & Web3",
     seoDescription:
       "Articles by Shahriar Ahmed (Shahriar Ahmed Tushar): biochemistry and research methods, building Chrome extensions at Unique Labs, and KOC marketing in Web3.",
     summary: "Articles on research, Chrome extensions and Web3.",
-    icon: "paper",
   },
   achievements: {
     href: "/achievements",
     label: "Achievements",
-    eyebrow: "Recognition",
     title: "Achievements",
     description: "Awards and recognition.",
     seoDescription:
       "Awards and recognition of Shahriar Ahmed (Shahriar Ahmed Tushar), Biochemistry & Molecular Biology researcher and Co-Founder of Unique Labs.",
     summary: "Awards and recognition.",
-    icon: "award",
   },
   privacy: {
     href: "/privacy",
     label: "Privacy Policy",
-    eyebrow: "Legal",
-    title: "Privacy",
-    titleAccent: "Policy",
+    title: "Privacy Policy",
     description: "What information this website collects, and how it is used.",
     seoDescription:
       "Privacy policy of shahriarahmed.net, the website of Shahriar Ahmed: no cookies or tracking, what is stored in your browser, and how email you send is used.",
@@ -521,9 +450,7 @@ export const pages = {
   dmca: {
     href: "/dmca",
     label: "DMCA",
-    eyebrow: "Legal",
-    title: "DMCA",
-    titleAccent: "Policy",
+    title: "DMCA Policy",
     description: "Copyright on this website, and how to report infringing material.",
     seoDescription:
       "Copyright and DMCA policy of shahriarahmed.net, the website of Shahriar Ahmed: how to report material that infringes your copyright, and how to counter-notice.",
@@ -533,23 +460,12 @@ export const pages = {
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 
 export const hero = {
-  eyebrow: ["Biochemistry & Molecular Biology", "Research", "Technology", "Entrepreneurship"],
-  /** Cycles beneath the professional title. */
-  roles: [
-    "Researcher",
-    "Biochemist",
-    "Cancer Biology Researcher",
-    "Founder",
-    "Developer",
-    "Technology Enthusiast",
-  ],
   description:
     "Exploring the intersection of molecular biology, cancer research, computational tools, entrepreneurship, and emerging technology.",
   primaryActions: [
-    { label: "Explore My Research", href: "/research" },
+    { label: "Explore my research", href: "/research" },
     { label: "Explore Unique Labs", href: "/unique-labs" },
   ],
-  workAction: { label: "View My Work", href: "/projects" },
 };
 
 /* ── Publications ───────────────────────────────────────────────────────── */
@@ -630,15 +546,15 @@ export const about: {
     { label: "Role", value: "Co-Founder & COO, Unique Labs" },
     {
       label: "Developer of",
-      value: `All ${extensions.length} Unique Labs Chrome extensions • ${personalProjects.length} personal projects`,
+      value: `All ${extensions.length} Unique Labs Chrome extensions, and ${personalProjects.length} personal projects`,
     },
     { label: "Field", value: "Biochemistry & Molecular Biology" },
-    { label: "Education", value: "B.Sc. (Hons) 2021 to 2026 • Master’s, ongoing" },
-    { label: "Research Focus", value: "Cancer Biology • Molecular Research" },
-    { label: "Technology Focus", value: "AI • Software • Automation" },
+    { label: "Education", value: "B.Sc. (Hons), 2021 to 2026. Master’s, ongoing" },
+    { label: "Research focus", value: "Cancer biology, molecular research" },
+    { label: "Technology focus", value: "AI, software, automation" },
     { label: "Institution", value: "University of Rajshahi" },
     { label: "Location", value: "Rajshahi, Bangladesh" },
-    { label: "Languages", value: "English • Bangla" },
+    { label: "Languages", value: "English and Bangla" },
   ],
   faq: [
     {
@@ -738,7 +654,6 @@ export function makerFaq(project: PersonalProject): FaqItem {
 
 /** Introduction on /research. */
 export const researchIntro: ProseCopy = {
-  eyebrow: "Focus",
   title: "What I research",
   paragraphs: [
     "My research sits in biochemistry and molecular biology, with a focus on cancer biology and the molecular mechanisms of disease. Alongside the bench, I use computational biosciences, such as density functional theory (DFT) and molecular docking, to understand how molecules behave and to predict how they might interact with proteins.",
@@ -813,7 +728,6 @@ export const researchFaq: FaqItem[] = [
 
 /** The company's story, on /unique-labs. */
 export const uniqueLabsStory: ProseCopy = {
-  eyebrow: "Story",
   title: "How Unique Labs started",
   paragraphs: [
     "Unique Labs started in 2019 as Unique Tech: a group of friends rather than a company. We hunted crypto airdrops and took on pay-to-work jobs together, and learned how Web3 projects find their first users by being those users. Over the next years we moved from airdrops to launchpads, then from joining communities to helping run them.",
@@ -825,7 +739,6 @@ export const uniqueLabsStory: ProseCopy = {
 
 /** What KOC marketing is, on /experience/web3. */
 export const web3Intro: ProseCopy = {
-  eyebrow: "In Web3",
   title: "KOC marketing, and what I do in Web3",
   paragraphs: [
     "A Key Opinion Consumer (KOC) is an everyday user who shares a genuine experience of a product with their own community. A Key Opinion Leader (KOL) is an influencer or expert with a large following. KOC campaigns trade reach for trust: smaller voices, closer to the people they talk to.",
@@ -835,7 +748,7 @@ export const web3Intro: ProseCopy = {
 
 export const currentResearch: CurrentResearch = {
   label: "Current research",
-  context: "Master’s Research · University of Rajshahi",
+  context: "Master’s research at the University of Rajshahi",
   title: "Details will be shared after publication",
   description:
     "My current Master’s research in cancer biology is confidential until it is published. Its details will appear here once the work is out.",
@@ -853,14 +766,6 @@ export const achievements: Achievement[] = [];
 
 /* ── Projects ───────────────────────────────────────────────────────────── */
 
-export const projectCategories: ProjectCategory[] = [
-  "AI",
-  "Web",
-  "Automation",
-  "Research",
-  "Tools",
-];
-
 /*  `links.website` is the live site; `items` lists the apps in a project    */
 /*  (each with its own link) and `details` adds key facts. Add repository    */
 /*  URLs when they are public. Do not add URLs that do not exist.            */
@@ -869,50 +774,39 @@ export const projects: Project[] = [
   {
     // From the company website: see data/products.ts.
     id: "x-chrome-extensions",
-    name: "Chrome Extensions for X",
+    name: "Chrome extensions for X",
     description:
       "Chrome extensions I developed at Unique Labs for growing and managing an X (Twitter) account: unfollowing, growth, and replies and posts written in your own voice.",
-    categories: ["AI", "Automation", "Tools"],
     technologies: ["Chrome extensions", "Browser automation", "On-device AI"],
     status: null,
     items: xExtensions,
-    itemNoun: "extension",
     links: { github: null, demo: null, website: productsUrl },
-    icon: "puzzle",
   },
   {
     id: "productivity-extensions",
-    name: "Productivity Extensions",
+    name: "Productivity extensions",
     description:
       "Free Chrome extensions I developed at Unique Labs for everyday work in the browser: PDFs, screen capture, two-factor codes and web data. They keep your files on your device.",
-    categories: ["AI", "Web", "Tools"],
     technologies: ["Chrome extensions", "In-browser processing"],
     status: null,
     items: productivityExtensions,
-    itemNoun: "extension",
     links: { github: null, demo: null, website: productsUrl },
-    icon: "puzzle",
   },
   {
     // Facts and pages: see data/personal-projects.ts.
     id: "personal-projects",
-    name: "Personal Projects",
+    name: "Personal projects",
     description:
       "Tools I built outside Unique Labs, with the source code on GitHub: a finance ledger, a token research engine, and helpers for Telegram and X.",
-    categories: ["AI", "Web", "Automation", "Tools"],
     technologies: ["Python", "TypeScript", "JavaScript", "Kotlin"],
     status: null,
     items: personalProjects,
-    itemNoun: "project",
-    wide: true,
     links: { github: "https://github.com/fr-ost", demo: null },
-    icon: "code",
   },
   {
     id: "telegram-bots",
-    name: "Telegram Bot",
+    name: "Telegram bot",
     description: "A bot that brings the day’s news to BCS exam candidates, as study notes.",
-    categories: ["AI", "Automation", "Tools"],
     technologies: ["Python", "Telegram", "GitHub Actions"],
     status: null,
     details: [
@@ -933,10 +827,7 @@ export const projects: Project[] = [
         icon: "/images/bcs-news/bcs-news-icon.webp",
       },
     ],
-    itemNoun: "bot",
-    wide: true,
     links: { github: null, demo: null },
-    icon: "bot",
   },
 ];
 
@@ -949,7 +840,6 @@ export const archivedProjects: ArchivedProject[] = [
     name: "Signova",
     kind: "AI web platform",
     description: "AI-assisted crypto market analysis that turned market data into trading signals.",
-    icon: "chart",
     sourceCode: "https://github.com/fr-ost/SIGNOVA",
   },
   {
@@ -957,21 +847,18 @@ export const archivedProjects: ArchivedProject[] = [
     name: "Smart Follower Checker",
     kind: "Telegram bot",
     description: "Analysed an account’s followers and sent the results back to the chat.",
-    icon: "bot",
   },
   {
     id: "instagram-video-downloader",
     name: "Instagram Video Downloader",
     kind: "Telegram bot",
     description: "Turned an Instagram post or reel link into a video, ready to save.",
-    icon: "bot",
   },
   {
     id: "smm-agent",
     name: "SMM Agent",
     kind: "Telegram bot",
     description: "Social media marketing services and campaign tasks in one chat.",
-    icon: "bot",
   },
 ];
 
@@ -1010,7 +897,7 @@ export const experience: ExperienceEntry[] = [
   {
     id: "masters-research",
     role: "Master’s Student",
-    organization: "Biochemistry & Molecular Biology · University of Rajshahi",
+    organization: "Biochemistry & Molecular Biology, University of Rajshahi",
     location: universityLocation,
     categories: ["Academic", "Research"],
     period: null,
@@ -1142,7 +1029,6 @@ export const skillGroups: SkillGroup[] = [
     id: "laboratory",
     title: "Research & Laboratory",
     description: "Bench techniques",
-    icon: "flask",
     skills: [
       "Molecular Biology",
       "Cell Culture",
@@ -1158,7 +1044,6 @@ export const skillGroups: SkillGroup[] = [
     id: "technology",
     title: "Programming & Technology",
     description: "Languages & tools",
-    icon: "code",
     skills: [
       "Python",
       "JavaScript",
@@ -1175,7 +1060,6 @@ export const skillGroups: SkillGroup[] = [
     id: "blockchain",
     title: "Blockchain Development",
     description: "Web3 & smart contracts",
-    icon: "blocks",
     skills: [
       "Smart Contracts",
       "EVM Chains",

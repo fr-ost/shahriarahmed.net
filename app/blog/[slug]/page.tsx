@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AuthorBox } from "@/components/sections/author-box";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Markdown } from "@/components/ui/markdown";
 import { PageHeader } from "@/components/ui/page-header";
+import { SmartLink } from "@/components/ui/smart-link";
 import { pages, person } from "@/data/portfolio";
 import { formatPostDate, posts, sortedPosts, type Post } from "@/data/posts";
 import { absolute, buildPageJsonLd, dateTime, ids } from "@/lib/json-ld";
@@ -19,7 +19,6 @@ function pageFor(post: Post): PageMeta {
   return {
     href: `/blog/${post.slug}`,
     label: post.title,
-    eyebrow: "Blog",
     title: post.title,
     description: post.description,
     seoTitle:
@@ -88,44 +87,53 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           ],
         })}
       />
-      <PageHeader page={page} parents={[pages.blog]}>
-        <p className="eyebrow mt-8 text-faint">
-          By {person.name} · <time dateTime={post.published}>{formatPostDate(post.published)}</time>
-          {post.updated ? (
-            <>
-              {" "}
-              · Updated <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
-            </>
-          ) : null}
-        </p>
-      </PageHeader>
-      <div className="container-page pb-24 sm:pb-28">
-        <article className="max-w-3xl text-[1.0625rem]">
-          <Markdown text={post.body} headingLevel="h2" />
-        </article>
-        <div className="mt-16 max-w-3xl">
-          <AuthorBox />
+      <PageHeader page={page} parents={[pages.blog]} />
+      <div className="band">
+        <div className="wrap grid gap-x-12 gap-y-8 lg:grid-cols-12">
+          <div className="self-start text-muted lg:sticky lg:top-28 lg:col-span-4">
+            <p>
+              By{" "}
+              <SmartLink href={pages.about.href} className="link">
+                {person.name}
+              </SmartLink>
+            </p>
+            <p>
+              <time dateTime={post.published}>{formatPostDate(post.published)}</time>
+            </p>
+            {post.updated ? (
+              <p>
+                Updated <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
+              </p>
+            ) : null}
+          </div>
+          <div className="min-w-0 lg:col-span-8">
+            <article>
+              <Markdown text={post.body} headingLevel="h2" />
+            </article>
+            <div className="mt-20">
+              <AuthorBox />
+            </div>
+          </div>
         </div>
-        {related.length ? (
-          <nav aria-labelledby="related-title" className="mt-20 max-w-3xl">
-            <h2 id="related-title" className="eyebrow text-faint">
+      </div>
+      {related.length ? (
+        <nav aria-labelledby="related-title" className="band on-soft">
+          <div className="wrap grid gap-x-12 gap-y-6 lg:grid-cols-12">
+            <h2 id="related-title" className="display-3 lg:col-span-4">
               More posts
             </h2>
-            <ul className="mt-4 divide-y divide-line border-y border-line">
+            <ul className="rows lg:col-span-8">
               {related.map((item) => (
-                <li key={item.slug} className="py-4">
-                  <Link
-                    href={`/blog/${item.slug}`}
-                    className="font-semibold text-fg hover:text-accent"
-                  >
-                    {item.title}
-                  </Link>
+                <li key={item.slug}>
+                  <SmartLink href={`/blog/${item.slug}`} className="title block py-5">
+                    <span className="link-quiet">{item.title}</span>
+                  </SmartLink>
                 </li>
               ))}
             </ul>
-          </nav>
-        ) : null}
-      </div>
+          </div>
+        </nav>
+      ) : null}
     </>
   );
 }

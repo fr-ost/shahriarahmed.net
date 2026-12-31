@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { KeepExploring } from "@/components/sections/explore";
-import { LastUpdated } from "@/components/ui/last-updated";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ButtonLink } from "@/components/ui/button";
+import { AtAGlance, Part, WithAside } from "@/components/ui/at-a-glance";
+import { ButtonLink, TextLink } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
+import type { Fact } from "@/components/ui/facts";
+import { LastUpdated } from "@/components/ui/last-updated";
+import { NextPage } from "@/components/ui/next-page";
 import { PageHeader } from "@/components/ui/page-header";
+import { Pdpmp } from "@/components/visuals/pdpmp";
 import { pages, person, publications } from "@/data/portfolio";
 import { absolute, buildPageJsonLd, dateModified, dateTime, ids } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -29,11 +31,34 @@ const explainerPublished = "2026-11-22";
 
 export const metadata: Metadata = pageMetadata(page);
 
-const keyNumbers = [
-  { value: "537 × 10⁻³¹ esu", label: "First hyperpolarizability (βtotal) of PDPMP" },
-  { value: "≈ 69×", label: "Urea, a standard reference (7.803 × 10⁻³¹ esu)" },
-  { value: "≈ 3.5×", label: "p-Nitroaniline, another reference (155 × 10⁻³¹ esu)" },
-  { value: "Up to 3×", label: "Higher again in polar solvents" },
+/** Units of 10 to the power of −31 esu, as in the paper. */
+const esu = (value: string) => (
+  <>
+    {value} × 10<sup>−31</sup> esu
+  </>
+);
+
+const keyNumbers: { id: string; value: ReactNode; label: ReactNode }[] = [
+  {
+    id: "beta",
+    value: esu("537"),
+    label: (
+      <>
+        First hyperpolarizability (β<sub>total</sub>) of PDPMP
+      </>
+    ),
+  },
+  {
+    id: "urea",
+    value: "About 69×",
+    label: <>Urea, a standard reference ({esu("7.803")})</>,
+  },
+  {
+    id: "nitroaniline",
+    value: "About 3.5×",
+    label: <>p-Nitroaniline, another reference ({esu("155")})</>,
+  },
+  { id: "solvents", value: "Up to 3×", label: "Higher again in polar solvents" },
 ];
 
 const glossary: { term: string; definition: string }[] = [
@@ -86,19 +111,6 @@ const glossary: { term: string; definition: string }[] = [
 
 const citation = `${authors.join(", ")} (2026). ${paper.title}. ${paper.journal} ${paper.volume}, ${paper.articleNumber}. ${paper.url}`;
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="mt-14 first:mt-0">
-      <h2 id={id} className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-        {title}
-      </h2>
-      <div className="mt-5 space-y-4 text-[1.0625rem] leading-relaxed text-muted [&_strong]:font-semibold [&_strong]:text-fg [&_p>a]:font-medium [&_p>a]:text-accent [&_p>a]:underline [&_p>a]:decoration-accent/30 [&_p>a]:underline-offset-4 [&_p>a:hover]:decoration-accent">
-        {children}
-      </div>
-    </section>
-  );
-}
-
 export default function PaperExplainerPage() {
   const url = absolute(page.href);
   const explainer = {
@@ -137,7 +149,7 @@ export default function PaperExplainerPage() {
     },
   };
 
-  const facts: { label: string; value: ReactNode }[] = [
+  const facts: Fact[] = [
     { label: "Journal", value: paper.journal },
     { label: "Volume", value: paper.volume },
     { label: "Article", value: paper.articleNumber },
@@ -152,6 +164,22 @@ export default function PaperExplainerPage() {
     { label: "Authors", value: authors.length },
     ...(position > 0 ? [{ label: "My position", value: `${position} of ${authors.length}` }] : []),
     { label: "Corresponding", value: correspondingAuthor },
+    {
+      label: "DOI",
+      value: (
+        <TextLink href={paper.url} className="break-all">
+          {paper.doi}
+        </TextLink>
+      ),
+    },
+    ...(paper.preprint
+      ? [
+          {
+            label: "Preprint",
+            value: <TextLink href={paper.preprint.url}>{paper.preprint.label}</TextLink>,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -166,35 +194,42 @@ export default function PaperExplainerPage() {
           nodes: [explainer],
         })}
       />
-      <PageHeader page={page} parents={[pages.research]}>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+      <PageHeader page={page} parents={[pages.research]} tone="soft">
+        <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href={paper.url}>Read the paper</ButtonLink>
-          <ButtonLink
-            href={`${pages.research.href}#publications`}
-            variant="secondary"
-            icon="arrow-right"
-          >
+          <ButtonLink href={`${pages.research.href}#publications`} variant="line">
             All publications
           </ButtonLink>
         </div>
       </PageHeader>
 
-      <div className="container-page pb-24 sm:pb-28">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          <article className="min-w-0 lg:col-span-8">
-            <Section id="summary-title" title="The paper in one paragraph">
-              <p>
-                We made a new molecule, an azo-hydrazone compound called <strong>PDPMP</strong>, and
-                studied it in the lab and on the computer. Its response to intense light, its
-                nonlinear optical (NLO) response, came out strong: about 69 times that of urea, a
-                standard reference, and higher still in polar solvents. In computer docking against{" "}
-                <strong>Mcl-1</strong>, a protein many cancers depend on, it was predicted to bind
-                more strongly than the preclinical drug obatoclax. So it may be useful in two ways:
-                as an optical material, and as a starting point worth testing against cancer.
-              </p>
-            </Section>
+      <div className="band">
+        <WithAside
+          label="The paper at a glance"
+          aside={
+            <div>
+              <p className="title">{paper.title}</p>
+              <AtAGlance items={facts} className="mt-5" />
+            </div>
+          }
+        >
+          <Part id="summary-title" title="The paper in one paragraph">
+            <p className="statement">
+              We made a new molecule, an azo-hydrazone compound called <strong>PDPMP</strong>, and
+              studied it in the lab and on the computer. Its response to intense light, its
+              nonlinear optical (NLO) response, came out strong: about 69 times that of urea, a
+              standard reference, and higher still in polar solvents. In computer docking against{" "}
+              <strong>Mcl-1</strong>, a protein many cancers depend on, it was predicted to bind
+              more strongly than the preclinical drug obatoclax. So it may be useful in two ways: as
+              an optical material, and as a starting point worth testing against cancer.
+            </p>
+          </Part>
 
-            <Section id="made-title" title="What we made">
+          <Part id="made-title" title="What we made">
+            <figure className="mb-8 rounded-2xl bg-soft p-6 sm:p-10">
+              <Pdpmp />
+            </figure>
+            <div className="prose">
               <p>
                 The compound is 4-((E)-phenyldiazenyl)-2-((E)-(2-phenylhydrazono)methyl)phenol,
                 PDPMP for short. After synthesis, its structure was confirmed with four standard
@@ -202,45 +237,50 @@ export default function PaperExplainerPage() {
                 (UV-Vis), nuclear magnetic resonance (NMR) and liquid chromatography-mass
                 spectrometry (LC-MS).
               </p>
-            </Section>
+            </div>
+          </Part>
 
-            <Section id="computed-title" title="How it was studied on the computer">
+          <Part id="computed-title" title="How it was studied on the computer">
+            <div className="prose">
               <p>
                 Its structure, electrons and optical properties were calculated with density
                 functional theory (DFT) and time-dependent DFT (TD-DFT), at the B3LYP/6-311++G(d,p)
                 level. To see what the surroundings do, the calculations were repeated in solvents
                 of different polarity using the IEFPCM solvent model.
               </p>
-            </Section>
+            </div>
+          </Part>
 
-            <Section id="light-title" title="What we found: light and solvents">
+          <Part id="light-title" title="What we found: light and solvents">
+            <div className="prose">
               <p>
                 The solvent mattered. Its polarity changed how PDPMP absorbs light (its UV-Vis
                 spectrum), its HOMO-LUMO gap, how charge moves across the molecule, and how
                 efficient its nonlinear optical response is.
               </p>
-              <ul className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
-                {keyNumbers.map((item) => (
-                  <li
-                    key={item.value}
-                    className="rounded-2xl border border-line bg-elevated p-5 shadow-card"
-                  >
-                    <p className="text-2xl font-semibold tracking-tight text-fg tabular-nums">
-                      {item.value}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.label}</p>
-                  </li>
-                ))}
-              </ul>
+            </div>
+            <ul className="my-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+              {keyNumbers.map((item) => (
+                <li key={item.id} className="border-t border-line pt-5">
+                  <p className="text-[2.25rem] font-bold leading-none tracking-[-0.03em]">
+                    {item.value}
+                  </p>
+                  <p className="mt-2.5 text-muted">{item.label}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="prose">
               <p>
                 The response grew up to threefold in polar solvents, with positive solvatochromism.
                 Two analyses of its excited states (NTO and TDM) confirmed that the solvent drives
                 charge transfer within the molecule, and two more (NBO and RDG) showed how its
                 orbitals spread out and which weak, noncovalent interactions hold it together.
               </p>
-            </Section>
+            </div>
+          </Part>
 
-            <Section id="mcl1-title" title="What we found: Mcl-1">
+          <Part id="mcl1-title" title="What we found: Mcl-1">
+            <div className="prose">
               <p>
                 Mcl-1 helps cells escape programmed cell death, and many cancers lean on it to
                 survive. That makes blocking it a goal of cancer drug research. We docked PDPMP into
@@ -248,14 +288,16 @@ export default function PaperExplainerPage() {
                 suggested that PDPMP binds Mcl-1 more strongly than obatoclax, a preclinical drug
                 that targets it.
               </p>
-              <p className="rounded-2xl border border-line bg-subtle/60 p-5 text-[0.9375rem]">
+              <p>
                 <strong>What this does and does not show.</strong> Docking is a computer prediction.
                 It is a reason to study PDPMP further as a possible anticancer agent, which is how
                 the paper puts it. It is not evidence that it treats cancer.
               </p>
-            </Section>
+            </div>
+          </Part>
 
-            <Section id="matters-title" title="Why it matters">
+          <Part id="matters-title" title="Why it matters">
+            <div className="prose">
               <p>
                 Strong nonlinear optical molecules are wanted for photonics and laser technology,
                 and a molecule whose response can be tuned by its solvent is easier to put to work.
@@ -263,9 +305,11 @@ export default function PaperExplainerPage() {
                 side, a candidate Mcl-1 antagonist on the other. It also says both deserve further
                 investigation.
               </p>
-            </Section>
+            </div>
+          </Part>
 
-            <Section id="role-title" title="My part">
+          <Part id="role-title" title="My part">
+            <div className="prose">
               <p>
                 I am one of the paper’s {authors.length} authors
                 {position > 0 ? ` (${ordinal(position)} in the author list)` : ""}. The
@@ -275,87 +319,34 @@ export default function PaperExplainerPage() {
                   ? ` The work was also presented at the ${paper.presentedAt}.`
                   : ""}{" "}
                 More about my research is on the{" "}
-                <Link href={pages.research.href}>research page</Link> and in my{" "}
-                <Link href={pages.cv.href}>CV</Link>.
+                <TextLink href={pages.research.href}>research page</TextLink> and in my{" "}
+                <TextLink href={pages.cv.href}>CV</TextLink>.
               </p>
-            </Section>
-
-            <Section id="glossary-title" title="Glossary">
-              <dl className="divide-y divide-line border-y border-line">
-                {glossary.map((item) => (
-                  <div
-                    key={item.term}
-                    className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-3 sm:gap-6"
-                  >
-                    <dt className="font-semibold text-fg">{item.term}</dt>
-                    <dd className="text-[0.9375rem] sm:col-span-2">{item.definition}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Section>
-
-            <Section id="cite-title" title="Cite this paper">
-              <p className="rounded-2xl border border-line bg-elevated p-5 text-[0.9375rem] leading-relaxed text-fg shadow-card">
-                {citation}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <CopyButton value={citation} label="Copy citation" />
-                <CopyButton value={paper.doi} label="Copy DOI" />
-              </div>
-            </Section>
-          </article>
-
-          <aside aria-label="The paper at a glance" className="lg:col-span-4">
-            <div className="space-y-6 lg:sticky lg:top-28">
-              <div className="rounded-3xl border border-line bg-elevated p-5 shadow-card">
-                <p className="eyebrow text-faint">The paper</p>
-                <p className="mt-3 font-semibold leading-snug tracking-tight text-fg">
-                  {paper.title}
-                </p>
-                <dl className="mt-5 divide-y divide-line border-t border-line">
-                  {facts.map((fact) => (
-                    <div
-                      key={fact.label}
-                      className="flex items-baseline justify-between gap-4 py-3"
-                    >
-                      <dt className="eyebrow text-faint">{fact.label}</dt>
-                      <dd className="text-right text-sm font-medium text-fg">{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-2 border-t border-line pt-4 text-sm">
-                  <span className="eyebrow block text-faint">DOI</span>
-                  <a
-                    href={paper.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="tap mt-1 inline-block break-all font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-                  >
-                    {paper.doi}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </p>
-                {paper.preprint ? (
-                  <p className="mt-4 text-sm">
-                    <span className="eyebrow block text-faint">Preprint</span>
-                    <a
-                      href={paper.preprint.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="tap mt-1 inline-block break-all font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-                    >
-                      {paper.preprint.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </p>
-                ) : null}
-              </div>
             </div>
-          </aside>
-        </div>
-        <LastUpdated href={page.href} className="mt-16" />
+          </Part>
+
+          <Part id="glossary-title" title="Glossary">
+            <dl className="rows">
+              {glossary.map((item) => (
+                <div key={item.term} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[14rem_1fr]">
+                  <dt className="font-semibold">{item.term}</dt>
+                  <dd className="text-muted">{item.definition}</dd>
+                </div>
+              ))}
+            </dl>
+          </Part>
+
+          <Part id="cite-title" title="Cite this paper">
+            <p className="max-w-[44rem]">{citation}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <CopyButton value={citation} label="Copy citation" />
+              <CopyButton value={paper.doi} label="Copy DOI" />
+            </div>
+          </Part>
+          <LastUpdated href={page.href} />
+        </WithAside>
       </div>
-      <KeepExploring current={pages.research.href} />
+      <NextPage page={pages.research} />
     </>
   );
 }

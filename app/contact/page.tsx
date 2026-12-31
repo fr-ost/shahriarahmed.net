@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ContactBody, ContactTopics } from "@/components/sections/contact";
-import { KeepExploring } from "@/components/sections/explore";
+import { ContactTopics, EmailLine, ProfileGroups } from "@/components/sections/contact";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BlockHeading } from "@/components/ui/block-heading";
+import { NextPage } from "@/components/ui/next-page";
 import { PageHeader } from "@/components/ui/page-header";
-import { pages } from "@/data/portfolio";
+import { Section } from "@/components/ui/section";
+import { contact, pages } from "@/data/portfolio";
 import { buildPageJsonLd, ids, personNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -23,16 +23,20 @@ export default function ContactPage() {
           nodes: [personNode()],
         })}
       />
-      <PageHeader page={page} />
-      <div className="container-page pb-24 sm:pb-28">
-        <ContactBody groupHeading="h2" />
-
-        <section aria-labelledby="topics-title" className="mt-24 sm:mt-32">
-          <BlockHeading id="topics-title" eyebrow="Topics" title="What to get in touch about" />
-          <ContactTopics />
-        </section>
+      <PageHeader page={page} tone="sun">
+        <div className="mt-10">
+          <EmailLine />
+        </div>
+      </PageHeader>
+      <div className="band">
+        <div className="wrap">
+          <ProfileGroups />
+        </div>
       </div>
-      <KeepExploring current={page.href} />
+      <Section id="topics" title="What to get in touch about" intro={contact.text}>
+        <ContactTopics />
+      </Section>
+      <NextPage page={pages.about} />
     </>
   );
 }

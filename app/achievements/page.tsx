@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AchievementsList } from "@/components/sections/achievements";
-import { KeepExploring } from "@/components/sections/explore";
 import { JsonLd } from "@/components/seo/json-ld";
+import { NextPage } from "@/components/ui/next-page";
 import { PageHeader } from "@/components/ui/page-header";
 import { achievements, pages } from "@/data/portfolio";
 import { buildPageJsonLd } from "@/lib/json-ld";
@@ -20,10 +20,12 @@ export default function AchievementsPage() {
     <>
       <JsonLd data={buildPageJsonLd({ page })} />
       <PageHeader page={page} />
-      <div className="container-page pb-24 sm:pb-28">
-        <AchievementsList />
+      <div className="band">
+        <div className="wrap">
+          <AchievementsList />
+        </div>
       </div>
-      <KeepExploring current={page.href} />
+      <NextPage page={pages.experience} />
     </>
   );
 }

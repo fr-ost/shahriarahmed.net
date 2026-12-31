@@ -23,6 +23,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    // The styles are small, so they travel inside the page: the first screen
+    // shows without waiting for a second file.
+    inlineCss: true,
+  },
   images: {
     // Served as they are, already sized and compressed in /public (see
     // README → Images): Vercel's image optimisation is metered, and when the

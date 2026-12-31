@@ -16,9 +16,7 @@ export default function PrivacyPage() {
     <>
       <JsonLd data={buildPageJsonLd({ page })} />
       <PageHeader page={page} />
-      <div className="container-page pb-24 sm:pb-28">
-        <LegalDocument sections={privacyPolicy} updated={privacyUpdated} />
-      </div>
+      <LegalDocument sections={privacyPolicy} updated={privacyUpdated} />
     </>
   );
 }

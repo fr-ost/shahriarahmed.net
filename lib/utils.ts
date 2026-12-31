@@ -8,11 +8,6 @@ export function isExternalHref(href: string): boolean {
   return /^https?:\/\//.test(href);
 }
 
-/** Pad a number to two digits, e.g. 3 → "03". */
-export function pad2(value: number): string {
-  return value.toString().padStart(2, "0");
-}
-
 const smallNumbers = [
   "zero",
   "one",

@@ -13,7 +13,7 @@ import { personalProjects } from "@/data/personal-projects";
 import { extensions, listNames } from "@/data/products";
 import { companyFacts, companySite, founder, leadership, services } from "@/data/unique-labs";
 import { pageUpdatedAt } from "@/lib/lastmod";
-import { breadcrumbTrail, pageTitle } from "@/lib/pages";
+import { breadcrumbTrail } from "@/lib/pages";
 import type {
   BrowserExtension,
   FaqItem,
@@ -567,7 +567,7 @@ export function buildPageJsonLd({
         "@type": type,
         "@id": `${url}#webpage`,
         url,
-        name: page.seoTitle ?? `${pageTitle(page)} | ${person.name}`,
+        name: page.seoTitle ?? `${page.title} | ${person.name}`,
         description: page.seoDescription ?? page.description,
         inLanguage: "en",
         ...dateModified(page.href),

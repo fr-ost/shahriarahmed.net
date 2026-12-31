@@ -1,272 +1,143 @@
 @import "tailwindcss";
 
-/* Theme is controlled by `data-theme` on <html> (set before paint by the
-   inline script in app/layout.tsx), not by the OS preference. */
+/*
+ * The look of the site: a lab bench. In an MTT assay a plate of round wells
+ * turns from pale yellow to deep violet, and that is where the colours and the
+ * rows of dots come from. The marigold disc behind the portrait is one large
+ * well. Everything else stays quiet: white, violet ink and plain type.
+ *
+ * Rules that keep it fast: no blur, no shadows that move, nothing that loops,
+ * and nothing hidden until a script runs.
+ */
+
+/* The theme is `data-theme` on <html>, set before paint in app/layout.tsx. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ── Design tokens ─────────────────────────────────────────────────────── */
+/* ── Colours ───────────────────────────────────────────────────────────── */
 
-:root,
-[data-theme="light"] {
+:root {
   color-scheme: light;
+  --sun: #ffc62e;
+  --ink: #26103f;
 
-  --bg: #f7f7f4;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #efefea;
-  --fg: #0e1010;
-  --fg-muted: #4e5452;
-  --fg-subtle: #676d6a;
-  --border: #e2e2dc;
-  --border-strong: #cdcdc6;
-
-  --accent: #0b6b5c;
-  --accent-bright: #12a386;
-  --accent-contrast: #ffffff;
-
-  --grid-line: rgb(14 16 16 / 0.045);
-  --shadow-soft: 0 1px 2px rgb(20 22 18 / 0.04), 0 8px 24px -12px rgb(20 22 18 / 0.1);
-  --shadow-lift: 0 1px 2px rgb(20 22 18 / 0.05), 0 24px 48px -24px rgb(20 22 18 / 0.18);
-
-  /* Unique Labs panel: inverted in light mode */
-  --panel-bg: #0c0f0e;
-  --panel-fg: #e9ecea;
-  --panel-muted: #9aa19e;
-  --panel-border: rgb(255 255 255 / 0.1);
-  --panel-grid: rgb(255 255 255 / 0.045);
-  --panel-accent: #4fd1b2;
-
-  /* Ambient colour: aurora glows, gradient text, cursor spotlight, molecules */
-  --aurora-1: rgb(45 212 191 / 0.3);
-  --aurora-2: rgb(56 189 248 / 0.2);
-  --aurora-3: rgb(167 139 250 / 0.22);
-  --text-gradient: linear-gradient(100deg, #0b6b5c 0%, #0e7490 48%, #6d28d9 100%);
-  --spotlight: rgb(18 163 134 / 0.1);
-  --spotlight-edge: rgb(18 163 134 / 0.55);
-  --glow: rgb(18 163 134 / 0.28);
-  --molecule-node: 11 107 92;
-  --molecule-link: 11 107 92;
-  --molecule-glow: 18 163 134;
+  --bg: #ffffff;
+  --soft: #f5f1fb;
+  --fg: #26103f;
+  --muted: #574670;
+  --faint: #6f5e88;
+  --line: #e4dcee;
+  --line-strong: #8c7ba6;
+  --link: #6b1fb1;
+  --btn: #26103f;
+  --btn-fg: #ffffff;
+  --btn-hover: #6b1fb1;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
+  --bg: #160a26;
+  --soft: #20113a;
+  --fg: #f6f0ff;
+  --muted: #bbabd1;
+  --faint: #9d8bb8;
+  --line: #38264f;
+  --line-strong: #7d679f;
+  --link: #ffc62e;
+  --btn: #ffc62e;
+  --btn-fg: #26103f;
+  --btn-hover: #ffd96e;
+}
 
-  --bg: #0a0b0b;
-  --bg-elevated: #111313;
-  --bg-subtle: #171a1a;
-  --fg: #ecedea;
-  --fg-muted: #a5aaa7;
-  --fg-subtle: #8b918e;
-  --border: #212525;
-  --border-strong: #2f3434;
+/* A section on another ground sets the same names, so every part inside it
+   (links, buttons, lines) follows without its own variant. */
+.on-soft {
+  --bg: #f5f1fb;
+  --soft: #ffffff;
+  --line: #dacfe8;
+}
 
-  --accent: #4fd1b2;
-  --accent-bright: #3ccba7;
-  --accent-contrast: #05201a;
+[data-theme="dark"] .on-soft {
+  --bg: #20113a;
+  --soft: #2d1b4c;
+  --line: #45315f;
+}
 
-  --grid-line: rgb(236 237 234 / 0.04);
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
-  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 48px -24px rgb(0 0 0 / 0.7);
+.on-ink {
+  color-scheme: dark;
+  --bg: #26103f;
+  --soft: #34194f;
+  --fg: #f6f0ff;
+  --muted: #c6b6dc;
+  --faint: #b5a3ce;
+  --line: #48305f;
+  --line-strong: #8f79ad;
+  --link: #ffc62e;
+  --btn: #ffc62e;
+  --btn-fg: #26103f;
+  --btn-hover: #ffd96e;
+}
 
-  --panel-bg: #0e1312;
-  --panel-fg: #ecedea;
-  --panel-muted: #9aa19e;
-  --panel-border: rgb(79 209 178 / 0.14);
-  --panel-grid: rgb(79 209 178 / 0.05);
-  --panel-accent: #4fd1b2;
+[data-theme="dark"] .on-ink {
+  --bg: #29134a;
+  --soft: #371c5e;
+}
 
-  --aurora-1: rgb(45 212 191 / 0.2);
-  --aurora-2: rgb(56 189 248 / 0.13);
-  --aurora-3: rgb(139 92 246 / 0.2);
-  --text-gradient: linear-gradient(100deg, #5eead4 0%, #67e8f9 48%, #c4b5fd 100%);
-  --spotlight: rgb(79 209 178 / 0.09);
-  --spotlight-edge: rgb(94 234 212 / 0.6);
-  --glow: rgb(79 209 178 / 0.3);
-  --molecule-node: 94 234 212;
-  --molecule-link: 79 209 178;
-  --molecule-glow: 103 232 249;
+.on-sun {
+  color-scheme: light;
+  --bg: #ffc62e;
+  --soft: #ffd25a;
+  --fg: #26103f;
+  --muted: #4a2f5e;
+  --faint: #4a2f5e;
+  --line: #e0a50f;
+  --line-strong: #7a5410;
+  --link: #26103f;
+  --btn: #26103f;
+  --btn-fg: #ffffff;
+  --btn-hover: #5b2aa8;
+}
+
+.on-soft,
+.on-ink,
+.on-sun {
+  background: var(--bg);
+  color: var(--fg);
 }
 
 @theme inline {
+  --color-*: initial;
   --color-bg: var(--bg);
-  --color-elevated: var(--bg-elevated);
-  --color-subtle: var(--bg-subtle);
+  --color-soft: var(--soft);
   --color-fg: var(--fg);
-  --color-muted: var(--fg-muted);
-  --color-faint: var(--fg-subtle);
-  --color-line: var(--border);
-  --color-line-strong: var(--border-strong);
-  --color-accent: var(--accent);
-  --color-accent-bright: var(--accent-bright);
-  --color-accent-contrast: var(--accent-contrast);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
 
-  --color-panel: var(--panel-bg);
-  --color-panel-fg: var(--panel-fg);
-  --color-panel-muted: var(--panel-muted);
-  --color-panel-line: var(--panel-border);
-  --color-panel-accent: var(--panel-accent);
-
-  /* San Francisco (SF Pro) on Apple devices; Inter everywhere else. */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, var(--font-inter), "Helvetica Neue", Helvetica, Arial,
-    sans-serif;
-
-  --shadow-card: var(--shadow-soft);
-  --shadow-float: var(--shadow-lift);
-}
-
-@theme {
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  /* Visible from the first frame (no opacity change) so the hero heading
-     counts as the Largest Contentful Paint immediately. Movement only: an
-     animated blur on text this large made the first second stutter. */
-  --animate-settle: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade: fade 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-spin-slow: rotate-cw 160s linear infinite;
-  --animate-spin-slower: rotate-cw 240s linear infinite;
-  --animate-spin-reverse: rotate-ccw 110s linear infinite;
-  --animate-orbit: rotate-cw 36s linear infinite;
-  --animate-orbit-a: rotate-cw 26s linear infinite;
-  --animate-orbit-b: rotate-ccw 32s linear infinite;
-  --animate-orbit-c: rotate-cw 38s linear infinite;
-  /* These end where they began and then rest. While any animation runs, the
-     browser redraws the whole screen on every frame, however small it is. */
-  --animate-pulse-ring: pulse-ring 3.6s cubic-bezier(0.22, 1, 0.36, 1) 4;
-  --animate-float: float 7s ease-in-out 2;
-  --animate-scroll-dot: scroll-dot 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6;
-  --animate-spin-ring: rotate-cw 12s linear infinite;
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 18px, 0);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes settle {
-    from {
-      transform: translate3d(0, 14px, 0);
-    }
-    to {
-      transform: none;
-    }
-  }
-
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes rotate-cw {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes rotate-ccw {
-    to {
-      transform: rotate(-360deg);
-    }
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(0, -10px, 0);
-    }
-  }
-
-  @keyframes scroll-dot {
-    0% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    60% {
-      transform: translateY(12px);
-      opacity: 0;
-    }
-    61% {
-      transform: translateY(0);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes pulse-ring {
-    0% {
-      transform: scale(0.6);
-      opacity: 0.55;
-    }
-    80%,
-    100% {
-      transform: scale(2.6);
-      opacity: 0;
-    }
-  }
+    var(--font-text), ui-sans-serif, system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-wide: var(--font-display), var(--font-text), ui-sans-serif, system-ui, Arial, sans-serif;
 }
 
 /* ── Base ──────────────────────────────────────────────────────────────── */
 
 @layer base {
   html {
-    background-color: var(--bg);
-    color: var(--fg);
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
+    background: var(--bg);
+    scroll-padding-top: 6rem;
     -webkit-tap-highlight-color: transparent;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
   body {
-    min-height: 100dvh;
-    background-color: var(--bg);
+    background: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
-    letter-spacing: -0.011em;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-
-  /* Hide horizontal overflow from decorative elements without creating a
-     scroll container (keeps `position: sticky` working). */
-  body > main {
-    overflow-x: clip;
-  }
-
-  ::selection {
-    background-color: color-mix(in oklab, var(--accent) 24%, transparent);
-    color: var(--fg);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  [id] {
-    scroll-margin-top: 6rem;
   }
 
   h1,
@@ -275,577 +146,756 @@
     text-wrap: balance;
   }
 
-  p {
+  p,
+  li,
+  dd {
     text-wrap: pretty;
   }
 
-  html:has(dialog[open]),
-  html[data-menu-open] {
-    overflow: hidden;
+  img {
+    height: auto;
+  }
+
+  strong {
+    color: var(--fg);
+    font-weight: 650;
+  }
+
+  ::selection {
+    background: var(--sun);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  :lang(bn) {
+    font-family:
+      "Noto Sans Bengali", "Hind Siliguri", "Kohinoor Bangla", "Bangla Sangam MN", "Nirmala UI",
+      "Vrinda", sans-serif;
   }
 }
 
-/* ── Utilities ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@utility container-page {
-  width: 100%;
-  max-width: 76rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
-}
+  /* The browser fades from one page to the next, and moves a product's cover
+     from the list to its page. No script involved. */
+  @view-transition {
+    navigation: auto;
+  }
 
-/* Small uppercase label used for metadata and eyebrows. */
-@utility eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Lab-notebook grid used behind the hero and technical panels. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* The same grid fading out from a point (--grid-fade: size and position). It
-   is painted over with the page colour rather than masked: a mask this large
-   is slow to draw. Put it under anything that should not fade with it. */
-@utility bg-grid-fade {
-  background-image:
-    radial-gradient(ellipse var(--grid-fade), transparent, var(--bg) var(--grid-fade-end, 75%)),
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    56px 56px,
-    56px 56px;
-}
-
-@utility bg-grid-panel {
-  background-image:
-    linear-gradient(to right, var(--panel-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--panel-grid) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-@utility mask-fade-radial {
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-}
-
-@utility mask-fade-b {
-  mask-image: linear-gradient(to bottom, black 55%, transparent);
-}
-
-/* ── Components ────────────────────────────────────────────────────────── */
-
-.skip-link {
-  position: fixed;
-  left: 1rem;
-  top: 1rem;
-  z-index: 100;
-  transform: translateY(-200%);
-  border-radius: 9999px;
-  background: var(--fg);
-  color: var(--bg);
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: transform 0.2s var(--ease-smooth);
-}
-
-.skip-link:focus-visible {
-  transform: none;
-}
-
-/* Animated underline for inline text links. */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.4s var(--ease-smooth);
-}
-
-.link-underline:hover,
-.link-underline:focus-visible {
-  background-size: 100% 1px;
-}
-
-/* Research details dialog */
-.dialog {
-  margin: auto;
-  width: min(44rem, calc(100% - 2rem));
-  max-height: min(85dvh, 52rem);
-  border: 1px solid var(--border);
-  border-radius: 1.5rem;
-  background: var(--bg-elevated);
-  color: var(--fg);
-  padding: 0;
-  box-shadow: var(--shadow-lift);
-  overscroll-behavior: contain;
-  opacity: 0;
-  transform: translateY(12px) scale(0.985);
-  transition:
-    opacity 0.3s var(--ease-smooth),
-    transform 0.3s var(--ease-smooth),
-    overlay 0.3s allow-discrete,
-    display 0.3s allow-discrete;
-}
-
-.dialog[open] {
-  opacity: 1;
-  transform: none;
-}
-
-@starting-style {
-  .dialog[open] {
-    opacity: 0;
-    transform: translateY(12px) scale(0.985);
+  ::view-transition-group(*) {
+    animation-duration: 0.28s;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 }
 
-.dialog::backdrop {
-  background: rgb(10 11 11 / 0);
-  backdrop-filter: blur(0);
-  transition:
-    background-color 0.3s var(--ease-smooth),
-    backdrop-filter 0.3s var(--ease-smooth),
-    overlay 0.3s allow-discrete,
-    display 0.3s allow-discrete;
-}
+@layer components {
+  /* ── Type ────────────────────────────────────────────────────────────── */
 
-.dialog[open]::backdrop {
-  background: rgb(10 11 11 / 0.45);
-  backdrop-filter: blur(6px);
-}
-
-@starting-style {
-  .dialog[open]::backdrop {
-    background: rgb(10 11 11 / 0);
-    backdrop-filter: blur(0);
-  }
-}
-
-/* Keep hairlines crisp at any size inside scalable SVG drawings. */
-.vfx * {
-  vector-effect: non-scaling-stroke;
-}
-
-/* Smooth cross-fade when switching themes (View Transitions API). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ── Ambient effects ───────────────────────────────────────────────────── */
-
-/* Accent words: a gradient fill. `color` stays solid for contrast checks. */
-@utility text-gradient {
-  color: var(--accent);
-  background-image: var(--text-gradient);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  /* Keep descenders inside the clipped background. */
-  padding-bottom: 0.06em;
-}
-
-/* A taller hit area for a small text link on touch screens: the padding
-   and the negative margin cancel out, so nothing moves. */
-@utility tap {
-  @media (pointer: coarse) {
-    padding-block: 0.625rem;
-    margin-block: -0.625rem;
-  }
-}
-
-/* Aurora: soft fields of colour behind a section (see Aurora). Radial
-   gradients rather than blur filters, and still: animating these large
-   layers kept the GPU busy on every frame. */
-.aurora-blob {
-  position: absolute;
-  border-radius: 9999px;
-}
-
-.aurora-blob-a {
-  top: -38%;
-  right: -18%;
-  width: min(56rem, 130vw);
-  aspect-ratio: 1;
-  background: radial-gradient(closest-side, var(--aurora-1), transparent);
-}
-
-.aurora-blob-b {
-  top: 10%;
-  left: -22%;
-  width: min(44rem, 110vw);
-  aspect-ratio: 1;
-  background: radial-gradient(closest-side, var(--aurora-2), transparent);
-}
-
-.aurora-blob-c {
-  bottom: -40%;
-  right: 18%;
-  width: min(40rem, 100vw);
-  aspect-ratio: 1;
-  background: radial-gradient(closest-side, var(--aurora-3), transparent);
-}
-
-/* Looping animations (tickers, orbits, status dots) only run on screen: the
-   page's observer sets data-live (lib/reveal.ts). */
-[data-ambient]:not([data-live]),
-[data-ambient]:not([data-live]) * {
-  animation-play-state: paused !important;
-}
-
-/* Reveal on scroll (components/ui/reveal.tsx, lib/reveal.ts): one observer
-   adds data-shown, and a CSS transition does the rest, on the compositor.
-   2D transforms here: a 3D one would give every waiting element its own
-   layer in memory. */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(var(--reveal-y, 18px));
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
-}
-
-[data-reveal][data-shown] {
-  opacity: 1;
-  transform: none;
-}
-
-/* Heading words rise one after another (components/fx/reveal-words.tsx). */
-[data-reveal-word] {
-  transform: translateY(108%);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(var(--reveal-delay, 0s) + var(--i, 0) * 0.07s);
-}
-
-[data-shown] [data-reveal-word] {
-  transform: none;
-}
-
-/* Progress bar and timeline rails follow the scroll position without any
-   script, where the browser supports it (components/layout/scroll-progress.tsx
-   and components/fx/rail-segment.tsx cover the rest). */
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: grow-x linear both;
-    animation-timeline: scroll(root block);
+  .display-1,
+  .display-2,
+  .display-3 {
+    font-family: var(--font-wide);
+    font-weight: 750;
   }
 
-  /* From when the rail's top passes 85% of the viewport until its bottom passes 55%. */
-  .rail {
-    view-timeline: --rail block;
-    view-timeline-inset: 55% 15%;
+  .display-2 {
+    font-size: clamp(2.625rem, 1.5rem + 4.6vw, 5rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
   }
 
-  .rail-fill {
-    animation: grow-y linear both;
-    animation-timeline: --rail;
-  }
-}
-
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-/* Role cycler (components/ui/role-cycler.tsx). */
-.role-in {
-  animation: role-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.role-out {
-  animation: role-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes role-in {
-  from {
-    opacity: 0;
-    transform: translateY(105%);
-  }
-}
-
-@keyframes role-out {
-  to {
-    opacity: 0;
-    transform: translateY(-105%);
-  }
-}
-
-/* Mobile menu: fades in, links rise in turn; it closes at once. */
-.menu-in {
-  animation: menu-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.menu-item-in {
-  animation: menu-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes menu-item-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
-/* Cursor spotlight: a soft glow and a lit edge that follow the pointer.
-   SpotlightTracker sets --spot-x/--spot-y on the card under the pointer. */
-.spotlight {
-  position: relative;
-  isolation: isolate;
-}
-
-.spotlight::before,
-.spotlight::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.45s var(--ease-smooth);
-}
-
-.spotlight::before {
-  z-index: -1;
-  background: radial-gradient(
-    32rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    var(--spotlight),
-    transparent 42%
-  );
-}
-
-.spotlight::after {
-  padding: 1px;
-  background: radial-gradient(
-    20rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    var(--spotlight-edge),
-    transparent 45%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight:hover::before,
-  .spotlight:hover::after {
-    opacity: 1;
-  }
-}
-
-/* Marquee: two identical tracks slide by their own width, so the loop is
-   seamless. The second track is hidden from assistive technology. */
-.marquee {
-  --marquee-duration: 48s;
-  --marquee-gap: 2.5rem;
-  --marquee-fade: var(--bg);
-  position: relative;
-  display: flex;
-  overflow: hidden;
-  user-select: none;
-}
-
-/* Soft edges: static overlays in the background colour, rather than a mask
-   that would be recomposited on every frame of the scroll. */
-.marquee::before,
-.marquee::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  z-index: 1;
-  width: 7%;
-  pointer-events: none;
-}
-
-.marquee::before {
-  left: 0;
-  background: linear-gradient(to right, var(--marquee-fade), transparent);
-}
-
-.marquee::after {
-  right: 0;
-  background: linear-gradient(to left, var(--marquee-fade), transparent);
-}
-
-.marquee-track {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: var(--marquee-gap);
-  min-width: 100%;
-  padding-right: var(--marquee-gap);
-  animation: marquee var(--marquee-duration) linear infinite;
-}
-
-.marquee[data-reverse] .marquee-track {
-  animation-direction: reverse;
-}
-
-@media (hover: hover) {
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translate3d(-100%, 0, 0);
-  }
-}
-
-/* Statement text: words brighten in sequence when the paragraph comes into
-   view. Both colours meet contrast requirements on their own. */
-.sweep-word {
-  color: var(--fg-subtle);
-  transition: color 0.6s var(--ease-smooth);
-  transition-delay: calc(var(--i, 0) * 28ms);
-}
-
-[data-sweep][data-shown] .sweep-word {
-  color: var(--fg);
-}
-
-/* Large name at the foot of every page. The text comes from a data
-   attribute through ::before, so it stays decorative. */
-.footer-wordmark::before {
-  content: attr(data-wordmark);
-  display: block;
-  padding-bottom: 0.08em;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--fg) 16%, transparent) 10%,
-    transparent 92%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Gradient ring around the hero portrait: a conic field that rotates
-   behind the frame (transform only, so it stays on the compositor). */
-.ring-conic {
-  background: conic-gradient(
-    from 0deg,
-    var(--accent-bright),
-    #38bdf8,
-    #a78bfa,
-    transparent 62%,
-    var(--accent-bright)
-  );
-}
-
-/* ── Motion preferences ────────────────────────────────────────────────── */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
+  .display-3 {
+    font-size: clamp(2rem, 1.3rem + 2.7vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
-  [data-reveal],
-  [data-reveal-word] {
-    opacity: 1 !important;
-    transform: none !important;
+  .heading {
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.9375rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
   }
 
-  .marquee::before,
-  .marquee::after {
-    display: none;
+  /* A first sentence or two, set large. */
+  .statement {
+    font-size: clamp(1.375rem, 1.15rem + 0.85vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.012em;
   }
 
-  .marquee-track {
-    flex-wrap: wrap;
+  .title {
+    font-size: 1.375rem;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem);
+    line-height: 1.5;
+  }
+
+  .small {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+
+  .wrap {
+    margin-inline: auto;
+    max-width: 80rem;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    width: 100%;
+  }
+
+  /* Space between the sections of a page: above each one, and also below and
+     before a section on another ground. */
+  .band {
+    --gap: clamp(4rem, 2.6rem + 5vw, 7rem);
+    padding-top: var(--gap);
+  }
+
+  .band:is(.on-soft, .on-ink, .on-sun) {
+    margin-top: var(--gap);
+    padding-bottom: var(--gap);
+  }
+
+  :is(.on-soft, .on-ink, .on-sun) + .band:is(.on-soft, .on-ink, .on-sun) {
+    margin-top: 0;
+  }
+
+  /* Lists and definition lists divided by lines. */
+  .rows > * {
+    border-top: 1px solid var(--line);
+  }
+
+  .rows > :last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* ── Links and buttons ───────────────────────────────────────────────── */
+
+  .link {
+    color: var(--link);
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.14em;
+  }
+
+  /* A heading or name that is a link: the line appears when it is pointed at. */
+  .link-quiet:hover,
+  a:hover .link-quiet {
+    text-decoration: underline;
+    text-decoration-color: var(--sun);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.16em;
+  }
+
+  .email {
+    font-size: clamp(1.375rem, 0.7rem + 3vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
+  }
+
+  .email:hover {
+    text-decoration-thickness: 0.12em;
+  }
+
+  .btn {
+    align-items: center;
+    background: var(--btn);
+    border-radius: 99px;
+    color: var(--btn-fg);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    gap: 0.6rem;
     justify-content: center;
-    row-gap: 0.75rem;
-    min-width: 0;
-    padding-right: 0;
-    animation: none;
+    line-height: 1.2;
+    min-height: 3.25rem;
+    padding: 0.625rem 1.625rem;
+    text-align: center;
+    transition:
+      background-color 0.18s,
+      color 0.18s;
   }
 
-  .marquee-track[aria-hidden] {
-    display: none;
+  .btn:hover {
+    background: var(--btn-hover);
   }
 
-  .sweep-word {
+  .btn-line {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px currentColor;
     color: var(--fg);
   }
 
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  ::view-transition-group(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
+  .btn-line:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .btn-s {
+    font-size: 1rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1.2rem;
+  }
+
+  .btn:focus-visible {
+    border-radius: 99px;
+  }
+
+  /* Copy buttons: the script in lib/site-script.ts sets data-copied. The two
+     labels share one place, so the button keeps its size. */
+  .copy {
+    display: inline-grid;
+  }
+
+  .copy > * {
+    grid-area: 1 / 1;
+  }
+
+  .copy-done,
+  [data-copied] .copy-idle {
+    visibility: hidden;
+  }
+
+  [data-copied] .copy-done {
+    visibility: visible;
+  }
+
+  @media (scripting: none) {
+    [data-copy],
+    [data-theme-toggle] {
+      display: none;
+    }
+  }
+
+  /* ── Header and menu ─────────────────────────────────────────────────── */
+
+  .site-header {
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    view-transition-name: site-header;
+    z-index: 40;
+  }
+
+  .nav-link {
+    border-radius: 99px;
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 0.625rem 0.875rem;
+  }
+
+  .nav-link:hover {
+    background: var(--soft);
+  }
+
+  .nav-link[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--sun);
+    text-decoration-thickness: 0.2em;
+    text-underline-offset: 0.45em;
+  }
+
+  .menu-link {
+    display: block;
+    padding-block: 0.7rem;
+  }
+
+  .menu-link[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--sun);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.14em;
+  }
+
+  .icon-btn {
+    align-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    height: 2.75rem;
+    justify-content: center;
+    width: 2.75rem;
+  }
+
+  .icon-btn:hover {
+    background: var(--soft);
+  }
+
+  .icon-btn:focus-visible {
+    border-radius: 50%;
+  }
+
+  /* The phone menu is a native popover: it opens, closes with Esc and returns
+     the focus without a script. */
+  .menu {
+    background: var(--bg);
+    border: 0;
+    color: var(--fg);
+    height: 100dvh;
+    inset: 0;
+    margin: 0;
+    max-height: none;
+    max-width: none;
+    overflow-y: auto;
+    padding: 0;
+    position: fixed;
+    width: 100%;
+  }
+
+  @media (width < 64rem) {
+    html:has(.menu:popover-open) {
+      overflow: hidden;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .menu {
+      display: none;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .menu {
+      display: none;
+    }
+  }
+
+  /* ── The wells (components/visuals/wells.tsx) ────────────────────────── */
+
+  .wells {
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  /* ── The header of a page (components/ui/page-header.tsx) ────────────── */
+
+  .page-header {
+    --pad: clamp(1.75rem, 1rem + 2.4vw, 3.5rem);
+    overflow: clip;
+    padding-top: var(--pad);
+    position: relative;
+  }
+
+  .page-header:is(.on-soft, .on-ink, .on-sun) {
+    padding-bottom: clamp(2.5rem, 1.5rem + 3.4vw, 5rem);
+  }
+
+  /* Its plate of wells: under the text, and from laptops up beside it. */
+  .plate {
+    --p: 2.125rem;
+    height: calc(var(--p) * 3);
+    margin: 2.25rem calc(var(--p) * -0.3) 0 auto;
+    overflow: hidden;
+    pointer-events: none;
+    width: calc(var(--p) * 10);
+  }
+
+  @media (width >= 64rem) {
+    .page-header {
+      --p: clamp(2.6rem, 3.75vw, 3.5rem);
+      min-height: calc(var(--p) * 7);
+    }
+
+    .page-header .plate {
+      --p: inherit;
+      height: 100%;
+      margin: 0;
+      position: absolute;
+      right: calc(var(--p) * -0.3);
+      top: calc(var(--p) * 0.4);
+    }
+
+    /* On a plain ground there is no edge to run off, so only whole rows. */
+    .page-header:not(.on-soft, .on-ink, .on-sun) .plate {
+      height: round(down, 100% - var(--p) * 0.4, var(--p));
+    }
+
+    .page-header-text {
+      max-width: min(56rem, calc(100% - var(--p) * 7.4));
+      min-height: calc(var(--p) * 5);
+    }
+  }
+
+  /* ── The portrait with its plate (visuals/portrait-plate.tsx) ────────── */
+
+  /* --d is the size of the marigold disc and --p the distance between wells.
+     Everything in the picture is measured in them, so it scales as one. */
+  .has-portrait {
+    --d: min(68vw, 21rem);
+    --p: calc(var(--d) / 8.4);
+    overflow: clip;
+    position: relative;
+  }
+
+  .portrait-plate {
+    height: var(--d);
+    position: relative;
+    width: var(--d);
+  }
+
+  .page-header .portrait-plate {
+    margin: calc(var(--p) * 1.75) auto calc(var(--p) * 0.5);
+  }
+
+  /* Below the text on phones, where the lowest rows would touch what follows. */
+  .portrait-plate .wells {
+    clip-path: inset(0 0 calc(var(--p) * 3) 0);
+    left: calc(var(--d) / 2 - var(--p) * 6.5);
+    position: absolute;
+    top: calc(var(--d) / 2 - var(--p) * 6.5);
+    width: calc(var(--p) * 34);
+  }
+
+  @media (width >= 60rem) {
+    .portrait-plate .wells {
+      clip-path: none;
+    }
+
+    .page-header.has-portrait {
+      --d: min(30vw, 25rem);
+      --p: calc(var(--d) / 8.4);
+      min-height: calc(var(--pad) + var(--p) * 11.8);
+    }
+
+    .page-header-in {
+      position: relative;
+    }
+
+    .page-header .portrait-plate {
+      margin: 0;
+      position: absolute;
+      right: calc(clamp(1.25rem, 4vw, 2.5rem) + var(--p) * 0.9);
+      top: calc(var(--p) * 1.1);
+    }
+
+    .page-header.has-portrait .page-header-text {
+      max-width: calc(100% - var(--d) - var(--p) * 2.4);
+    }
+  }
+
+  /* ── Home page: the first screen ─────────────────────────────────────── */
+
+  .hero-in {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-name {
+    font-size: min(21.4vw, 9rem);
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    margin-left: -0.015em;
+    padding-top: 1.25rem;
+  }
+
+  .hero .portrait-plate {
+    margin: calc(var(--p) * 1.75) auto calc(var(--p) * 0.5);
+    order: 1;
+  }
+
+  .hero-text {
+    order: 2;
+  }
+
+  @media (width >= 60rem) {
+    .hero {
+      --d: min(37.5vw, 33.75rem);
+    }
+
+    .hero-in {
+      display: block;
+      min-height: calc(var(--p) * 12.65);
+      position: relative;
+    }
+
+    .hero-name {
+      font-size: calc(var(--d) * 0.327);
+      line-height: 0.84;
+      padding-top: calc(var(--p) * 2.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text {
+      max-width: calc(100% - var(--d) - var(--p) * 1.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero .portrait-plate {
+      margin: 0;
+      position: absolute;
+      right: calc(var(--p) * 0.9);
+      top: calc(var(--p) * 1.8);
+    }
+
+    /* The name runs over the disc. Pale letters would vanish on marigold, so
+       in the dark theme they turn to ink exactly at the disc's edge. */
+    [data-theme="dark"] .hero-name {
+      --x: calc(100% - var(--p) * 0.9 - var(--d) / 2);
+      background: radial-gradient(
+        circle calc(var(--d) / 2) at var(--x) calc(var(--p) * 6),
+        var(--ink) 99.7%,
+        var(--fg) 100%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The one moment of motion: the plate develops, column by column. */
+    .develop path {
+      animation: develop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+      animation-delay: calc(var(--i) * 38ms);
+    }
+  }
+
+  /* ── The portrait in its well (components/ui/picture.tsx) ────────────── */
+
+  /* The disc, the cut-out portrait in front of it, and the lower rim of the
+     well in front of the portrait: the head rises out of it. */
+  .disc {
+    aspect-ratio: 1;
+    container-type: inline-size;
+    position: relative;
+  }
+
+  .disc::before {
+    background: var(--sun);
+    border-radius: 50%;
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  .disc-photo {
+    border-radius: 0 0 50cqi 50cqi;
+    bottom: 0;
+    height: 125%;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+  }
+
+  .disc-photo img {
+    bottom: -3%;
+    left: -7%;
+    max-width: none;
+    position: absolute;
+    width: 117%;
+  }
+
+  /* ── Products ────────────────────────────────────────────────────────── */
+
+  .cover {
+    aspect-ratio: 5 / 2;
+    background: var(--soft);
+    border-radius: 1.125rem;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .product {
+    display: block;
+    position: relative;
+  }
+
+  .product:focus-visible {
+    border-radius: 1.125rem;
+    outline-offset: 6px;
+  }
+
+  .app-icon {
+    align-self: flex-start;
+    border-radius: 24%;
+    flex: none;
+  }
+
+  /* The headline numbers grow with the space they are in. */
+  .stats {
+    container-type: inline-size;
+  }
+
+  .stats dd {
+    font-size: clamp(2.75rem, 6.6cqi, 5rem);
+    white-space: nowrap;
+  }
+
+  /* A grid from tablets up; on phones a column, or one row that moves
+     sideways (.shelf-row). */
+  .shelf {
+    display: grid;
+    gap: 2.25rem 1.5rem;
+  }
+
+  @media (width < 48rem) {
+    .shelf-row {
+      grid-auto-columns: min(80vw, 21rem);
+      grid-auto-flow: column;
+      gap: 1rem;
+      margin-inline: calc(clamp(1.25rem, 4vw, 2.5rem) * -1);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 0.25rem clamp(1.25rem, 4vw, 2.5rem) 1rem;
+      scroll-padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .shelf-row > * {
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .shelf {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  /* ── Running text ────────────────────────────────────────────────────── */
+
+  .prose {
+    color: var(--muted);
+    max-width: 44rem;
+  }
+
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose :is(h2, h3, h4) {
+    color: var(--fg);
+    font-size: 1.5rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    margin-top: 1.9em;
+  }
+
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
+  :is(sup, sub) {
+    font-size: 0.68em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  sup {
+    top: -0.5em;
+  }
+
+  sub {
+    bottom: -0.2em;
+  }
+
+  .prose :is(ul, ol) {
+    padding-left: 1.35em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.45em;
+  }
+
+  .prose li::marker {
+    color: var(--link);
   }
 }
 
-/* Bangla text: the system's Bengali fonts, which Inter does not cover. */
-:lang(bn) {
-  font-family:
-    "Noto Sans Bengali", "Hind Siliguri", "Kohinoor Bangla", "Bangla Sangam MN", "Nirmala UI",
-    "Vrinda", sans-serif;
+@keyframes develop {
+  from {
+    stroke-width: 0;
+  }
 }
 
-/* Printing (and the CV PDF): plain paper, no site chrome or effects. */
+.skip-link {
+  background: var(--sun);
+  border-radius: 99px;
+  color: var(--ink);
+  font-weight: 650;
+  left: 1rem;
+  padding: 0.75rem 1.25rem;
+  position: fixed;
+  top: -5rem;
+  z-index: 60;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Printing, and the CV as a PDF ─────────────────────────────────────── */
+
 @media print {
   @page {
     size: A4;
     margin: 14mm 15mm;
   }
 
-  html,
-  body {
-    background: #fff !important;
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --fg: #17092a;
+    --muted: #453759;
+    --faint: #5d4e74;
+    --line: #d8cfe4;
+    --link: #5b2aa8;
   }
 
-  .skip-link {
+  .skip-link,
+  .site-header {
     display: none !important;
   }
 
-  [data-reveal],
-  [data-reveal-word] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
   a {
-    text-decoration: none;
+    text-decoration: none !important;
   }
 }

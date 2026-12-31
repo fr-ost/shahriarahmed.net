@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { person, site, socials } from "@/data/portfolio";
-import { pageTitle } from "@/lib/pages";
 import { socialImage } from "@/lib/social-image";
 import type { ImageAsset, PageMeta } from "@/lib/types";
 
@@ -41,7 +40,7 @@ interface PageMetadataOptions {
 
 /** Title, description, canonical URL and social cards for a standalone page. */
 export function pageMetadata(page: PageMeta, options: PageMetadataOptions = {}): Metadata {
-  const fullTitle = page.seoTitle ?? `${pageTitle(page)} | ${person.name}`;
+  const fullTitle = page.seoTitle ?? `${page.title} | ${person.name}`;
   const description = page.seoDescription ?? page.description;
   const common = {
     url: page.href,
@@ -56,7 +55,7 @@ export function pageMetadata(page: PageMeta, options: PageMetadataOptions = {}):
 
   return {
     // An explicit SEO title already names the site owner, so skip the template.
-    title: page.seoTitle ? { absolute: page.seoTitle } : pageTitle(page),
+    title: page.seoTitle ? { absolute: page.seoTitle } : page.title,
     description,
     alternates: { canonical: page.href },
     openGraph: options.profile

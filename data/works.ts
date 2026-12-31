@@ -8,7 +8,7 @@
  *  code is on my GitHub.
  */
 
-import type { IconKey, Link, ProjectItem } from "@/lib/types";
+import type { Link, ProjectItem } from "@/lib/types";
 import { isExternalHref } from "@/lib/utils";
 import { personalProjects } from "./personal-projects";
 import { archivedProjects, experience, pages, projects, publications } from "./portfolio";
@@ -28,9 +28,8 @@ export interface Work {
   status?: string;
   /** Other places to see it: a store listing, a DOI, the source code. */
   links: Link[];
-  /** An image in /public, or an icon from components/icons. */
+  /** Its app icon, in /public. */
   image?: string;
-  icon: IconKey;
 }
 
 export interface WorkGroup {
@@ -63,7 +62,6 @@ const researchWorks: Work[] = [
           ? [{ label: publication.preprint.label, href: publication.preprint.url }]
           : []),
       ],
-      icon: "paper",
     }),
   ),
   ...experience
@@ -76,7 +74,6 @@ const researchWorks: Work[] = [
         description: entry.description,
         href: pages.research.href,
         links: [],
-        icon: "microscope",
       }),
     ),
 ];
@@ -93,7 +90,6 @@ const extensionWorks: Work[] = extensions.map((item) => ({
     ...(item.href ? [{ label: "Chrome Web Store", href: item.href }] : []),
   ],
   image: item.icon,
-  icon: "puzzle",
 }));
 
 const personalWorks: Work[] = personalProjects.map((project) => ({
@@ -105,7 +101,6 @@ const personalWorks: Work[] = personalProjects.map((project) => ({
   href: `/projects/${project.slug}`,
   links: [sourceLink(project.href)],
   image: project.icon,
-  icon: "code",
 }));
 
 const botItems: ProjectItem[] =
@@ -121,7 +116,6 @@ const botWorks: Work[] = botItems.map((item) => ({
     ...(item.page && isExternalHref(item.page.href) ? [sourceLink(item.page.href)] : []),
   ],
   image: item.icon,
-  icon: "bot",
 }));
 
 /** Websites I work on, whose source code is on my GitHub. */
@@ -133,7 +127,6 @@ export const websites: Work[] = [
     description: "This website: static pages with no cookies and no trackers.",
     href: "/",
     links: [sourceLink("https://github.com/fr-ost/shahriarahmed.net")],
-    icon: "globe",
   },
   {
     id: "uniquelabs-org",
@@ -143,7 +136,6 @@ export const websites: Work[] = [
       "The website of Unique Labs: services, products, partners and the company’s story.",
     href: "https://www.uniquelabs.org/",
     links: [sourceLink("https://github.com/fr-ost/www.uniquelabs.org")],
-    icon: "globe",
   },
   {
     id: "unfollowx-com",
@@ -153,7 +145,6 @@ export const websites: Work[] = [
       "The website of UnfollowX Pro, with guides, a blog and pages in several languages.",
     href: "https://www.unfollowx.com/",
     links: [sourceLink("https://github.com/fr-ost/unfollowx.com")],
-    icon: "globe",
   },
   {
     id: "growxapp-org",
@@ -162,7 +153,6 @@ export const websites: Work[] = [
     description: "The website of GrowX, with accounts, a free trial and a checkout.",
     href: "https://www.growxapp.org/",
     links: [sourceLink("https://github.com/fr-ost/growxapp.org")],
-    icon: "globe",
   },
 ];
 
@@ -173,7 +163,6 @@ const archivedWorks: Work[] = archivedProjects.map((project) => ({
   description: project.description,
   status: "Discontinued",
   links: project.sourceCode ? [sourceLink(project.sourceCode)] : [],
-  icon: project.icon,
 }));
 
 export const workGroups: WorkGroup[] = [

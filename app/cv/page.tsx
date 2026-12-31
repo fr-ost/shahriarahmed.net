@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ButtonLink } from "@/components/ui/button";
+import { Authors } from "@/components/sections/publications";
 import { SmartLink } from "@/components/ui/smart-link";
 import {
   cv,
@@ -53,11 +53,11 @@ const bots = projects.find((project) => project.id === "telegram-bots")?.items ?
 
 function CvSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-10 print:mt-6">
-      <h2 className="eyebrow break-after-avoid border-b border-line pb-2 text-accent print:text-[#0b5cad]">
+    <section className="mt-11 print:mt-5">
+      <h2 className="break-after-avoid border-b border-line pb-2 font-wide text-xl font-[750] leading-none tracking-[-0.02em] print:text-[13pt]">
         {title}
       </h2>
-      <div className="mt-4 space-y-5 print:space-y-3.5">{children}</div>
+      <div className="mt-5 space-y-6 print:mt-3 print:space-y-3">{children}</div>
     </section>
   );
 }
@@ -75,14 +75,23 @@ function Entry({
 }) {
   return (
     <div className="break-inside-avoid">
-      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 print:flex-row print:items-baseline print:justify-between">
-        <h3 className="font-semibold tracking-tight text-fg">{title}</h3>
-        {period ? <p className="shrink-0 text-sm tabular-nums text-faint">{period}</p> : null}
+      <div className="flex flex-col gap-x-6 sm:flex-row sm:items-baseline sm:justify-between print:flex-row print:items-baseline print:justify-between">
+        <h3 className="font-semibold leading-snug">{title}</h3>
+        {period ? <p className="shrink-0 tabular-nums text-faint">{period}</p> : null}
       </div>
-      {where ? <p className="text-[0.9375rem] text-muted">{where}</p> : null}
+      {where ? <p className="text-muted">{where}</p> : null}
       {children ? (
-        <div className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{children}</div>
+        <div className="mt-1 space-y-1.5 text-muted print:space-y-1">{children}</div>
       ) : null}
+    </div>
+  );
+}
+
+function SkillRow({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-x-6 sm:grid-cols-[15rem_1fr] print:grid-cols-[13rem_1fr]">
+      <dt className="font-semibold">{title}</dt>
+      <dd className="text-muted">{children}</dd>
     </div>
   );
 }
@@ -104,205 +113,182 @@ export default function CvPage() {
           mainEntity: { "@id": ids.person },
         })}
       />
-      <div className="container-page pb-24 pt-32 sm:pb-28 sm:pt-40 print:p-0">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between print:hidden">
-          <div>
-            <Breadcrumbs trail={breadcrumbTrail(page)} />
-            <p className="mt-5 max-w-xl text-muted">{page.description}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {cvLink.available ? (
-              <ButtonLink href={cvLink.href} icon="download" download={cv.fileName}>
-                Download PDF
-              </ButtonLink>
-            ) : null}
-            <ButtonLink href={pages.contact.href} variant="secondary" icon="arrow-right">
-              Contact
-            </ButtonLink>
+      <div id="top" className="on-soft py-8 lg:py-12 print:bg-transparent print:p-0">
+        <div className="wrap print:p-0">
+          <div className="mx-auto max-w-4xl">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6 print:hidden">
+              <div>
+                <Breadcrumbs trail={breadcrumbTrail(page)} />
+                <p className="mt-3 max-w-md text-muted">{page.description}</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {cvLink.available ? (
+                  <a href={cvLink.href} download={cv.fileName} className="btn">
+                    Download PDF
+                  </a>
+                ) : null}
+                <ButtonLink href={pages.contact.href} variant="line">
+                  Contact
+                </ButtonLink>
+              </div>
+            </div>
+
+            <article className="mt-10 rounded-2xl bg-soft p-6 sm:p-12 lg:p-16 print:mt-0 print:rounded-none print:bg-transparent print:p-0 print:text-[11pt] print:leading-[1.5]">
+              <header className="break-inside-avoid">
+                <h1 className="display-3 print:text-[27pt]">{person.fullName}</h1>
+                <p className="mt-4 text-xl font-semibold leading-snug print:mt-2 print:text-[13pt]">
+                  {person.field} researcher, and {person.jobTitle} of {uniqueLabs.name}
+                </p>
+                <ul className="small mt-5 flex flex-wrap gap-x-6 gap-y-1 text-muted print:mt-2 print:gap-x-4 print:gap-y-0 print:text-[10pt]">
+                  <li>
+                    {person.location.city}, {person.location.country}
+                  </li>
+                  <li>
+                    <SmartLink href={`mailto:${person.email}`} className="link-quiet">
+                      {person.email}
+                    </SmartLink>
+                  </li>
+                  <li>
+                    <SmartLink href="/" className="link-quiet">
+                      {site.domain}
+                    </SmartLink>
+                  </li>
+                  {profileLinks.map((social) => (
+                    <li key={social.id}>
+                      <SmartLink href={social.href!} className="link-quiet">
+                        {social.id === "scholar"
+                          ? "Google Scholar"
+                          : `${social.label}: ${social.handle}`}
+                      </SmartLink>
+                    </li>
+                  ))}
+                </ul>
+              </header>
+
+              <CvSection title="Profile">
+                <p className="text-muted">
+                  {person.field} researcher at the {person.institution}, with research rooted in
+                  cancer biology and computational methods such as density functional theory (DFT)
+                  and molecular docking. Co-founder of {uniqueLabs.name} ({uniqueLabs.founded},
+                  formerly {uniqueLabs.formerName}), a Web3 growth and software company in Dhaka
+                  that offers KOC and KOL campaigns, consultancy, digital marketing and blockchain
+                  development and has worked with {partnerStats.total} partners; developer of all{" "}
+                  {extensions.length} of its Chrome extensions.
+                </p>
+              </CvSection>
+
+              <CvSection title="Education">
+                {education.map((entry) => (
+                  <Entry
+                    key={entry.id}
+                    title={`${entry.degree} in ${entry.field}`}
+                    where={`${entry.institution}, ${entry.location}`}
+                    period={entry.period ?? (entry.status === "Current" ? "In progress" : null)}
+                  />
+                ))}
+              </CvSection>
+
+              {paper ? (
+                <CvSection title="Publication">
+                  <Entry title={paper.title} period={paper.published?.label}>
+                    <p>
+                      <Authors authors={paper.authors ?? []} />. <em>{paper.journal}</em>{" "}
+                      {paper.volume}, {paper.articleNumber}.{" "}
+                      <SmartLink href={paper.url} className="link">
+                        doi:{paper.doi}
+                      </SmartLink>
+                    </p>
+                    {paper.presentedAt ? <p>Presented at the {paper.presentedAt}.</p> : null}
+                  </Entry>
+                </CvSection>
+              ) : null}
+
+              <CvSection title="Research">
+                {research.map((entry) => (
+                  <Entry
+                    key={entry.id}
+                    title={entry.role}
+                    where={[entry.organization, entry.location].filter(Boolean).join(", ")}
+                    period={entry.period}
+                  >
+                    <p>{entry.description}</p>
+                  </Entry>
+                ))}
+              </CvSection>
+
+              {unique ? (
+                <CvSection title="Entrepreneurship">
+                  <Entry
+                    title={`${person.jobTitle}, ${uniqueLabs.name}`}
+                    where={uniqueLabs.website ? prettyUrl(uniqueLabs.website) : null}
+                    period={unique.period}
+                  >
+                    <p>{unique.description}</p>
+                    <p>Services: {services.map((service) => service.title).join(", ")}.</p>
+                    <p>Chrome extensions developed: {listNames(extensions)}.</p>
+                    <p>
+                      Partners: {partnerStats.total} ({partnerStats.tier1} Tier 1, as of{" "}
+                      {partnerStats.updated.label}), including{" "}
+                      {tier1Partners
+                        .slice(0, 8)
+                        .map((partner) => partner.name)
+                        .join(", ")}
+                      .
+                    </p>
+                    {bots.length ? (
+                      <p>
+                        Telegram:{" "}
+                        {bots.map((item) => `${item.name} (${item.linkLabel})`).join(", ")}.
+                      </p>
+                    ) : null}
+                    <p>Personal projects: {listNames(personalProjects)}.</p>
+                  </Entry>
+                </CvSection>
+              ) : null}
+
+              {leadership.length ? (
+                <CvSection title="Leadership">
+                  {leadership.map((entry) => (
+                    <Entry
+                      key={entry.id}
+                      title={entry.role}
+                      where={entry.organization}
+                      period={entry.period}
+                    >
+                      <p>{entry.description}</p>
+                    </Entry>
+                  ))}
+                </CvSection>
+              ) : null}
+
+              <CvSection title="Skills">
+                <dl className="space-y-3 print:space-y-1.5">
+                  {skillGroups.map((group) => (
+                    <SkillRow key={group.id} title={group.title}>
+                      {group.skills.join(", ")}
+                    </SkillRow>
+                  ))}
+                  <SkillRow title="Computational">
+                    Density functional theory (DFT, TD-DFT), molecular docking
+                  </SkillRow>
+                  <SkillRow title="Languages">
+                    {person.languages.map((code) => languageNames[code] ?? code).join(", ")}
+                  </SkillRow>
+                </dl>
+              </CvSection>
+
+              <footer className="small mt-12 border-t border-line pt-5 text-faint print:mt-6 print:pt-3 print:text-[9.5pt]">
+                Current version: {site.domain}
+                {page.href}
+                {updated ? (
+                  <>
+                    . Last updated <time dateTime={updated}>{formatUpdated(updated)}</time>
+                  </>
+                ) : null}
+              </footer>
+            </article>
           </div>
         </div>
-
-        <article className="mx-auto mt-10 max-w-4xl rounded-[2rem] border border-line bg-elevated p-6 shadow-card sm:p-10 lg:p-14 print:mt-0 print:max-w-none print:rounded-none print:border-0 print:bg-white print:p-0 print:text-[10.5pt] print:shadow-none">
-          <header className="break-inside-avoid">
-            <h1 className="text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-5xl print:text-[24pt]">
-              {person.fullName}
-            </h1>
-            <p className="mt-2 text-lg font-medium text-fg print:text-[12pt]">
-              {person.field} researcher · {person.jobTitle}, {uniqueLabs.name}
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted">
-              <li>
-                {person.location.city}, {person.location.country}
-              </li>
-              <li>
-                <a href={`mailto:${person.email}`} className="hover:text-fg">
-                  {person.email}
-                </a>
-              </li>
-              <li>
-                <Link href="/" className="hover:text-fg">
-                  {site.domain}
-                </Link>
-              </li>
-              {profileLinks.map((social) => (
-                <li key={social.id}>
-                  <SmartLink href={social.href!} className="hover:text-fg">
-                    {social.id === "scholar"
-                      ? "Google Scholar"
-                      : `${social.label}: ${social.handle}`}
-                  </SmartLink>
-                </li>
-              ))}
-            </ul>
-          </header>
-
-          <CvSection title="Profile">
-            <p className="leading-relaxed text-muted">
-              {person.field} researcher at the {person.institution}, with research rooted in cancer
-              biology and computational methods such as density functional theory (DFT) and
-              molecular docking. Co-founder of {uniqueLabs.name} ({uniqueLabs.founded}, formerly{" "}
-              {uniqueLabs.formerName}), a Web3 growth and software company in Dhaka that offers KOC
-              and KOL campaigns, consultancy, digital marketing and blockchain development and has
-              worked with {partnerStats.total} partners; developer of all {extensions.length} of its
-              Chrome extensions.
-            </p>
-          </CvSection>
-
-          <CvSection title="Education">
-            {education.map((entry) => (
-              <Entry
-                key={entry.id}
-                title={`${entry.degree} in ${entry.field}`}
-                where={`${entry.institution}, ${entry.location}`}
-                period={entry.period ?? (entry.status === "Current" ? "In progress" : null)}
-              />
-            ))}
-          </CvSection>
-
-          {paper ? (
-            <CvSection title="Publication">
-              <Entry title={paper.title} period={paper.published ? paper.published.label : null}>
-                <p>
-                  {(paper.authors ?? []).map((author, index) => (
-                    <span key={author}>
-                      {index > 0 ? ", " : ""}
-                      {author.includes(person.name) ? (
-                        <strong className="font-semibold text-fg">{author}</strong>
-                      ) : (
-                        author
-                      )}
-                    </span>
-                  ))}
-                  . <em>{paper.journal}</em> {paper.volume}, {paper.articleNumber}.{" "}
-                  <SmartLink href={paper.url} className="text-accent">
-                    doi:{paper.doi}
-                  </SmartLink>
-                </p>
-                {paper.presentedAt ? (
-                  <p className="mt-1">Presented at the {paper.presentedAt}.</p>
-                ) : null}
-              </Entry>
-            </CvSection>
-          ) : null}
-
-          <CvSection title="Research">
-            {research.map((entry) => (
-              <Entry
-                key={entry.id}
-                title={entry.role}
-                where={[entry.organization, entry.location].filter(Boolean).join(", ")}
-                period={entry.period}
-              >
-                {entry.description}
-              </Entry>
-            ))}
-          </CvSection>
-
-          {unique ? (
-            <CvSection title="Entrepreneurship">
-              <Entry
-                title={`${person.jobTitle}, ${uniqueLabs.name}`}
-                where={uniqueLabs.website ? prettyUrl(uniqueLabs.website) : null}
-                period={unique.period}
-              >
-                <p>{unique.description}</p>
-                <p className="mt-1.5">
-                  Services: {services.map((service) => service.title).join(", ")}.
-                </p>
-                <p className="mt-1.5">Chrome extensions developed: {listNames(extensions)}.</p>
-                <p className="mt-1.5">
-                  Partners: {partnerStats.total} ({partnerStats.tier1} Tier 1, as of{" "}
-                  {partnerStats.updated.label}), including{" "}
-                  {tier1Partners
-                    .slice(0, 8)
-                    .map((partner) => partner.name)
-                    .join(", ")}
-                  .
-                </p>
-                {bots.length ? (
-                  <p className="mt-1.5">
-                    Telegram: {bots.map((item) => `${item.name} (${item.linkLabel})`).join(", ")}.
-                  </p>
-                ) : null}
-                <p className="mt-1.5">Personal projects: {listNames(personalProjects)}.</p>
-              </Entry>
-            </CvSection>
-          ) : null}
-
-          {leadership.length ? (
-            <CvSection title="Leadership">
-              {leadership.map((entry) => (
-                <Entry
-                  key={entry.id}
-                  title={entry.role}
-                  where={entry.organization}
-                  period={entry.period}
-                >
-                  {entry.description}
-                </Entry>
-              ))}
-            </CvSection>
-          ) : null}
-
-          <CvSection title="Skills">
-            <dl className="space-y-2.5">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.id}
-                  className="grid grid-cols-1 gap-1 sm:grid-cols-[13rem_1fr] sm:gap-4 print:grid-cols-[11rem_1fr]"
-                >
-                  <dt className="font-semibold text-fg">{group.title}</dt>
-                  <dd className="text-[0.9375rem] leading-relaxed text-muted">
-                    {group.skills.join(", ")}
-                  </dd>
-                </div>
-              ))}
-              <div className="grid grid-cols-1 gap-1 sm:grid-cols-[13rem_1fr] sm:gap-4 print:grid-cols-[11rem_1fr]">
-                <dt className="font-semibold text-fg">Computational</dt>
-                <dd className="text-[0.9375rem] leading-relaxed text-muted">
-                  Density functional theory (DFT, TD-DFT), molecular docking
-                </dd>
-              </div>
-              <div className="grid grid-cols-1 gap-1 sm:grid-cols-[13rem_1fr] sm:gap-4 print:grid-cols-[11rem_1fr]">
-                <dt className="font-semibold text-fg">Languages</dt>
-                <dd className="text-[0.9375rem] leading-relaxed text-muted">
-                  {person.languages.map((code) => languageNames[code] ?? code).join(", ")}
-                </dd>
-              </div>
-            </dl>
-          </CvSection>
-
-          <footer className="mt-10 border-t border-line pt-4 text-xs text-faint print:mt-8">
-            Current version: {site.domain}
-            {page.href}
-            {updated ? (
-              <>
-                {" "}
-                · Last updated <time dateTime={updated}>{formatUpdated(updated)}</time>
-              </>
-            ) : null}
-          </footer>
-        </article>
       </div>
     </>
   );

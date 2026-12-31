@@ -99,14 +99,12 @@ export const services: UniqueLabsService[] = [
     title: "KOC marketing",
     description:
       "Real users and creators recommending your exchange, wallet or token to audiences that trust them.",
-    icon: "sparkles",
     href: companyPage("/services/koc-marketing"),
     core: true,
   },
   {
     title: "Web3 consultancy",
     description: "Positioning, go-to-market and growth plans, and help putting them into action.",
-    icon: "compass",
     href: companyPage("/services/web3-consulting"),
     core: true,
   },
@@ -114,7 +112,6 @@ export const services: UniqueLabsService[] = [
     title: "Digital marketing",
     description:
       "Social media, content, community and campaigns on the channels where your audience spends its time.",
-    icon: "globe",
     href: companyPage("/services/digital-marketing"),
     core: true,
   },
@@ -122,7 +119,6 @@ export const services: UniqueLabsService[] = [
     title: "Blockchain development",
     description:
       "Smart contracts, decentralised applications and the websites and tools around them.",
-    icon: "blocks",
     href: companyPage("/services/blockchain-development"),
     core: true,
   },
@@ -130,27 +126,23 @@ export const services: UniqueLabsService[] = [
     title: "KOL marketing",
     description:
       "Crypto KOL and influencer campaigns on X and Telegram, matched to your audience and timed to your milestones.",
-    icon: "megaphone",
     href: companyPage("/services/kol-marketing"),
   },
   {
     title: "Token launch marketing",
     description:
       "KOC and KOL campaigns, community and launchpad experience brought together around your launch date.",
-    icon: "rocket",
     href: companyPage("/services/token-launch-marketing"),
   },
   {
     title: "Community management",
     description:
       "Telegram and X communities, ambassador programmes and AMAs, run by a team that grew up in Web3 communities.",
-    icon: "users",
     href: companyPage("/services/community-management"),
   },
   {
     title: "Chrome extension development",
     description: `The team behind ${extensionsInWords} of its own Chrome extensions, building yours from idea to Chrome Web Store.`,
-    icon: "puzzle",
     href: companyPage("/services/chrome-extension-development"),
   },
 ];

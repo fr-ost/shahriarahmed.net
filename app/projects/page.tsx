@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { KeepExploring } from "@/components/sections/explore";
-import { ArchivedProjects, ProjectsGrid } from "@/components/sections/projects-grid";
+import { ArchivedProjects, ProjectGroup } from "@/components/sections/project-groups";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BlockHeading } from "@/components/ui/block-heading";
-import { ButtonLink } from "@/components/ui/button";
+import { LastUpdated } from "@/components/ui/last-updated";
+import { JumpLinks } from "@/components/ui/link-list";
+import { NextPage } from "@/components/ui/next-page";
 import { PageHeader } from "@/components/ui/page-header";
-import { archivedProjects, pages, projectCategories, projects } from "@/data/portfolio";
+import { Section } from "@/components/ui/section";
+import { archivedProjects, pages, projects } from "@/data/portfolio";
 import { buildPageJsonLd, workListNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -35,29 +36,30 @@ export default function ProjectsPage() {
         })}
       />
       <PageHeader page={page}>
-        <ButtonLink href={pages.works.href} variant="secondary" icon="arrow-right" className="mt-8">
-          All works in one list
-        </ButtonLink>
+        <JumpLinks
+          className="mt-8"
+          items={[
+            ...projects.map((project) => ({
+              id: project.id,
+              label: project.name,
+              count: project.items?.length,
+            })),
+            { id: "archived", label: "Archived", count: archivedProjects.length },
+          ]}
+        />
       </PageHeader>
-      <div className="container-page pb-24 sm:pb-28">
-        <ProjectsGrid projects={projects} categories={projectCategories} />
-      </div>
-      <section
+      {projects.map((project, index) => (
+        <ProjectGroup key={project.id} project={project} tone={index % 2 ? "soft" : undefined} />
+      ))}
+      <Section
         id="archived"
-        aria-labelledby="archived-title"
-        className="border-t border-line py-16 sm:py-20"
+        title="Archived projects (discontinued)"
+        intro="Projects that are no longer running, kept here for reference."
       >
-        <div className="container-page">
-          <BlockHeading
-            id="archived-title"
-            eyebrow="Archived"
-            title="Archived projects (discontinued)"
-            description="Projects that are no longer running, kept here for reference."
-          />
-          <ArchivedProjects projects={archivedProjects} />
-        </div>
-      </section>
-      <KeepExploring current={page.href} />
+        <ArchivedProjects projects={archivedProjects} />
+        <LastUpdated href={page.href} className="mt-12" />
+      </Section>
+      <NextPage page={pages.works} />
     </>
   );
 }

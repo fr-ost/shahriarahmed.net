@@ -1,24 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
-import { RevealObserver } from "@/components/fx/reveal-observer";
-import { SpotlightTracker } from "@/components/fx/spotlight-tracker";
-import { ScrollProgress } from "@/components/layout/scroll-progress";
-import { navigation, navigationCta, person, site, socials } from "@/data/portfolio";
-import { revealInitScript } from "@/lib/reveal-init";
-import { THEME_COLORS, themeInitScript } from "@/lib/theme";
+import { SiteHeader } from "@/components/layout/site-header";
+import { person, site, socials } from "@/data/portfolio";
+import { siteScript, speculationRules } from "@/lib/site-script";
+import { THEME_COLORS } from "@/lib/theme";
 import "@/styles/globals.css";
 
 /*
- * Apple devices render the native system font (SF Pro) via the stack in
- * styles/globals.css. SF Pro cannot be embedded on the web, so every other
- * device falls back to Inter, an open-source typeface in the same style.
+ * Anek Latin, an open-source typeface from Mumbai (assets/fonts/OFL-AnekLatin.txt),
+ * cut down to the characters and widths the site uses: a wide bold for
+ * headings and a normal width for everything else, 38 KB together.
  */
-const inter = Inter({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-inter",
+const text = localFont({
+  src: "../assets/fonts/anek-latin-text.woff2",
+  weight: "400 700",
+  variable: "--font-text",
+  display: "swap",
+});
+const display = localFont({
+  src: "../assets/fonts/anek-latin-display.woff2",
+  weight: "750",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -90,38 +93,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="light"
-      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={inter.variable}
+      className={`${text.variable} ${display.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <noscript
-          dangerouslySetInnerHTML={{
-            __html:
-              "<style>[data-reveal],[data-reveal-word]{opacity:1!important;transform:none!important}.sweep-word{color:var(--fg)!important}</style>",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: siteScript }} />
       </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <ScrollProgress />
-        <SpotlightTracker />
-        <RevealObserver />
-        <Navbar
-          items={navigation}
-          cta={navigationCta}
-          name={person.name}
-          title={person.title}
-          email={person.email}
-        />
+        <SiteHeader />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
         <Footer />
-        <script dangerouslySetInnerHTML={{ __html: revealInitScript }} />
+        {/* Tells screen readers that something was copied. */}
+        <p id="status" role="status" className="sr-only" />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
       </body>
     </html>
   );

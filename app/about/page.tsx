@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { AboutBody, AboutHighlights } from "@/components/sections/about";
-import { KeepExploring } from "@/components/sections/explore";
+import { AboutBody, AboutHighlights, AboutProfile } from "@/components/sections/about";
 import { SkillsGrid } from "@/components/sections/skills";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BlockHeading } from "@/components/ui/block-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq";
+import { NextPage } from "@/components/ui/next-page";
+import { keepNamesTogether } from "@/components/ui/names";
 import { PageHeader } from "@/components/ui/page-header";
-import { Reveal } from "@/components/ui/reveal";
+import { Section } from "@/components/ui/section";
+import { PortraitPlate } from "@/components/visuals/portrait-plate";
 import { about, pages, person } from "@/data/portfolio";
 import { buildPageJsonLd, faqNode, ids, organizationNode, personNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -28,65 +29,56 @@ export default function AboutPage() {
           nodes: [personNode(), organizationNode(), faqNode(about.faq, page.href)],
         })}
       />
-      <PageHeader page={page} />
-      <div className="container-page pb-24 sm:pb-28">
-        {/* Answer first: a summary that reads well on its own, e.g. when quoted. */}
-        <section
-          aria-labelledby="in-brief-title"
-          className="mb-16 rounded-3xl border border-line bg-elevated p-6 shadow-card sm:mb-20 sm:p-8"
-        >
-          <h2 id="in-brief-title" className="eyebrow text-accent">
-            In brief
-          </h2>
-          <p className="mt-3 text-lg leading-relaxed text-fg">{about.inBrief}</p>
-        </section>
+      <PageHeader
+        page={page}
+        className="has-portrait"
+        art={<PortraitPlate sizes="(min-width: 60rem) min(36vw, 480px), 80vw" />}
+      >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={pages.cv.href}>See my CV</ButtonLink>
+          <ButtonLink href={pages.contact.href} variant="line">
+            Contact
+          </ButtonLink>
+        </div>
+      </PageHeader>
 
+      {/* Answer first: a summary that reads well on its own, e.g. when quoted. */}
+      <Section id="in-brief" title="In brief" split>
+        <p className="statement">{keepNamesTogether(about.inBrief)}</p>
+      </Section>
+      <Section id="background" title="Background" split>
         <AboutBody />
-
-        <section aria-labelledby="highlights-title" className="mt-24 sm:mt-32">
-          <BlockHeading
-            id="highlights-title"
-            eyebrow="Highlights"
-            title="Research, education, and Unique Labs"
-          />
-          <AboutHighlights />
-        </section>
-
-        <section aria-labelledby="skills-title" className="mt-24 sm:mt-32">
-          <BlockHeading
-            id="skills-title"
-            eyebrow="Skills"
-            title="Skills & methods"
-            description="Laboratory techniques, programming tools, and blockchain development I work with."
-          />
-          <SkillsGrid />
-        </section>
-
-        <section aria-labelledby="faq-title" className="mt-24 sm:mt-32">
-          <BlockHeading id="faq-title" eyebrow="FAQ" title="Questions people ask" />
-          <FaqList items={about.faq} />
-        </section>
-
-        <Reveal className="mt-16 flex flex-col gap-6 rounded-[2rem] border border-line p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-3xl">
-              Let’s work together
-            </h2>
-            <p className="mt-2 max-w-xl text-lg leading-relaxed text-muted">
-              Get in touch about research collaborations, Unique Labs projects or technology work.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={pages.contact.href} icon="arrow-right">
-              Contact {person.givenName}
-            </ButtonLink>
-            <ButtonLink href={`mailto:${person.email}`} variant="secondary" icon="mail">
-              Email me
-            </ButtonLink>
-          </div>
-        </Reveal>
-      </div>
-      <KeepExploring current={page.href} />
+      </Section>
+      <Section id="profile" title="Profile" tone="soft" split>
+        <AboutProfile />
+      </Section>
+      <Section id="highlights" title="Research, education, and Unique Labs">
+        <AboutHighlights />
+      </Section>
+      <Section
+        id="skills"
+        title="Skills & methods"
+        intro="Laboratory techniques, programming tools, and blockchain development I work with."
+      >
+        <SkillsGrid />
+      </Section>
+      <Section id="faq" title="Questions people ask" split>
+        <FaqList items={about.faq} />
+      </Section>
+      <Section
+        id="work-together"
+        title="Let’s work together"
+        intro="Get in touch about research collaborations, Unique Labs projects or technology work."
+        tone="sun"
+      >
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href={pages.contact.href}>Contact {person.givenName}</ButtonLink>
+          <ButtonLink href={`mailto:${person.email}`} variant="line">
+            Email me
+          </ButtonLink>
+        </div>
+      </Section>
+      <NextPage page={pages.research} />
     </>
   );
 }

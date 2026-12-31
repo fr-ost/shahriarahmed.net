@@ -1,30 +1,30 @@
-import Link from "next/link";
-import type { CSSProperties } from "react";
-
-interface BreadcrumbsProps {
-  trail: { label: string; href: string }[];
-  className?: string;
-  style?: CSSProperties;
-}
+import { SmartLink } from "./smart-link";
 
 /** Breadcrumb navigation; the last item is the current page. */
-export function Breadcrumbs({ trail, className, style }: BreadcrumbsProps) {
+export function Breadcrumbs({ trail }: { trail: { label: string; href: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className={className} style={style}>
-      <ol className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2 text-faint">
+    <nav aria-label="Breadcrumb">
+      <ol className="small flex flex-wrap gap-x-2 text-faint">
         {trail.map((item, index) => {
           const last = index === trail.length - 1;
           return (
-            <li key={item.href} className="flex items-center gap-3">
-              {index > 0 ? <span aria-hidden className="h-px w-5 bg-line-strong" /> : null}
+            <li key={item.href}>
               {last ? (
-                <span aria-current="page" className="text-accent">
+                <span aria-current="page" className="inline-block py-1">
                   {item.label}
                 </span>
               ) : (
-                <Link href={item.href} className="tap transition-colors hover:text-fg">
-                  {item.label}
-                </Link>
+                <>
+                  <SmartLink
+                    href={item.href}
+                    className="link-quiet inline-block py-1 hover:text-fg"
+                  >
+                    {item.label}
+                  </SmartLink>
+                  <span aria-hidden="true" className="ml-2">
+                    /
+                  </span>
+                </>
               )}
             </li>
           );

@@ -1,6 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
-import portrait from "@/public/images/shahriar-ahmed.webp";
+import { PortraitDisc } from "@/components/ui/picture";
+import { SmartLink } from "@/components/ui/smart-link";
 import { pages, person } from "@/data/portfolio";
 
 /** "About the author", under every post. */
@@ -8,23 +7,17 @@ export function AuthorBox() {
   return (
     <aside
       aria-label="About the author"
-      className="flex flex-col gap-5 rounded-3xl border border-line bg-elevated p-6 shadow-card sm:flex-row sm:items-center"
+      className="flex max-w-3xl flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center"
     >
-      <Image
-        src={portrait}
-        alt={person.portrait.alt}
-        sizes="80px"
-        className="size-20 shrink-0 rounded-2xl object-cover"
-      />
+      <PortraitDisc sizes="140px" className="w-28 shrink-0" />
       <div>
-        <p className="eyebrow text-faint">About the author</p>
-        <p className="mt-2 font-semibold tracking-tight text-fg">
-          <Link href={pages.about.href} className="hover:text-accent">
+        <p className="title">
+          <SmartLink href={pages.about.href} className="link-quiet">
             {person.name}
-          </Link>{" "}
+          </SmartLink>{" "}
           <span className="font-normal text-muted">({person.fullName})</span>
         </p>
-        <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">
+        <p className="mt-1.5 text-muted">
           {person.field} researcher at the {person.institution} and {person.title}. Based in{" "}
           {person.location.city}, {person.location.country}.
         </p>

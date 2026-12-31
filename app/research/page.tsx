@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { KeepExploring } from "@/components/sections/explore";
-import { LastUpdated } from "@/components/ui/last-updated";
-import { PublicationCount, PublicationList } from "@/components/sections/publications";
-import { CurrentResearchCard } from "@/components/sections/research";
-import { BlockHeading } from "@/components/ui/block-heading";
-import { FaqList } from "@/components/ui/faq";
+import { PublicationList } from "@/components/sections/publications";
+import { CurrentResearch } from "@/components/sections/research";
 import { JsonLd } from "@/components/seo/json-ld";
+import { FaqList } from "@/components/ui/faq";
+import { LastUpdated } from "@/components/ui/last-updated";
+import { NextPage } from "@/components/ui/next-page";
 import { PageHeader } from "@/components/ui/page-header";
-import { ProseBlock } from "@/components/ui/prose-block";
+import { ProseSection } from "@/components/ui/prose-section";
+import { Section } from "@/components/ui/section";
 import { pages, researchFaq, researchIntro } from "@/data/portfolio";
 import { articleNodes, buildPageJsonLd, faqNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -27,34 +27,16 @@ export default function ResearchPage() {
         })}
       />
       <PageHeader page={page} />
-      <div className="container-page pb-24 sm:pb-28">
-        <ProseBlock id="focus-title" copy={researchIntro} />
-        <div className="mt-24 sm:mt-32">
-          <CurrentResearchCard />
-        </div>
-
-        <section
-          id="publications"
-          aria-labelledby="publications-title"
-          tabIndex={-1}
-          className="mt-24 outline-none sm:mt-32"
-        >
-          <BlockHeading
-            id="publications-title"
-            eyebrow="Publications"
-            title="Published work"
-            aside={<PublicationCount />}
-          />
-          <PublicationList />
-        </section>
-
-        <section aria-labelledby="research-faq-title" className="mt-24 sm:mt-32">
-          <BlockHeading id="research-faq-title" eyebrow="FAQ" title="Questions about my research" />
-          <FaqList items={researchFaq} />
-        </section>
-        <LastUpdated href={page.href} className="mt-16" />
-      </div>
-      <KeepExploring current={page.href} />
+      <ProseSection id="focus" copy={researchIntro} />
+      <CurrentResearch />
+      <Section id="publications" title="Published work">
+        <PublicationList />
+      </Section>
+      <Section id="research-faq" title="Questions about my research" split>
+        <FaqList items={researchFaq} />
+        <LastUpdated href={page.href} className="mt-10" />
+      </Section>
+      <NextPage page={pages.projects} />
     </>
   );
 }

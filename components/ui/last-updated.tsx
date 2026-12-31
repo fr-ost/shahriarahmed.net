@@ -6,7 +6,7 @@ export function LastUpdated({ href, className }: { href: string; className?: str
   const date = pageUpdatedAt(href);
   if (!date) return null;
   return (
-    <p className={cn("text-sm text-faint", className)}>
+    <p className={cn("small text-faint", className)}>
       Last updated <time dateTime={date}>{formatUpdated(date)}</time>
     </p>
   );

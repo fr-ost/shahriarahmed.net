@@ -26,11 +26,6 @@ export const infoPages: PageMeta[] = [
   pages.dmca,
 ];
 
-/** Heading text of a page, e.g. "Selected Projects". */
-export function pageTitle(page: PageMeta): string {
-  return page.titleAccent ? `${page.title} ${page.titleAccent}` : page.title;
-}
-
 /** Breadcrumb from the homepage to `page`, through any `parents`. */
 export function breadcrumbTrail(page: PageMeta, parents: PageMeta[] = []) {
   return [

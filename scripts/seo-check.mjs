@@ -43,7 +43,13 @@ function exemptStrings() {
       const match = block.match(new RegExp(`\\n\\s+${key}:\\s*\\n?\\s*"((?:[^"\\\\]|\\\\.)*)"`));
       if (match) values.push(JSON.parse(`"${match[1]}"`));
     }
-    return values.filter((value) => DASHES.test(value));
+    // The page sets "10⁻³¹" as a real superscript, so there it reads "10 −31".
+    const onPage = values.map((value) =>
+      value
+        .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (power) => ` ${power.normalize("NFKC")} `)
+        .replace(/\s+/g, " "),
+    );
+    return [...values, ...onPage].filter((value) => DASHES.test(value));
   } catch {
     return [];
   }
